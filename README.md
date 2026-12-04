@@ -21,9 +21,19 @@ stickman explainers, or **Mix-all** — with **free TTS**, **Whisper subtitles**
 **Instagram Reels**, **Facebook** and **YouTube** cuts, mastered to −14 LUFS and checked by a **Render QA** gate.
 No GPU. No video model. Local-first **automation**.
 
+## Demo: CodeReel Studio promo (made with CodeReel Studio)
+
+<p align="center">
+<a href="https://github.com/Maliot100X/CodeReel-Studio/raw/main/assets/demo/codereel-promo-tiktok.mp4"><img src="assets/demo/codereel-promo-strip.jpg" alt="CodeReel Studio promo: ClaudeAnimationBase, mg-styles-15, lemo-opuscar and stickman scenes" width="100%"></a>
+</p>
+
+A 40-second 9:16 TikTok (1080×1920, 30 fps) made by this project. One story, one narrator voice (free Kokoro), and four scenes, each rendered natively by its own kit and handed off to the next:
+**ClaudeAnimationBase** (Clawd gets the topic) → **mg-styles-15** (Bauhaus kinetic type) → **lemo-opuscar** (assembly-line film) → **stickman-video-director** (the Grok Bot flow, with a real screenshot of this repo).
+**[▶ Watch / download the MP4](https://github.com/Maliot100X/CodeReel-Studio/raw/main/assets/demo/codereel-promo-tiktok.mp4)**
+
 > ⭐ If this saves you a day of editing, **star the repo** — and star the five projects it is built on ([CREDITS.md](CREDITS.md)).
 
-**Contents:** [Demo gallery](#demo-gallery) · [What it does](#what-it-does) · [Five modes](#five-modes) · [How it works](#how-it-works) ·
+**Contents:** [Promo demo](#demo-codereel-studio-promo-made-with-codereel-studio) · [Demo gallery](#demo-gallery) · [What it does](#what-it-does) · [Five modes](#five-modes) · [How it works](#how-it-works) ·
 [One-click setup](#one-click-setup) · [Manual setup](#manual-setup-per-tool) · [Usage](#usage) · [Per-kit guides](#per-kit-guides) ·
 [Concat edit pass](#concat-edit-pass) · [Voice, subtitles, crops](#voice-subtitles-and-crops) · [API keys](#api-keys-optional) ·
 [Grok Bot template](#grok-bot-template) · [Repo layout](#repo-layout) · [Credits & license](#credits--license)
