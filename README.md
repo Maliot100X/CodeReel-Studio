@@ -23,6 +23,8 @@ No GPU. No video model. Local-first **automation**.
 
 ## Demo: CodeReel Studio promo (made with CodeReel Studio)
 
+https://github.com/user-attachments/assets/9aa3bc6d-a3b3-49fe-8073-e35d1f6099f5
+
 <p align="center">
 <a href="https://github.com/Maliot100X/CodeReel-Studio/raw/main/assets/demo/codereel-promo-tiktok.mp4"><img src="assets/demo/codereel-promo-strip.jpg" alt="CodeReel Studio promo: ClaudeAnimationBase, mg-styles-15, lemo-opuscar and stickman scenes" width="100%"></a>
 </p>
