@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0
+ },
+ "captions": [
+  {
+   "start": 0.05,
+   "end": 3.1,
+   "text": "Last night I could not sleep, so I made a warm cup of tea."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.2289,
+   "layers": [
+    {
+     "type": "image",
+     "path": "art/bg.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280
+    },
+    {
+     "type": "image",
+     "id": "moon",
+     "path": "art/moon.png",
+     "x": 235,
+     "y": 115,
+     "w": 110,
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 0.4
+      },
+      {
+       "t": 1.5,
+       "alpha": 1
+      },
+      {
+       "t": 3.2,
+       "alpha": 0.6
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The moon brightens in the window as the night is described"
+     }
+    },
+    {
+     "type": "image",
+     "id": "fig",
+     "path": "art/fig.png",
+     "x": 560,
+     "y": 200,
+     "w": 430,
+     "keys": [
+      {
+       "t": 0,
+       "y": 210,
+       "angle": -0.02
+      },
+      {
+       "t": 1.2,
+       "y": 196,
+       "angle": 0.02
+      },
+      {
+       "t": 2.4,
+       "y": 206,
+       "angle": -0.015
+      },
+      {
+       "t": 3.2,
+       "y": 198,
+       "angle": 0.01
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The sleepless character sways and lifts the cup"
+     }
+    },
+    {
+     "type": "image",
+     "id": "steam",
+     "path": "art/cup.png",
+     "x": 840,
+     "y": 330,
+     "w": 120,
+     "keys": [
+      {
+       "t": 0,
+       "y": 340,
+       "alpha": 0.4
+      },
+      {
+       "t": 1.5,
+       "y": 324,
+       "alpha": 1
+      },
+      {
+       "t": 3.2,
+       "y": 336,
+       "alpha": 0.6
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "Steam curls off the warm cup"
+     }
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.2,
+   "kind": "pop",
+   "gain": 0.03
+  },
+  {
+   "time": 2.4,
+   "kind": "chime",
+   "gain": 0.03
+  }
+ ],
+ "reference_review": {
+  "author_id": "",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "",
+   "limitations": []
+  }
+ },
+ "ambience": [
+  {
+   "path": "ambience.wav",
+   "start": 0,
+   "end": 3.2289,
+   "gain": 0.04
+  }
+ ]
+}

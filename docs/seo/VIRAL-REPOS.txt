@@ -1,0 +1,560 @@
+Awesome related projects / inspiration
+======================================
+
+A respectful credit list of real GitHub projects that were officially trending,
+newly popular, or closely related to CodeReel Studio during the research window
+of 20 November 2026 – 4 December 2026.
+
+This file exists for two reasons:
+
+1. To thank the authors of the tools, skills, editors and ideas that surround
+   this work (animation kits, Concat, agent skills, TTS, captions, short-form
+   video, and the wider open-source agent ecosystem).
+2. To keep an honest, dated snapshot of what was viral on GitHub in the same
+   window, including high-velocity repos outside our niche, so readers and
+   searchers can follow the original sources.
+
+Nothing here is a claim of affiliation, endorsement, or ownership. Licenses
+stay with the original authors. Star counts are snapshots, not rankings of
+quality. GitHub does not publish search volume; "viral" here means official
+Trending placement, official star totals / gains, or official Search API
+results as dated below.
+
+Seen: 2026-12-04, Europe/Skopje (UTC+1)
+Owner of this repo (when published): Maliot100X  |  https://x.com/CLAWRENAi
+
+The list is capped at 80 repositories so it stays readable. Official all-languages
+Trending entries for today, this week and this month are included in full
+(without repeating a repo in a later section).
+
+
+================================================================================
+1. Official GitHub Trending — today (all languages), 4 December 2026
+Source: https://github.com/trending (HTML snapshot 20:34 Europe/Skopje). Star totals are GitHub REST API snapshots from later the same evening.
+Count in this section: 10
+================================================================================
+
+NAME: mattpocock/skills
+URL: https://github.com/mattpocock/skills
+STARS: 339,371 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +743 today on official GitHub Trending
+DESCRIPTION: Skills for Real Engineers. Straight from my .agents directory.
+KEYWORDS: agent-skills, ai-agents
+
+NAME: bitcoin/bitcoin
+URL: https://github.com/bitcoin/bitcoin
+STARS: 90,971 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +47 today on official GitHub Trending
+DESCRIPTION: Bitcoin Core integration/staging tree
+KEYWORDS: bitcoin, c-plus-plus, cryptocurrency, cryptography, p2p
+
+NAME: thesysdev/openui
+URL: https://github.com/thesysdev/openui
+STARS: 17,038 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +222 today on official GitHub Trending; +1,168 this week on official GitHub Trending
+DESCRIPTION: The Open Standard for Generative UI
+KEYWORDS: ag-ui, agent, agents, ai, generative-ui, javascript, langchain, llm
+
+NAME: andrewyng/openworker
+URL: https://github.com/andrewyng/openworker
+STARS: 20,330 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +291 today on official GitHub Trending
+DESCRIPTION: (No public description on the snapshot.)
+KEYWORDS: open-source
+
+NAME: Universidade-Livre/ciencia-da-computacao
+URL: https://github.com/Universidade-Livre/ciencia-da-computacao
+STARS: 21,271 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +58 today on official GitHub Trending
+DESCRIPTION: 🎓 Um caminho para a educação autodidata em Ciência da Computação!
+KEYWORDS: awesome-list, brasil, ciencia-da-computacao, computer-science, curriculo, cursos, hacktoberfest
+
+NAME: ravindu644/Droidspaces-OSS
+URL: https://github.com/ravindu644/Droidspaces-OSS
+STARS: 3,015 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +134 today on official GitHub Trending
+DESCRIPTION: A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty
+KEYWORDS: android, containerization, docker, droidspaces, kernelsu, lxc, namespaces, rooting
+
+NAME: Infisical/infisical
+URL: https://github.com/Infisical/infisical
+STARS: 31,254 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +102 today on official GitHub Trending
+DESCRIPTION: Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.
+KEYWORDS: acme, agents, ai-agents, certificate-management, devsecops, environment-variables, kubernetes, open-source
+
+NAME: cursor/plugins
+URL: https://github.com/cursor/plugins
+STARS: 21,611 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +279 today on official GitHub Trending; +6,333 this month on official GitHub Trending; +1,666 this week on official GitHub Trending
+DESCRIPTION: Cursor plugin specification and official plugins
+KEYWORDS: open-source
+
+NAME: ChromeDevTools/chrome-devtools-mcp
+URL: https://github.com/ChromeDevTools/chrome-devtools-mcp
+STARS: 60,547 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +156 today on official GitHub Trending
+DESCRIPTION: Chrome DevTools for coding agents
+KEYWORDS: browser, chrome, chrome-devtools, debugging, devtools, mcp, mcp-server, puppeteer
+
+NAME: TauricResearch/TradingAgents
+URL: https://github.com/TauricResearch/TradingAgents
+STARS: 124,979 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +212 today on official GitHub Trending
+DESCRIPTION: TradingAgents: Towards Agentic Finance Research
+KEYWORDS: agent, finance, llm, multiagent, trading
+
+
+================================================================================
+2. Official GitHub Trending — this week (all languages)
+Source: https://github.com/trending?since=weekly (HTML snapshot 20:35 Europe/Skopje). Repos already listed in section 1 are not repeated.
+Count in this section: 13
+================================================================================
+
+NAME: anthropics/formal-math
+URL: https://github.com/anthropics/formal-math
+STARS: 1,893 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +757 this week on official GitHub Trending
+DESCRIPTION: (No public description on the snapshot.)
+KEYWORDS: open-source
+
+NAME: p-e-w/heretic
+URL: https://github.com/p-e-w/heretic
+STARS: 45,450 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +6,410 this month on official GitHub Trending; +2,043 this week on official GitHub Trending
+DESCRIPTION: Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more
+KEYWORDS: abliteration, anti-censorship, anticensorship, censorship, censorship-resistance, llm, transformer
+
+NAME: elementalsouls/Claude-BugHunter
+URL: https://github.com/elementalsouls/Claude-BugHunter
+STARS: 35,207 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +28,887 this month on official GitHub Trending; +10,237 this week on official GitHub Trending
+DESCRIPTION: A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.
+KEYWORDS: ai-security, anthropic, application-security, bug-bounty, bugbounty, bugcrowd, claude, claude-code
+
+NAME: zhouxiaoka/autoclip
+URL: https://github.com/zhouxiaoka/autoclip
+STARS: 22,032 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +4,778 this week on official GitHub Trending
+DESCRIPTION: AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。
+KEYWORDS: ai-agent, ai-video-editor, claude-code, content-repurposing, desktop-app, douyin, instagram-reels, local-first
+
+NAME: mvanhorn/last30days-skill
+URL: https://github.com/mvanhorn/last30days-skill
+STARS: 80,624 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +14,019 this month on official GitHub Trending; +4,623 this week on official GitHub Trending
+DESCRIPTION: The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.
+KEYWORDS: agent-skills, artificial-intelligence, automation, bot, command-line, data-science, dsh, dsh-plugin
+
+NAME: VoltAgent/awesome-design-md
+URL: https://github.com/VoltAgent/awesome-design-md
+STARS: 133,013 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +3,096 this week on official GitHub Trending
+DESCRIPTION: A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.
+KEYWORDS: awesome-list, design-md, design-system, design-tokens, figma, landing-page, vibe-coding, vibe-design
+
+NAME: cathrynlavery/diagram-design
+URL: https://github.com/cathrynlavery/diagram-design
+STARS: 79,119 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +4,878 this week on official GitHub Trending
+DESCRIPTION: Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.
+KEYWORDS: agent-skills, claude-code, codex, data-visualization, diagrams, drawio, mermaid, svg
+
+NAME: HKUDS/CLI-Anything
+URL: https://github.com/HKUDS/CLI-Anything
+STARS: 70,934 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +12,917 this month on official GitHub Trending; +4,253 this week on official GitHub Trending
+DESCRIPTION: "CLI-Anything: Making ALL Software Agent-Native" -- CLI-Hub: https://clianything.cc/
+KEYWORDS: ai-agents
+
+NAME: obra/superpowers
+URL: https://github.com/obra/superpowers
+STARS: 332,760 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +24,588 this month on official GitHub Trending; +6,302 this week on official GitHub Trending
+DESCRIPTION: An agentic skills framework & software development methodology that works.
+KEYWORDS: ai, brainstorming, coding, obra, sdlc, skills, subagent-driven-development, superpowers
+
+NAME: google-labs-code/stitch-skills
+URL: https://github.com/google-labs-code/stitch-skills
+STARS: 16,435 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +7,398 this month on official GitHub Trending; +2,852 this week on official GitHub Trending
+DESCRIPTION: A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.
+KEYWORDS: agent-skills, ai-agents, claude-code, mcp
+
+NAME: stablyai/orca
+URL: https://github.com/stablyai/orca
+STARS: 156,252 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +2,417 today on official GitHub Trending; +41,464 this month on official GitHub Trending; +14,192 this week on official GitHub Trending
+DESCRIPTION: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
+KEYWORDS: agent-ide, ai-agents, automation, bot, claude-code, codex, ghostty, grok-bot
+
+NAME: toeverything/AFFiNE
+URL: https://github.com/toeverything/AFFiNE
+STARS: 82,367 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +3,284 this week on official GitHub Trending
+DESCRIPTION: There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.
+KEYWORDS: app, crdt, editor, electron, knowledge-base, markdown, miro, notes
+
+NAME: yc-software/qm
+URL: https://github.com/yc-software/qm
+STARS: 16,247 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +436 this week on official GitHub Trending
+DESCRIPTION: Multiplayer agent harness for teams
+KEYWORDS: ai, assistant, harness, qm
+
+
+================================================================================
+3. Official GitHub Trending — this month (all languages, additional repos)
+Source: https://github.com/trending?since=monthly. Repos already listed above are not repeated.
+Count in this section: 12
+================================================================================
+
+NAME: backnotprop/plannotator
+URL: https://github.com/backnotprop/plannotator
+STARS: 16,490 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +6,555 this month on official GitHub Trending
+DESCRIPTION: The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.
+KEYWORDS: agents, claude-code, code-review, codex, obsidian, opencode, pi-mono, plan-mode
+
+NAME: anthropics/skills
+URL: https://github.com/anthropics/skills
+STARS: 204,351 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +17,590 this month on official GitHub Trending
+DESCRIPTION: Public repository for Agent Skills
+KEYWORDS: agent-skills
+
+NAME: milind-soni/OpenMausBot
+URL: https://github.com/milind-soni/OpenMausBot
+STARS: 30,568 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +18,938 this month on official GitHub Trending
+DESCRIPTION: Open-source Grok Bot alternative with a virtual machine that bots can use
+KEYWORDS: ai-agents, claude-code, codex, computer-use, docker, electron, grok, grok-bot
+
+NAME: pingdotgg/t3code
+URL: https://github.com/pingdotgg/t3code
+STARS: 89,344 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +45,414 this month on official GitHub Trending
+DESCRIPTION: The best way to control Claude Code, Codex and more from any computer or phone
+KEYWORDS: agent-orchestration, agents, ai, chatgpt, claude, claude-code, code, vibe-coding
+
+NAME: sherlock-project/sherlock
+URL: https://github.com/sherlock-project/sherlock
+STARS: 121,032 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +25,668 this month on official GitHub Trending
+DESCRIPTION: Hunt down social media accounts by username across social networks
+KEYWORDS: cli, cti, cybersecurity, forensics, hacktoberfest, information-gathering, infosec, linux
+
+NAME: NVIDIA/auto-ontology
+URL: https://github.com/NVIDIA/auto-ontology
+STARS: 19,163 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +15,608 this month on official GitHub Trending
+DESCRIPTION: Auto Ontology is a Python framework for building semantic, graph-based reasoning layers over data. It enables deterministic query generation, better context retrieval, and more explainable AI for LLM and agent workflows.
+KEYWORDS: ai-agents, llm
+
+NAME: kajisho5/ffmpeg-skill
+URL: https://github.com/kajisho5/ffmpeg-skill
+STARS: 14,233 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +9,538 this month on official GitHub Trending
+DESCRIPTION: Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.
+KEYWORDS: agent-skills, ai-agents, audio-processing, captions, claude-code, codex, coding-agent, cursor
+
+NAME: tradermonty/claude-trading-skills
+URL: https://github.com/tradermonty/claude-trading-skills
+STARS: 9,747 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +6,149 this month on official GitHub Trending
+DESCRIPTION: Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.
+KEYWORDS: agent-skills, claude-code
+
+NAME: vercel-labs/agent-browser
+URL: https://github.com/vercel-labs/agent-browser
+STARS: 55,502 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +10,103 this month on official GitHub Trending
+DESCRIPTION: Browser automation CLI for AI agents
+KEYWORDS: ai-agents
+
+NAME: google/elephant-goldfish-model
+URL: https://github.com/google/elephant-goldfish-model
+STARS: 24,916 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +13,409 this month on official GitHub Trending
+DESCRIPTION: Open-source plugin for designing and reviewing software with agents
+KEYWORDS: agent-skills, ai-agents, antigravity, claude-code, claude-code-plugin, claude-skills, codex, codex-plugin
+
+NAME: ZhuLinsen/daily_stock_analysis
+URL: https://github.com/ZhuLinsen/daily_stock_analysis
+STARS: 75,959 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +8,750 this month on official GitHub Trending
+DESCRIPTION: LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.
+KEYWORDS: a-stock, ai-agent, aigc, llm, quant, quantitative-finance, quantitative-trading
+
+NAME: LadybirdBrowser/ladybird
+URL: https://github.com/LadybirdBrowser/ladybird
+STARS: 70,419 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +3,784 this month on official GitHub Trending
+DESCRIPTION: Truly independent web browser
+KEYWORDS: browser, browser-engine
+
+
+================================================================================
+4. AI agents, agent skills, MCP, Claude Code, Grok and automation
+Official Python/TypeScript trending extras and closely related agent/skill repos verified on the GitHub REST API on 2026-12-04. Not repeated if already in sections 1-3.
+Count in this section: 13
+================================================================================
+
+NAME: firecrawl/firecrawl
+URL: https://github.com/firecrawl/firecrawl
+STARS: 216,811 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +19,025 this month on official GitHub Trending; +5,624 this week on official GitHub Trending
+DESCRIPTION: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
+KEYWORDS: ai, ai-agents, ai-crawler, ai-scraping, ai-search, crawler, data-extraction, html-to-markdown
+
+NAME: Shubhamsaboo/awesome-llm-apps
+URL: https://github.com/Shubhamsaboo/awesome-llm-apps
+STARS: 146,878 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +144 today on official GitHub Trending
+DESCRIPTION: 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.
+KEYWORDS: agents, llms, python, rag
+
+NAME: nextlevelbuilder/ui-ux-pro-max-skill
+URL: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+STARS: 158,709 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +613 today on official GitHub Trending; +13,999 this month on official GitHub Trending
+DESCRIPTION: An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.
+KEYWORDS: ai-skills, antigravity, claude, claude-code, codex, command-line, copilot, cursor-ai
+
+NAME: vercel-labs/skills
+URL: https://github.com/vercel-labs/skills
+STARS: 42,346 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +4,388 this month on official GitHub Trending
+DESCRIPTION: The open agent skills tool - npx skills
+KEYWORDS: agent-skills, ai-agents
+
+NAME: anthropics/claude-plugins-official
+URL: https://github.com/anthropics/claude-plugins-official
+STARS: 49,151 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +744 this week on official GitHub Trending
+DESCRIPTION: Official, Anthropic-managed directory of high quality Claude Code Plugins.
+KEYWORDS: claude-code, mcp, skills
+
+NAME: google/skills
+URL: https://github.com/google/skills
+STARS: 25,572 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +3,768 this month on official GitHub Trending
+DESCRIPTION: Agent Skills for Google products and technologies
+KEYWORDS: google, googlecloud, skills
+
+NAME: google-gemini/gemini-skills
+URL: https://github.com/google-gemini/gemini-skills
+STARS: 5,063 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +294 this week on official GitHub Trending
+DESCRIPTION: Skills for the Gemini API, SDK and model/agent interactions
+KEYWORDS: gemini, gemini-api, skills
+
+NAME: n8n-io/nod
+URL: https://github.com/n8n-io/nod
+STARS: 6,755 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +2,652 this week on official GitHub Trending
+DESCRIPTION: Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.
+KEYWORDS: agents, ai-agent, ai-assistant, anthropic, automation, browser-automation, computer-use, electron
+
+NAME: nightly-labs/openbot
+URL: https://github.com/nightly-labs/openbot
+STARS: 14,276 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +8,858 this month on official GitHub Trending
+DESCRIPTION: A local-first desktop workspace for persistent AI teammates. Run Codex, Claude, and Grok with dedicated workspaces, task queues, file sharing, browser control, and agent-to-agent collaboration.
+KEYWORDS: ai-agents, bun, codex, electron, local-first, macos, solidjs, typescript
+
+NAME: CopilotKit/OpenBot
+URL: https://github.com/CopilotKit/OpenBot
+STARS: 14,681 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +4,721 this month on official GitHub Trending
+DESCRIPTION: The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.
+KEYWORDS: ag-ui, agent-governance, ai-agents, browser-automation, copilotkit, generative-ui, mcp
+
+NAME: ahujasid/mcp-for-blender
+URL: https://github.com/ahujasid/mcp-for-blender
+STARS: 37,221 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +4,005 this month on official GitHub Trending
+DESCRIPTION: Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.
+KEYWORDS: 3d-modeling, ai, blender, blender-addon, blender-mcp, claude, generative-ai, llm
+
+NAME: Jakeschincariol/instagram-agent-skill
+URL: https://github.com/Jakeschincariol/instagram-agent-skill
+STARS: 12,053 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +6,997 this month on official GitHub Trending
+DESCRIPTION: Thirteen Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, and a humanizer. Free, MIT.
+KEYWORDS: agent-skills, ai-agents, claude-code
+
+NAME: WhiteTowerAI/ohmygame
+URL: https://github.com/WhiteTowerAI/ohmygame
+STARS: 5,313 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +282 today on official GitHub Trending; +1,446 this week on official GitHub Trending
+DESCRIPTION: The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app. Game canvas.  Bring your own key.
+KEYWORDS: ai-coding, ai-coding-agent, ai-game-design, ai-game-dev, ai-game-development, ai-image, ai-video, canvas
+
+
+================================================================================
+5. Hottest new repos created in the last 14 days (created after 2026-11-20)
+Source: official GitHub Search API, created:>2026-11-20, sort by stars, 4 December 2026. A cluster of console-emulation / title-runner repos also ranked here; this list keeps one community tracker (portwatch-vi) and skips NSFW tool indexes. forma is included because it is a new agent-facing Blender-class tool.
+Count in this section: 9
+================================================================================
+
+NAME: 4lwayz/portwatch-vi
+URL: https://github.com/4lwayz/portwatch-vi
+STARS: 8,438 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.
+KEYWORDS: open-source
+
+NAME: wrong-nebula/forma
+URL: https://github.com/wrong-nebula/forma
+STARS: 7,418 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server
+KEYWORDS: 3d, 3mf, ai-agents, cad, gltf, mcp, rust, step
+
+NAME: EL4CTEO/fast-anything
+URL: https://github.com/EL4CTEO/fast-anything
+STARS: 6,415 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
+KEYWORDS: agent-skills, ai-agents, claude-code, claude-code-plugin, codex, developer-tools, ffi, mcp
+
+NAME: alesha-pro/llm.asm
+URL: https://github.com/alesha-pro/llm.asm
+STARS: 5,794 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.
+KEYWORDS: assembly, avx2, bare-metal, llm, machine-learning, nasm, osdev, qwen
+
+NAME: nexu-io/opengame
+URL: https://github.com/nexu-io/opengame
+STARS: 5,440 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta,...
+KEYWORDS: agent-skills, ai-agents, ai-game-generator, claude-code, codex, deepseek, deepseek-harness, dsh
+
+NAME: DeadInternetStudios/100x-engineer-skill
+URL: https://github.com/DeadInternetStudios/100x-engineer-skill
+STARS: 4,231 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
+KEYWORDS: agent-skills, ai-agents, claude-code, codex, cursor, formal-verification
+
+NAME: xikhar/papercraft
+URL: https://github.com/xikhar/papercraft
+STARS: 2,892 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style
+KEYWORDS: agent-skills, ai-agents, animation
+
+NAME: baidu/Unlimited-SVG
+URL: https://github.com/baidu/Unlimited-SVG
+STARS: 2,800 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything
+KEYWORDS: open-source
+
+NAME: clipy-recorder/clipy
+URL: https://github.com/clipy-recorder/clipy
+STARS: 1,955 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: The AI-native screen recorder. Record your screen and talk; the people you share it with and your AI agents both get it.
+KEYWORDS: agent-readable, ai-agents, arec, claude-code, codex, cursor, local-first, macos
+
+
+================================================================================
+6. Awesome related projects — AI video, shorts, animation, TTS, editors (inspiration and adjacent work)
+Verified on the GitHub REST API on 2026-12-04 unless footnoted. Credit to every author. Toonflow-app is included from an official Search API hit after a REST timeout. Capped at 80 total repos in this file.
+Count in this section: 23
+================================================================================
+
+NAME: harry0703/MoneyPrinterTurbo
+URL: https://github.com/harry0703/MoneyPrinterTurbo
+STARS: 147,554 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.
+KEYWORDS: ai-video-generator, content-creation, ffmpeg, instagram-reels, llm, python, short-video, subtitles
+
+NAME: debpalash/VoiceStudio
+URL: https://github.com/debpalash/VoiceStudio
+STARS: 122,722 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.
+KEYWORDS: ai, audiobook, cuda, dubbing, elevenlabs-alternative, huggingface, local-first, mlx
+
+NAME: heygen-com/hyperframes
+URL: https://github.com/heygen-com/hyperframes
+STARS: 95,800 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.
+KEYWORDS: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation, claude-code, ffmpeg
+
+NAME: OpenMontageInc/OpenMontage
+URL: https://github.com/OpenMontageInc/OpenMontage
+STARS: 85,539 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.
+KEYWORDS: agent, agentic-ai, ai, claude, copilot, cursor, elevenlabs, ffmpeg
+
+NAME: remotion-dev/remotion
+URL: https://github.com/remotion-dev/remotion
+STARS: 77,628 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: 🎥      Make videos programmatically with React
+KEYWORDS: javascript, react, video
+
+NAME: ManimCommunity/manim
+URL: https://github.com/ManimCommunity/manim
+STARS: 43,442 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +104 today on official GitHub Trending; +457 this week on official GitHub Trending
+DESCRIPTION: A community-maintained Python framework for creating mathematical animations.
+KEYWORDS: animations, hacktoberfest, manim, math, python
+
+NAME: hypit-ai/hypit
+URL: https://github.com/hypit-ai/hypit
+STARS: 32,407 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.
+KEYWORDS: agentic-ai, ai, ai-agents, ai-video, compiler, dsl, ffmpeg, generative-ai
+
+NAME: lemomo-ai/lemo-opuscar
+URL: https://github.com/lemomo-ai/lemo-opuscar
+STARS: 25,424 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的
+KEYWORDS: agent-skills, ai-agents, ai-short-film, ai-video, animation, canvas, claude, claude-code
+
+NAME: Vincentwei1021/video-shotcraft
+URL: https://github.com/Vincentwei1021/video-shotcraft
+STARS: 24,849 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +8,238 this month on official GitHub Trending
+DESCRIPTION: AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.
+KEYWORDS: agent-skills, ai-agents, ai-video, claude-code, claude-code-skills, claude-skills, codex, motion-design
+
+NAME: jub0t/Concat
+URL: https://github.com/jub0t/Concat
+STARS: 24,620 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: The open-source CapCut alternative.
+KEYWORDS: ffmpeg, free-video-editor, model-context-protocol, non-linear-editor, offline-first, open-source-video-editor, self-hosted, video-editing
+
+NAME: HBAI-Ltd/Toonflow-app
+URL: https://github.com/HBAI-Ltd/Toonflow-app
+STARS: 23,685 stars (GitHub Search API, 2026-12-04, Europe/Skopje; REST GET timed out, not a REST snapshot)
+DESCRIPTION: Open-source AI short-drama / toon studio: script, storyboard, character and scene assets, image and video generation on an infinite canvas.
+KEYWORDS: ai-video, animation, storytelling, video-generation
+
+NAME: Wan-Video/Wan2.2
+URL: https://github.com/Wan-Video/Wan2.2
+STARS: 19,188 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Wan: Open and Advanced Large-Scale Video Generative Models
+KEYWORDS: aigc, video-generation
+
+NAME: k2-fsa/OmniVoice
+URL: https://github.com/k2-fsa/OmniVoice
+STARS: 17,744 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +745 this week on official GitHub Trending
+DESCRIPTION: High-Quality Voice Cloning TTS for 600+ Languages
+KEYWORDS: tts
+
+NAME: JuneYaooo/rea-video
+URL: https://github.com/JuneYaooo/rea-video
+STARS: 16,210 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。
+KEYWORDS: agent-skills, ai-video, aigc-detection, claude-code, codex, ffmpeg, prompt-engineering, remotion
+
+NAME: Lightricks/LTX-Video
+URL: https://github.com/Lightricks/LTX-Video
+STARS: 11,599 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Official repository for LTX-Video
+KEYWORDS: diffusion-models, dit, image-to-video, image-to-video-generation, text-to-video, text-to-video-generation
+
+NAME: mutonby/openshorts
+URL: https://github.com/mutonby/openshorts
+STARS: 10,244 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment detection, face tracking, subtitles and dubbing. Self-host free with Docker (MIT), or use the cloud with GPU speed from $12/mo. MCP server and API for AI agents.
+KEYWORDS: agent-skills, ai-clip-generator, ai-clipping, ai-video-editor, auto-reframe, clip-generator, mcp-server, open-source
+
+NAME: kaomei/stickman-video-director
+URL: https://github.com/kaomei/stickman-video-director
+STARS: 9,912 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).
+KEYWORDS: agent-skills, ai-animation-generator, ai-video-production, animation, claude-code, claude-skills, codex-skill, content-creation
+
+NAME: Anil-matcha/AI-Youtube-Shorts-Generator
+URL: https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator
+STARS: 6,709 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Open-source alternative to Opus Clip, Vidyo.ai, Klap & SubMagic. Turn long-form YouTube videos into viral 9:16 shorts using LLM highlight detection, Whisper transcription, and auto vertical cropping — free, no watermarks, no per-clip credits.
+KEYWORDS: 2short-ai-alternative, ai-clip-generator, ai-clipping, auto-clip, auto-crop, highlight-detection, klap-alternative, llm
+
+NAME: darkzOGx/youtube-automation-agent
+URL: https://github.com/darkzOGx/youtube-automation-agent
+STARS: 5,502 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: 🎬 Open-source, self-hosted AI agent that runs a YouTube channel end to end: researches topics, writes scripts, generates narration, visuals and video, optimizes SEO, and publishes after your approval, then learns from analytics. Works with Gemini, OpenAI, OpenRouter, DeepSeek...
+KEYWORDS: ai-agents, automation, content-automation, content-creation, content-strategy, google-gemini, javascript, nodejs
+
+NAME: EL4CTEO/blender-skills
+URL: https://github.com/EL4CTEO/blender-skills
+STARS: 4,797 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Professional Blender 5.3 workflows as Agent Skills for Claude Code, Codex, Gemini CLI, Copilot and Cursor: modeling, UVs, PBR, baking, rigging, animation, export and QA.
+KEYWORDS: 3d, agent-skills, ai-agents, blender, blender-python, bpy, claude-code, claude-skills
+
+NAME: alexgreensh/anidoodle
+URL: https://github.com/alexgreensh/anidoodle
+STARS: 2,695 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +590 this week on official GitHub Trending
+DESCRIPTION: Art and animation, written as code. Illustrations, loops, interactive web art, launch-videos and scored films in dozens of styles, identical on every render.
+KEYWORDS: agent-skills, animation, canvas, claude-code, claude-plugin, claude-skills, codex-plugin, creative-code
+
+NAME: vincentsch/explainroo
+URL: https://github.com/vincentsch/explainroo
+STARS: 1,583 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1))
+DESCRIPTION: Explainer videos and product demos made by your AI agent. Free and open source: a local voice (Kokoro), word timing (Whisper) and a canvas renderer turn a script into a narrated MP4.
+KEYWORDS: ai-agents, animation, canvas, claude-code, codex, explainer-video, ffmpeg, javascript
+
+NAME: Hao0321/Editkin
+URL: https://github.com/Hao0321/Editkin
+STARS: 723 stars (GitHub REST API, 2026-12-04, Europe/Skopje (UTC+1)); +116 today on official GitHub Trending
+DESCRIPTION: Community source for Editkin, a local-first video editor with an editable timeline and structured AI commands
+KEYWORDS: ai-video-editing, local-first, open-source, tauri, typescript, video-editor
+
+
+================================================================================
+TOTAL REPOSITORIES IN THIS FILE: 80
+All entries were checked against GitHub official sources on 2026-12-04.
+Dropped / not listed: unverified third-party star totals; a Search API NSFW
+tools index that appeared in new-repo results; most console title-runner repos
+from the same new-repo list (kept portwatch-vi only, as a public tracker);
+and some adjacent-but-less-central tools so the file stays within 80 entries.
+================================================================================

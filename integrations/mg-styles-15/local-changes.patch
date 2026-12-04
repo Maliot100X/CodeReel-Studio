@@ -1,0 +1,992 @@
+diff --git a/demos/04-3d-render/blender/render.py b/demos/04-3d-render/blender/render.py
+index 88903f7..b9c5c3b 100644
+--- a/demos/04-3d-render/blender/render.py
++++ b/demos/04-3d-render/blender/render.py
+@@ -16,14 +16,29 @@ ap.add_argument('--shutter', default='')          # per-frame override 'f=val,f=
+ ap.add_argument('--nolink', action='store_true')  # v5: render without the dot (ball + its shadow/reflection)
+ a = ap.parse_args(argv)
+ DEMO = os.environ.get('MG_ROOT', os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))) + '/demos/04-3d-render'
+-DEV = os.environ.get('MG_DEVICE', 'METAL')
++DEV = os.environ.get('MG_DEVICE', 'METAL').upper()
+ sc = bpy.context.scene
+ prefs = bpy.context.preferences.addons['cycles'].preferences
+-prefs.compute_device_type = DEV; prefs.get_devices()
+-for d in prefs.devices:
+-    d.use = d.type == DEV
+-print('devices', [(d.name, d.type, d.use) for d in prefs.devices], flush=True)
+-sc.cycles.device = 'GPU'
++# MG_DEVICE=NONE or CPU uses Cycles CPU (no Metal/CUDA/OPTIX required).
++if DEV in ('NONE', 'CPU'):
++    prefs.compute_device_type = 'NONE'
++    try:
++        prefs.get_devices()
++    except Exception:
++        pass
++    sc.cycles.device = 'CPU'
++    try:
++        sc.cycles.denoising_use_gpu = False
++    except Exception:
++        pass
++    print('devices CPU (MG_DEVICE=%s)' % DEV, flush=True)
++else:
++    prefs.compute_device_type = DEV
++    prefs.get_devices()
++    for d in prefs.devices:
++        d.use = d.type == DEV
++    print('devices', [(d.name, d.type, d.use) for d in prefs.devices], flush=True)
++    sc.cycles.device = 'GPU'
+ sc.render.resolution_percentage = a.pct
+ if a.samples: sc.cycles.samples = a.samples
+ if a.thresh: sc.cycles.adaptive_threshold = a.thresh
+diff --git a/demos/04-3d-render/blender/scene.py b/demos/04-3d-render/blender/scene.py
+index d624d40..a826582 100644
+--- a/demos/04-3d-render/blender/scene.py
++++ b/demos/04-3d-render/blender/scene.py
+@@ -33,12 +33,22 @@ def hexcol(h, a=1.0):
+ sc.render.engine = 'CYCLES'
+ cy = sc.cycles
+ prefs = bpy.context.preferences.addons['cycles'].preferences
+-DEV = os.environ.get('MG_DEVICE', 'METAL')      # v5: OPTIX / CUDA on the Linux render box
+-prefs.compute_device_type = DEV
+-prefs.get_devices()
+-for d in prefs.devices:
+-    d.use = d.type == DEV
+-cy.device = 'GPU'
++DEV = os.environ.get('MG_DEVICE', 'METAL').upper()      # v5: OPTIX / CUDA on the Linux render box; NONE/CPU = Cycles CPU
++if DEV in ('NONE', 'CPU'):
++    prefs.compute_device_type = 'NONE'
++    try:
++        prefs.get_devices()
++    except Exception:
++        pass
++    cy.device = 'CPU'
++    gpu_denoise = False
++else:
++    prefs.compute_device_type = DEV
++    prefs.get_devices()
++    for d in prefs.devices:
++        d.use = d.type == DEV
++    cy.device = 'GPU'
++    gpu_denoise = True
+ cy.samples = 24
+ cy.use_adaptive_sampling = True
+ cy.adaptive_threshold = 0.035
+@@ -46,7 +56,7 @@ cy.adaptive_min_samples = 12
+ cy.use_denoising = True
+ cy.denoiser = 'OPENIMAGEDENOISE'
+ try:
+-    cy.denoising_use_gpu = True
++    cy.denoising_use_gpu = gpu_denoise
+ except Exception:
+     pass
+ cy.max_bounces = 8; cy.diffuse_bounces = 3; cy.glossy_bounces = 4; cy.transmission_bounces = 4
+diff --git a/demos/16-story-30s/cues.json b/demos/16-story-30s/cues.json
+new file mode 100644
+index 0000000..9b74a94
+--- /dev/null
++++ b/demos/16-story-30s/cues.json
+@@ -0,0 +1,10 @@
++{
++ "fps": 30, "duration": 30.0, "bpm": 72, "bar": 3.3333333, "key": "D",
++ "notes": "Single source of truth for picture (film.js) and sound (audio.py). Times in seconds.",
++ "act1": { "title1": 1.1, "title2": 4.4, "moon": 2.0, "horizonLight": 7.4 },
++ "act2": { "gust": 10.0, "cloudsIn": [10.0, 13.0], "rain": [11.0, 18.2], "flash1": 13.333, "flash2": 14.5,
++           "bigWave": [15.0, 17.0], "crash": 15.8, "snuff": 16.0, "smokeEnd": 17.6, "heart": 16.9 },
++ "windows": [18.0, 18.55, 18.95, 19.25, 19.48, 19.66, 19.8, 19.9, 19.96, 19.5, 19.74, 19.86, 19.93, 19.98],
++ "act3": { "riser": [18.0, 20.0], "hero": 20.0, "beamDown": [20.7, 21.7], "beamHit": 21.7, "relight": 22.0,
++           "flamePop": 22.25, "cloudsOut": [22.0, 25.0], "sunrise": [23.5, 28.0], "title": 26.667, "titleSub": 27.6, "end": 30.0 }
++}
+diff --git a/demos/16-story-30s/audio.py b/demos/16-story-30s/audio.py
+new file mode 100644
+index 0000000..837b468
+--- /dev/null
++++ b/demos/16-story-30s/audio.py
+@@ -0,0 +1,235 @@
++#!/usr/bin/env python3
++"""16-story-30s soundtrack — "KEEP A LIGHT ON".  72 BPM, D (major -> minor storm -> major), bar = 3.333 s, 9 bars = 30.000 s.
++All picture hits are read from cues.json (same file the film reads).
++  Act 1 (0-10)   piano + harp over a warm pad, sea bed; the lantern motif A4-D5-F#5.
++  Act 2 (10-18)  gust, D minor drone, rain + wind, timpani roll into the wave (15.8), the flame is snuffed (16.0):
++                 the music tape-stops, silence, heartbeat, a single ember.
++  Act 3 (18-30)  one window = one bell note (14 of them, accelerating), riser, the lighthouse drop at 20.0 (timpani, choir,
++                 sub), the beam finds the boat (21.7), the relight (22.0/22.25), the motif returns in D major, title chord 26.667.
++Writes out/audio.wav (48 kHz stereo, 30.000 s, -14 LUFS, TP <= -1 dBTP)."""
++import sys, json, os
++import numpy as np
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib', 'audio'))
++import mgaudio as mg
++from mgaudio import sfx, drums, synth, fm, theory, seq, samples as SM, filters as F, fx
++from mgaudio.core import Sound, noise_st, SR, ns
++
++C = json.load(open(os.path.join(HERE, 'cues.json')))
++A2, A3 = C['act2'], C['act3']
++DUR = 30.0
++BPM = 72.0
++BEAT = 60 / BPM          # 0.8333 s
++BAR = 4 * BEAT           # 3.3333 s
++
++m = mg.Mix(DUR, bpm=BPM, anchor=0.0)
++m.group('music').level = -20
++piano, harp = SM.inst('piano'), SM.inst('harp')
++def P(n, d=None, v=.6): return piano.play(n, d, v)
++def H(n, d=None, v=.55): return harp.play(n, d, v)
++
++# ------------------------------------------------------------------ harmony (per bar / half bar)
++CH = {  # name -> (pad voicing midi list as note names)
++ 'D':   ['D3', 'A3', 'E4', 'F#4'],   'Bm': ['B2', 'F#3', 'A3', 'D4'],  'G':  ['G2', 'D3', 'B3', 'D4'],  'A': ['A2', 'E3', 'A3', 'C#4'],
++ 'Dm':  ['D3', 'A3', 'E4', 'F4'],    'Bb': ['Bb2', 'F3', 'A3', 'D4'],  'Gm': ['G2', 'D3', 'Bb3', 'D4'], 'Dmaj9': ['D3', 'A3', 'E4', 'F#4', 'A4'],
++ 'Dhi': ['D3', 'A3', 'D4', 'F#4', 'A4'],
++}
++SEGS = [  # (t0, t1, chord)
++ (0.0, BAR, 'D'), (BAR, 2 * BAR, 'Bm'), (2 * BAR, 2 * BAR + 2 * BEAT * 2, 'G'), (2 * BAR + 2 * BEAT * 2, 3 * BAR, 'A'),
++ (3 * BAR, 3 * BAR + 2 * BEAT * 2, 'Dm'), (3 * BAR + 2 * BEAT * 2, 4 * BAR, 'Bb'),
++ (4 * BAR, 4 * BAR + 2 * BEAT * 2, 'Gm'), (4 * BAR + 2 * BEAT * 2, 15.95, 'Bb'),
++ (6 * BAR, 6 * BAR + BAR, 'Dhi'), (7 * BAR, 7 * BAR + 2 * BEAT * 2, 'G'), (7 * BAR + 2 * BEAT * 2, 8 * BAR, 'A'),
++ (8 * BAR, 30.0, 'Dmaj9'),
++]
++def tones(name, shift=0): return [theory.midi(n) + shift for n in CH[name]]
++
++# ------------------------------------------------------------------ pad
++pad = m.track('pad', level=-24, sends={'hall': -9}, hp=140)
++pad3 = m.track('pad3', level=-24, sends={'hall': -9}, hp=140, group='sfx')
++for a, b, nm in SEGS:
++    dark = nm in ('Dm', 'Bb', 'Gm')
++    (pad3 if a >= 20 else pad).add(synth.pad(tones(nm), b - a + .8, .7, 'dark' if dark else ('choir' if a >= 20 else 'warm'), attack=min(1.0, (b - a) * .4), release=1.2), a)
++pad.automate('gain', [(0, -3), (3, 0), (9.5, 0), (10.5, -2), (15.9, 0)])
++pad3.automate('gain', [(20, -4), (20.5, 2), (26, 2), (26.7, 4), (30, 2)])
++# bass / sub
++bass = m.track('bass', level=-24)
++bass3 = m.track('bass3', level=-24, group='sfx')
++for a, b, nm in SEGS:
++    root = theory.midi(CH[nm][0]) - 12
++    if a >= 2 and a < 15.9 or a >= 20:
++        (bass3 if a >= 20 else bass).add(synth.bass(root, min(b - a, 3.2), .7, 'sub'), a)
++bass.automate('gain', [(0, -30), (2.0, -30), (3.3, -4), (15.9, 0)])
++bass3.automate('gain', [(20, 2), (30, 0)])
++# drone for the storm / dark
++drone = m.track('drone', level=-28, sends={'hall': -6}, group='sfx')
++drone.add(synth.pad(['D2', 'A2', 'D3'], 7.0, .8, 'dark', attack=2.5, release=1.0), 10.0)
++drone.add(synth.pad(['D2', 'A2', 'F3'], 5.4, .8, 'dark', attack=.8, release=1.0), 14.0)
++drone.add(synth.pad(['D2', 'A2'], 3.6, .6, 'dark', attack=1.5, release=1.8), 16.8)   # keeps the dark from going dead
++drone.automate('gain', [(10, -8), (13.3, 0), (15.9, 2), (16.0, -6), (17.5, -9), (19.9, -2)])
++
++# ------------------------------------------------------------------ act 1: piano motif + harp arpeggio
++pn = m.track('piano', level=-22, sends={'hall': -7})
++mot = [(0.0, 'A4', 1.6, .55), (1 * BEAT, 'D5', 1.2, .55), (2 * BEAT, 'F#5', 1.6, .55), (3 * BEAT, 'E5', 1.0, .5),
++       (4 * BEAT, 'D5', 1.8, .5), (5.5 * BEAT, 'A4', 1.0, .45), (6 * BEAT, 'B4', 1.4, .5), (7 * BEAT, 'D5', 1.2, .5),
++       (8 * BEAT, 'F#5', 1.6, .52), (9 * BEAT, 'A5', 1.6, .55), (10 * BEAT, 'G5', 1.0, .5), (10.5 * BEAT, 'F#5', 1.0, .5), (11 * BEAT, 'E5', 2.0, .55)]
++for t, n, d, v in mot: pn.add(P(n, d, v), t, pan=-.1)
++pn.automate('gain', [(0, 0), (9.6, 0), (10.0, -6), (15.0, -6), (16.0, -40)])
++hp_ = m.track('harp', level=-27, sends={'delay': -12, 'hall': -8})
++arp_idx = [0, 1, 2, 3, 2, 1, 2, 3]
++for a, b, nm in SEGS[:4]:
++    nt = tones(nm, 12)
++    n8 = int((b - a) / (BEAT / 2))
++    for i in range(n8):
++        t = a + i * BEAT / 2
++        if t < 1.2: continue
++        hp_.add(H(nt[arp_idx[i % 8] % len(nt)], 1.2, .4 + .12 * (i % 4 == 0)), t, pan=.25 * np.sin(i))
++hp_.automate('gain', [(0, -3), (9.9, -2), (10.5, -30)])
++
++# ------------------------------------------------------------------ act 2: tension
++kick = m.track('kick', level=-22)
++for i, t in enumerate(np.arange(13.333, 15.8, BEAT)):
++    kick.add(drums.kick('soft', .5 + .09 * i), float(t))
++kick.automate('hpf', [(0, 40), (30, 40)]) if False else None
++tym = m.track('timpani', level=-24, sends={'hall': -6})
++tym3 = m.track('timpani3', level=-20, sends={'hall': -6}, group='sfx')
++roll = [14.6, 14.9, 15.12, 15.3, 15.45, 15.57, 15.67, 15.75]
++for i, t in enumerate(roll): tym.add(SM.hit('timpani', vel=.45 + .06 * i), t, pan=(-1) ** i * .1)
++tym.add(SM.hit('timpani', vel=1.0), A2['crash'])
++# minor piano tremolo pulse under the storm
++st = m.track('storm_keys', level=-27, sends={'hall': -6})
++for k, t in enumerate(np.arange(10.4, 15.9, BEAT / 2)):
++    n = ['D3', 'F3', 'A3', 'F3'][k % 4] if t < 13.333 else ['D3', 'A3', 'Bb3', 'A3'][k % 4]
++    st.add(P(n, .6, .22 + .22 * min(1, (t - 10.4) / 5.0)), float(t), pan=.2 * (-1) ** k)
++st.automate('gain', [(10, -9), (13.3, -2), (15.9, 0), (16.0, -40)])
++
++# ------------------------------------------------------------------ act 3 music
++# window bells (one per window, in D major pentatonic, rising)
++bn = ['D4', 'F#4', 'A4', 'B4', 'D5', 'E5', 'F#5', 'A5', 'B5', 'D6', 'E6', 'F#6', 'A6', 'B6']
++wt = sorted(C['windows'])
++bel = m.track('bells', level=-14, group='sfx', sends={'hall': -6, 'delay': -12})
++for i, (t, n) in enumerate(zip(wt, bn)):
++    bel.add(fm.bell(n, 1.8, .75 if i else .6, 'celesta'), t, pan=-.05 + .035 * i)
++    if i < 5: bel.add(P(n, 1.6, .55), t, pan=-.05 + .035 * i)
++# swell pad into the drop
++sw = m.track('swell', level=-19, group='sfx', sends={'hall': -6})
++sw.add(synth.pad(['D3', 'A3', 'D4', 'A4'], 2.4, .8, 'strings', attack=1.8, release=.3), 18.0)
++sw.add(sfx.riser(2.0, 'hybrid', 'D3'), A3['hero'])           # sync = end = the drop
++sw.add(sfx.reverse_cymbal(2.0), A3['hero'])
++for i, t in enumerate([19.0, 19.35, 19.65, 19.85, 19.93]): tym3.add(SM.hit('timpani', vel=.5 + .1 * i), t)
++tym3.add(SM.hit('timpani', vel=1.0), A3['hero'], gain=4)
++tym3.add(SM.hit('timpani', vel=.7, pitch=-5), A3['hero'])
++dr = m.track('crash', level=-26, group='sfx')
++dr.add(drums.crash(), A3['hero'])
++dr.add(drums.crash(), A3['title'], gain=-3)
++# hero: sub drop + brass-ish stab
++hero = m.track('hero_sub', level=-23, group='sfx')
++hero.add(synth.b808('D1', 2.8, 1.0), A3['hero'])
++# act 3 rhythm bed (soft kick + shaker + harp arp)
++kk = m.track('kick3', level=-21, group='sfx')
++for t in np.arange(20.0, 26.66, BEAT): kk.add(drums.kick('soft', .8 if (round((t - 20) / BEAT) % 4 == 0) else .55), float(t))
++kk.add(drums.kick('soft', 1.0), A3['title'])
++shk = m.track('shaker', level=-34, pan=.3, group='sfx')
++for t in np.arange(20.0 + BEAT / 2, 26.66, BEAT / 2): shk.add(drums.shaker(.5), float(t))
++ar3 = m.track('arp3', level=-21, group='sfx', sends={'delay': -10, 'hall': -8})
++for a, b, nm in SEGS[8:11]:
++    nt = tones(nm if nm != 'Dhi' else 'D', 12)
++    n8 = int((b - a) / (BEAT / 2))
++    for i in range(n8):
++        t = a + i * BEAT / 2
++        ar3.add(H(nt[[0, 2, 1, 3, 2, 1, 3, 2][i % 8] % len(nt)] , 1.3, .5 + .12 * (i % 4 == 0)), t, pan=.3 * np.sin(i * .9))
++mel = m.track('melody', level=-18, group='sfx', sends={'hall': -6, 'delay': -14})
++M3 = [(20.0 + BEAT * 0.0, 'A5', 1.4, .8), (20.0 + BEAT * 1, 'D6', 1.0, .7), (20.0 + BEAT * 2, 'F#6', 1.6, .75), (20.0 + BEAT * 3, 'E6', .9, .65),
++      (20.0 + BEAT * 4, 'D6', 1.5, .7), (20.0 + BEAT * 5.5, 'A5', .9, .6), (20.0 + BEAT * 6, 'B5', 1.2, .65), (20.0 + BEAT * 7, 'D6', 1.0, .7),
++      (20.0 + BEAT * 8, 'F#6', 1.4, .75), (20.0 + BEAT * 9, 'A6', 1.6, .8), (20.0 + BEAT * 10, 'B6', 1.6, .75), (20.0 + BEAT * 11, 'A6', 1.4, .7),
++      (20.0 + BEAT * 12, 'F#6', 1.0, .65), (20.0 + BEAT * 13, 'E6', 1.2, .65), (20.0 + BEAT * 14, 'D6', 1.2, .7), (20.0 + BEAT * 15, 'A5', 1.4, .6)]
++for t, n, d, v in M3: mel.add(fm.bell(n, d + .8, v, 'celesta'), t, pan=.1)
++for t, n, d, v in M3[:8]: mel.add(P(n, d, v * .7), t, pan=.1)
++# final ring: title motif
++fin = m.track('final', level=-18, group='sfx', sends={'hall': -5, 'delay': -12})
++for i, n in enumerate(['A5', 'D6', 'F#6', 'A6']): fin.add(fm.bell(n, 3.0, .85, 'celesta'), A3['title'] + .05 + i * BEAT / 2, pan=-.2 + .13 * i)
++fin.add(fm.bell('D7', 3.5, .7, 'celesta'), A3['title'] + 2 * BEAT, pan=.3)
++fin.add(P('D4', 3.2, .7), A3['title']); fin.add(P('A4', 3.0, .55), A3['title'] + .1)
++
++# ------------------------------------------------------------------ beds
++def bed(color, lo, hi, seed, corr=.1):
++    n = noise_st(DUR + 1, color, seed=seed, corr=corr)
++    return Sound(F.bpf(n, np.sqrt(lo * hi), Q=.35) if hasattr(F, 'bpf') else n)
++def swell_env(n, period, depth, ph=0.0):
++    t = np.arange(n) / SR
++    return (1 - depth) + depth * (.5 + .5 * np.sin(2 * np.pi * t / period + ph))
++# sea: brown noise, slow swells every ~5.7 s
++sn = noise_st(DUR, 'brown', seed=11, corr=.3) * 1.0
++sn = np.asarray(F.lpf(sn, 700)); sn = sn * swell_env(sn.shape[-1], 5.7, .7)[None, :]
++sea = m.track('sea', level=-36, group='sfx'); sea.add(Sound(sn.astype(np.float32)), 0.0)
++sea.automate('gain', [(0, -2), (9.5, 0), (13, 5), (15.8, 7), (16.1, -8), (19.5, -12), (20.2, -4), (23, -4), (30, -2)])
++# wind: pink noise, band-limited, gusts
++wn = noise_st(DUR, 'pink', seed=21, corr=.15); wn = np.asarray(F.lpf(F.hpf(wn, 220), 2400))
++tt = np.arange(wn.shape[-1]) / SR
++gust = .35 + .65 * (.5 + .5 * np.sin(2 * np.pi * tt / 2.3 + 1.0)) * (.6 + .4 * np.sin(2 * np.pi * tt / 5.1))
++wind = m.track('wind', level=-34, group='sfx'); wind.add(Sound((wn * gust[None, :]).astype(np.float32)), 0.0)
++wind.automate('gain', [(0, -40), (9.6, -40), (10.0, -4), (13, 2), (15.9, 5), (16.15, -16), (19.5, -14), (21, -8), (23, -22), (25, -40)])
++# rain: white noise HPF 2.5k with fine texture
++rn = noise_st(DUR, 'white', seed=31, corr=.05); rn = np.asarray(F.lpf(F.hpf(rn, 2800), 11000))
++rain = m.track('rain', level=-37, group='sfx'); rain.add(Sound(rn.astype(np.float32)), 0.0)
++rain.automate('gain', [(0, -50), (10.8, -50), (11.2, -14), (13, 0), (15.9, 2), (16.15, -3), (20.5, -2), (22.8, -20), (23.5, -50)])
++
++# ------------------------------------------------------------------ sfx at visual hits
++m.sfx(sfx.whoosh(2.2, 'air', direction=-1, peak=.55), at=A2['gust'], gain=-3, pan=0)                 # the gust (10.0)
++m.sfx(sfx.impact('thud', size=.7), at=A2['gust'] + .0, gain=-8)
++m.sfx(sfx.whoosh(1.5, 'swoosh', direction=-1, peak=.5), at=11.9, gain=-9)                           # clouds sliding in
++# thunder (13.333) + second crack
++m.sfx(sfx.impact('thud', size=1.3), at=A2['flash1'], gain=-1)
++m.sfx(sfx.boom(3.2, 44.0), at=A2['flash1'] + .08, gain=-8)
++m.sfx(sfx.glitch(.22, 'crunch'), at=A2['flash1'], gain=-9)                                          # crack
++m.sfx(sfx.impact('thud', size=.8), at=A2['flash2'], gain=-5)
++m.sfx(sfx.boom(2.4, 52.0), at=14.55, gain=-8)
++# wave: rising whoosh -> crash at 15.8
++m.sfx(sfx.whoosh(1.0, 'heavy', direction=0, peak=.9), at=15.7, gain=-2)
++m.sfx(sfx.impact('thud', size=1.5), at=A2['crash'], gain=-4)
++m.sfx(sfx.splash(1.6), at=A2['crash'] + .06, gain=-1)
++m.sfx(sfx.boom(2.6, 40.0), at=A2['crash'], gain=-7)
++m.sfx(sfx.whoosh(1.1, 'soft', direction=0, peak=.2), at=16.2, gain=-8)                              # water draining
++# snuff at 16.0
++m.sfx(sfx.swish(.3), at=A2['snuff'] - .02, gain=-6)
++m.sfx(sfx.power_down(1.4), at=A2['snuff'], gain=-4)
++# heartbeats in the dark (16.9 / 17.7), ember pulses in the picture
++for th in (16.9, 17.7):
++    m.sfx(drums.kick('lofi', .9).lpf(150), at=th, gain=-15)
++    m.sfx(drums.kick('lofi', .6).lpf(130), at=th + .2, gain=-18)
++# music: tape-stop at the snuff
++try:
++    m.tape_stop(A2['snuff'] - .05, .8)
++except Exception as ex:
++    print('tape_stop skipped', ex)
++# windows: soft click/glow per window
++for i, t in enumerate(wt):
++    m.sfx(sfx.tick('wood'), at=t, gain=-16, pan=-.05 + .035 * i)
++# hero: ignition
++m.sfx(sfx.impact('cinematic', size=1.3), at=A3['hero'], gain=-1, verb=-8)
++m.sfx(sfx.boom(3.0, 46.0), at=A3['hero'], gain=-6)
++m.sfx(sfx.shimmer_hit('D6'), at=A3['hero'], gain=-6)
++m.sfx(sfx.sparkle(1.8, key='D', mode='major_pentatonic'), at=A3['hero'], gain=-8)
++# beam sweep down and find (20.7 -> 21.7)
++m.sfx(sfx.whoosh(1.4, 'air', direction=-1, peak=.78), at=A3['beamHit'], gain=-5, pan=.1)
++m.sfx(sfx.hud_scan(1.0, 1) if hasattr(sfx, 'hud_scan') else sfx.whoosh(1.0, 'sci'), at=A3['beamHit'] - .1, gain=-14) if False else None
++# relight: ember (21.7) -> spark -> pop (22.25)
++m.sfx(sfx.charge(.6), at=A3['relight'], gain=-6) if hasattr(sfx, 'charge') else None
++m.sfx(sfx.pop('soft', 1.0), at=A3['flamePop'], gain=-2)
++m.sfx(sfx.whoosh(.5, 'fire', direction=0, peak=.4), at=A3['flamePop'], gain=-5)
++m.sfx(sfx.magic(1.4, key='D', mode='major_pentatonic'), at=A3['relight'] + .05, gain=-5)
++m.sfx(sfx.ding('A6'), at=A3['flamePop'] + .05, gain=-6)
++# clouds part
++m.sfx(sfx.whoosh(2.6, 'swoosh', direction=1, peak=.5), at=A3['cloudsOut'][0] + .6, gain=-10)
++# title
++m.sfx(sfx.impact('soft', size=1.0), at=A3['title'], gain=-6)
++m.sfx(sfx.shimmer_hit('A6'), at=A3['title'] + .02, gain=-7)
++m.sfx(sfx.pen('pencil', .7, strokes=[(0.0, .6)]) if False else sfx.paper('slide', .5), at=A3['titleSub'], gain=-12)
++# gentle gulls-ish chirps at dawn (two sine blips)
++for i, t in enumerate([27.0, 27.6, 28.9]):
++    m.sfx(sfx.blip(['A6', 'E7', 'B6'][i], 'sine', dur=.18, glide=1.4), at=t, gain=-17, pan=-.4 + .4 * i)
++
++m['pad'].hp = 140
++res = m.export(os.path.join(HERE, 'out', 'audio.wav'), lufs=-14, tp=-1.2, spectrogram=os.path.join(HERE, 'out', 'audio_spec.png'), stems_dir=os.path.join(HERE, 'out', 'stems'))
++print({k: res[k] for k in ('duration', 'lufs', 'true_peak', 'stereo_corr', 'bands', 'warnings', 'longest_gap') if k in res})
++try: m.report()
++except Exception as ex: print('report skipped', ex)
+diff --git a/demos/16-story-30s/index.html b/demos/16-story-30s/index.html
+new file mode 100644
+index 0000000..143ab5b
+--- /dev/null
++++ b/demos/16-story-30s/index.html
+@@ -0,0 +1,15 @@
++<!doctype html>
++<html><head><meta charset="utf-8">
++<title>16-story-30s — KEEP A LIGHT ON</title>
++<link rel="stylesheet" href="/assets/fonts/fonts.css">
++<style>
++  html,body{margin:0;padding:0;background:#05071a;overflow:hidden;width:1920px;height:1080px}
++  #out{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
++  .f{position:absolute;left:-999px;top:0;font-family:'Instrument Serif';font-style:italic}
++  .g{position:absolute;left:-999px;top:0;font-family:'DM Sans';font-weight:600}
++</style>
++</head><body>
++<canvas id="out" width="1920" height="1080"></canvas>
++<span class="f">x</span><span class="g">x</span>
++<script type="module" src="/demos/16-story-30s/film.js"></script>
++</body></html>
+diff --git a/demos/16-story-30s/film.js b/demos/16-story-30s/film.js
+new file mode 100644
+index 0000000..3f3a05a
+--- /dev/null
++++ b/demos/16-story-30s/film.js
+@@ -0,0 +1,563 @@
++// 16-story-30s — KEEP A LIGHT ON.  Cut-paper night voyage, Canvas2D, every frame a pure function of t.
++// Layers: sky -> stars/moon/sun -> clouds -> shore (cliff, village, lighthouse) -> paper waves + boat -> rain
++//         -> big wave -> DARKNESS PLATE (cut away by light sources) -> emissive (flame, windows, lamp, beam) -> type -> grain.
++const W = 1920, H = 1080, HZ = 600;
++window.DEMO = { width: W, height: H, fps: 30, duration: 30, motionBlur: { samples: 8, shutter: 0.5 } };
++const BASE = '/demos/16-story-30s/';
++const CU = await (await fetch(BASE + 'cues.json')).json();
++
++// ------------------------------------------------------------------ helpers
++const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
++const lerp = (a, b, u) => a + (b - a) * u;
++const sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
++const outCubic = u => 1 - Math.pow(1 - clamp(u), 3);
++const outBack = (u, s = 1.9) => { u = clamp(u); const c = s + 1; return 1 + c * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); };
++const inOut = u => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
++function K(t, keys) {                       // smoothstep-interpolated keyframes [[t,v],...]
++  if (t <= keys[0][0]) return keys[0][1];
++  for (let i = 0; i < keys.length - 1; i++) {
++    const [t0, v0] = keys[i], [t1, v1] = keys[i + 1];
++    if (t < t1) return lerp(v0, v1, sm((t - t0) / (t1 - t0)));
++  }
++  return keys[keys.length - 1][1];
++}
++const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
++function vn(x, seed = 0) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i + seed * 57.3), hash(i + 1 + seed * 57.3), u); }
++function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
++const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
++const mixc = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
++const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
++// keyed colour sets: [[t, [hex...]]...]  (linear between keys with smoothstep)
++function PK(t, keys) {
++  if (t <= keys[0][0]) return keys[0][1].map(hex);
++  for (let i = 0; i < keys.length - 1; i++) {
++    const [t0, p0] = keys[i], [t1, p1] = keys[i + 1];
++    if (t < t1) { const u = sm((t - t0) / (t1 - t0)); return p0.map((c, j) => mixc(hex(c), hex(p1[j]), u)); }
++  }
++  return keys[keys.length - 1][1].map(hex);
++}
++
++// ------------------------------------------------------------------ cues (shared with audio.py)
++const A2 = CU.act2, A3 = CU.act3;
++const WIN_T = [...CU.windows].sort((a, b) => a - b);
++
++// ------------------------------------------------------------------ state curves
++const ST = t => K(t, [[9.8, 0], [13, 1], [20, 1], [22.8, .45], [25, .12], [28, .03]]);              // storm amount
++const CC = t => K(t, [[10.3, 0], [12.8, 1], [22.4, 1], [24.8, 0]]);                                  // cloud cover (for moon/stars)
++const DAWN = t => K(t, [[22.8, 0], [25.5, .55], [28, 1]]);
++const RAIN = t => K(t, [[11, 0], [13, 1], [20.5, .85], [22.8, 0]]);
++const AMB = t => K(t, [[0, .09], [1.4, .20], [3.5, .40], [9.5, .42], [12.8, .22], [15.2, .13], [15.95, .11], [16.25, .055],
++  [19.98, .055], [20.12, .22], [22, .24], [24, .42], [26.3, .74], [28.5, .93], [30, .96]]);
++const FLASH = t => {                              // lightning pulses: [t, strength]
++  let f = 0;
++  for (const [t0, s] of [[13.333, 1], [13.5, .65], [14.5, .55], [14.6, .3], [15.2, .4], [15.72, .95], [15.9, .5]]) {
++    const u = (t - t0) / 0.2; if (u >= 0 && u < 1) f = Math.max(f, s * Math.pow(1 - u, 2.2) * (u < .25 ? 1 : .8 + .2 * Math.sin(u * 40)));
++  }
++  return f;
++};
++const HERO = t => { const u = (t - A3.hero) / 0.35; return u >= 0 && u < 1 ? Math.pow(1 - u, 2) : 0; };
++// speed multiplier integral for wave phase (closed numerically once)
++const SPDI = (() => { const n = 30 * 60, a = new Float64Array(n + 2); for (let i = 1; i < n + 2; i++) { const t = (i - 1) / 60; a[i] = a[i - 1] + (1 + 0.9 * ST(t)) / 60; } return t => { const x = clamp(t, 0, 30) * 60, i = Math.floor(x); return lerp(a[i], a[i + 1], x - i); }; })();
++
++// ------------------------------------------------------------------ palettes
++const SKY = [[0, ['#0A0F2E', '#1C2C78']], [9.5, ['#0A0F2E', '#223586']], [12.8, ['#080B16', '#2A3550']], [16, ['#06080F', '#141B2E']],
++  [20, ['#080B16', '#243049']], [22.8, ['#141A33', '#3B4566']], [25.2, ['#2D3170', '#E2808A']], [28, ['#4C62AE', '#FFC48C']], [30, ['#4C62AE', '#FFC48C']]];
++const SEA = [[0, ['#2C4797', '#25408A', '#1D3478', '#162A66', '#101F52', '#0B1740']], [10, ['#2C4797', '#25408A', '#1D3478', '#162A66', '#101F52', '#0B1740']],
++  [13, ['#34425E', '#2C3A55', '#25324B', '#1D293E', '#161F31', '#101726']], [21, ['#34425E', '#2C3A55', '#25324B', '#1D293E', '#161F31', '#101726']],
++  [24.5, ['#B26E8A', '#9A5F86', '#7C5084', '#5F4482', '#473A79', '#352F68']], [28, ['#F2A27E', '#D98880', '#B3708A', '#8A5A8E', '#654A8A', '#47397C']], [30, ['#F2A27E', '#D98880', '#B3708A', '#8A5A8E', '#654A8A', '#47397C']]];
++const CLD = [[0, ['#3F55A5', '#33478F', '#283A78']], [12, ['#46557A', '#364464', '#262F48']], [22, ['#46557A', '#364464', '#262F48']],
++  [26, ['#F1A8A0', '#D98C9A', '#B77790']], [30, ['#F6C2A2', '#E6A0A0', '#C98398']]];
++const CLIFF = [[0, ['#16204F', '#101842']], [12.5, ['#171D33', '#10162A']], [22, ['#171D33', '#10162A']], [26, ['#8A5876', '#5E4376']], [30, ['#A86A7A', '#6E4F80']]];
++const PAPER = '#F6E7C8';
++
++// ------------------------------------------------------------------ structures (seeded)
++const R = mulberry(20260412);
++const STARS = Array.from({ length: 170 }, () => ({ x: R() * W, y: R() * 560, r: .8 + R() * 1.8, ph: R() * 6.28, on: 2.0 + R() * 2.6, big: R() < .06 }));
++const CLOUDS = [];
++function addClouds(layer, n, yLo, yHi, wLo, wHi, enter, speed) {
++  for (let i = 0; i < n; i++) {
++    const w = lerp(wLo, wHi, R()), h = w * (.20 + R() * .1), nb = 5 + (R() * 3 | 0);
++    const bumps = Array.from({ length: nb }, (_, j) => { const u = (j + .5) / nb; return { dx: (u - .5) * w * .92 + (R() - .5) * 30, r: h * (.55 + .5 * Math.sin(u * Math.PI)) * (.75 + R() * .5) }; });
++    CLOUDS.push({ layer, x0: -300 + (i + R() * .8) * (2500 / n), y: lerp(yLo, yHi, R()), w, h, bumps, enter, speed });
++  }
++}
++addClouds(0, 7, 150, 330, 460, 720, 0, 10);
++addClouds(1, 7, 270, 470, 520, 820, .6, 16);
++addClouds(2, 6, 70, 300, 720, 1050, 1.2, 24);
++const RAINS = Array.from({ length: 320 }, () => ({ x: R() * 2600 - 300, y: R() * 1300, l: 40 + R() * 70, v: 1800 + R() * 1200, a: .35 + R() * .5 }));
++const BIRDS = Array.from({ length: 6 }, (_, i) => ({ x: 300 + i * 110 + R() * 60, y: 180 + (i % 3) * 55 + R() * 40, ph: R() * 6, s: .8 + R() * .5 }));
++const BOLT = (() => { const r = mulberry(7), pts = [[560, 0]]; let x = 560, y = 0; while (y < 560) { y += 40 + r() * 50; x += (r() - .5) * 90; pts.push([x, y]); } return pts; })();
++
++// shore geometry (local px, y up negative, sea level 0)
++const PROF = [[-1100, 16], [-800, 14], [-700, -8], [-600, -41], [-460, -88], [-330, -143], [-210, -204], [-110, -258], [-20, -292], [120, -299], [260, -286], [400, -224], [560, -122], [700, -41], [900, 0]];
++const gy = x => { for (let i = 0; i < PROF.length - 1; i++) { const [x0, y0] = PROF[i], [x1, y1] = PROF[i + 1]; if (x <= x1) return lerp(y0, y1, clamp((x - x0) / (x1 - x0))); } return 0; };
++const HOUSES = (() => { const r = mulberry(99), a = []; let x = -690; for (let i = 0; i < 14; i++) { const w = 46 + r() * 26; a.push({ x: x + w / 2, w, h: 34 + r() * 20, roof: 20 + r() * 12, tone: r(), dir: r() < .5 ? -1 : 1, wx: (r() - .5) * w * .3 }); x += w + 10 + r() * 14; } return a; })();
++HOUSES.forEach((h, i) => { h.by = gy(h.x) + 6; h.i = i; h.t = WIN_T[i]; });
++const SHORE_AX = 1650;
++const shoreS = t => K(t, [[0, .36], [10, .55], [16, .6], [19, .72], [28, .86], [30, .88]]);
++const shoreXY = (lx, ly, s) => [SHORE_AX + lx * s, HZ + 8 + ly * s];
++const LH = { x: 70, base: gy(70) + 4, h: 240 };
++
++// ------------------------------------------------------------------ canvases / assets
++const cv = document.getElementById('out'), c = cv.getContext('2d', { alpha: false });
++const mk = (w, h) => { const e = document.createElement('canvas'); e.width = w; e.height = h; return e; };
++const plate = mk(W, H), pc = plate.getContext('2d');
++const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
++const [gImg, pImg] = await Promise.all([loadImg('/assets/textures/grain/grain_fine_2048.png'), loadImg('/assets/textures/paper/Paper001_4K_color.jpg')]);
++const paperC = mk(W, H); paperC.getContext('2d').drawImage(pImg, 0, 0, W, H);
++const vig = mk(W, H); { const v = vig.getContext('2d'), g = v.createRadialGradient(W / 2, H / 2, H * .42, W / 2, H / 2, H * 1.0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(2,3,12,.62)'); v.fillStyle = g; v.fillRect(0, 0, W, H); }
++await Promise.all([document.fonts.load('italic 120px "Instrument Serif"'), document.fonts.load('600 24px "DM Sans"')]);
++
++// ------------------------------------------------------------------ camera
++let CAM = { dx: 0, dy: 0, rot: 0, z: 1.05 };
++function camAt(t) {
++  const st = ST(t);
++  let amp = 2 + 9 * st + 24 * Math.pow(clamp(1 - Math.abs(t - 13.333) / .35), 2) + 34 * Math.pow(clamp(1 - Math.abs(t - A2.crash) / .5), 2);
++  amp *= (t > 16.2 && t < 20 ? .3 : 1);
++  const f = 1.4 + 3 * st;
++  return { dx: (vn(t * f, 1) - .5) * 2 * amp, dy: (vn(t * f, 2) - .5) * 2 * amp * .7, rot: (vn(t * f * .7, 3) - .5) * 2 * (amp * .00045), z: 1.05 + .012 * (t / 30) + .03 * Math.pow(clamp(1 - Math.abs(t - A2.crash) / .4), 2) };
++}
++const toScreen = (x, y) => {
++  const cx = x - W / 2, cy = y - H / 2, co = Math.cos(CAM.rot), si = Math.sin(CAM.rot);
++  return [W / 2 + CAM.dx + (cx * co - cy * si) * CAM.z, H / 2 + CAM.dy + (cx * si + cy * co) * CAM.z];
++};
++const camBegin = () => { c.save(); c.translate(W / 2 + CAM.dx, H / 2 + CAM.dy); c.rotate(CAM.rot); c.scale(CAM.z, CAM.z); c.translate(-W / 2, -H / 2); };
++
++// ------------------------------------------------------------------ waves
++const WB = [HZ + 14, HZ + 85, HZ + 160, HZ + 235, HZ + 320, HZ + 410];
++const WA = [5, 9, 14, 20, 27, 34], WF = [.0060, .0050, .0042, .0036, .0030, .0026], WS = [26, 44, 70, 110, 170, 260];
++function waveY(k, x, t, st) {
++  const p = (x + SPDI(t) * WS[k]) * WF[k] + k * 1.7;
++  const s1 = Math.sin(p), sh = s1 > 0 ? Math.pow(s1, 1 + st * 1.1) : s1;
++  const A = WA[k] * (1 + st * (1.2 + .22 * k)) * (1 + .5 * Math.sin(t * .3 + k));
++  return WB[k] - A * (sh + .42 * Math.sin(p * 2.37 + 1.3 + k)) + (st * 14 * k) * Math.sin(p * .5);
++}
++
++// ------------------------------------------------------------------ boat
++function boatState(t) {
++  const st = ST(t), bx = K(t, [[0, 700], [22, 700], [30, 1010]]);
++  const y0 = waveY(3, bx, t, st) + 6;
++  const slope = (waveY(3, bx + 90, t, st) - waveY(3, bx - 90, t, st)) / 180;
++  let pitch = Math.atan(slope) * (1.0 + st * 1.2) + Math.sin(t * 1.3) * (.02 + .05 * st) + Math.sin(t * 2.9 + 1) * .03 * st;
++  const wv = K(t, [[14.6, 0], [15.5, 1], [15.9, .3], [16.5, 0]]);   // wave heave
++  pitch = Math.max(-.2, Math.min(.2, pitch)) + .30 * wv;
++  return { x: bx, y: y0 - 16 * wv, pitch };
++}
++const LOC = { lx: 112, ly: -118 };   // lantern in boat space
++function boatXY(b, lx, ly) { const co = Math.cos(b.pitch), si = Math.sin(b.pitch); return [b.x + lx * co - ly * si, b.y + lx * si + ly * co]; }
++// flame state
++function flameState(t) {
++  let size = 1, lean = 0.05, out = 0, ember = 0;
++  const gust = K(t, [[14.8, 0], [15.9, 1]]);
++  lean += gust * 1.0 + .08 * st01(t) + .06 * Math.sin(t * 9);
++  if (t < 16.0) size = 1 - .28 * gust + .07 * Math.sin(t * 31) * gust;
++  if (t >= 16.0 && t < A3.relight) { size = 0; out = 1; }
++  if (t >= 15.55 && t < 16.0) size *= .55 + .45 * Math.abs(Math.sin((t - 15.55) * 38));         // sputter
++  if (t >= A3.relight) {
++    const u = (t - A3.flamePop) / .55;
++    size = t < A3.flamePop ? 0 : outBack(u, 2.6);
++    lean = .05 + .05 * Math.sin(t * 5); out = 0;
++  }
++  // ember: after snuff and again as the beam lands
++  if (t >= 16.0 && t < A3.relight) {
++    let e = K(t, [[16.0, 1], [17.9, .08], [21.0, .06]]);
++    for (const th of [16.9, 17.1, 17.7, 17.9]) e += .5 * Math.pow(clamp(1 - Math.abs(t - th - .06) / .12), 2);
++    if (t > A3.beamHit) e = lerp(.1, 1, sm((t - A3.beamHit) / .3));
++    ember = clamp(e, 0, 1.2);
++  }
++  return { size, lean, out, ember };
++}
++const st01 = t => ST(t);
++
++// ------------------------------------------------------------------ drawing: sky & sky bodies
++function drawSky(t, sky) {
++  const g = c.createLinearGradient(0, 0, 0, HZ + 40);
++  g.addColorStop(0, rgb(sky[0])); g.addColorStop(1, rgb(sky[1]));
++  c.fillStyle = g; c.fillRect(-100, -100, W + 200, H + 200);
++  // sunrise glow band
++  const d = DAWN(t);
++  if (d > 0) { const gg = c.createLinearGradient(0, HZ - 380, 0, HZ + 40); gg.addColorStop(0, 'rgba(255,200,140,0)'); gg.addColorStop(1, `rgba(255,190,120,${.5 * d})`); c.fillStyle = gg; c.fillRect(-100, HZ - 380, W + 200, 440); }
++}
++function drawStars(t) {
++  const vis = (1 - CC(t)) * (1 - DAWN(t)), flick = FLASH(t);
++  if (vis <= 0.01) return;
++  c.save(); c.globalCompositeOperation = 'lighter';
++  for (const s of STARS) {
++    const a = clamp((t - s.on) / .35) * vis * (.55 + .45 * Math.sin(t * 2.2 + s.ph)) * (1 - flick * .7);
++    if (a <= .01) continue;
++    c.fillStyle = `rgba(255,243,214,${a})`;
++    const sz = s.r * (s.big ? 2.2 : 1);
++    c.beginPath(); c.arc(s.x, s.y, sz, 0, 6.283); c.fill();
++    if (s.big) { c.strokeStyle = `rgba(255,243,214,${a * .55})`; c.lineWidth = 1.6; const L = 11 + 3 * Math.sin(t * 2 + s.ph); c.beginPath(); c.moveTo(s.x - L, s.y); c.lineTo(s.x + L, s.y); c.moveTo(s.x, s.y - L); c.lineTo(s.x, s.y + L); c.stroke(); }
++  }
++  c.restore();
++}
++const MOON = { x: 1010, y: 210, r: 74 };
++function moonAlpha(t) { return clamp((t - CU.act1.moon) / 1.2) * (1 - CC(t)) * (1 - K(t, [[22.5, 0], [24.4, 1]])); }
++function drawMoon(t) {
++  const a = moonAlpha(t); if (a <= 0.01) return;
++  const rise = outCubic((t - CU.act1.moon) / 2.4), y = MOON.y + (1 - rise) * 60;
++  c.save(); c.globalAlpha = a;
++  for (let i = 3; i >= 1; i--) { c.fillStyle = `rgba(255,240,200,${.05 * i})`; c.beginPath(); c.arc(MOON.x, y, MOON.r + i * 26, 0, 6.283); c.fill(); }
++  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(MOON.x + 6, y + 8, MOON.r, 0, 6.283); c.fill();
++  c.fillStyle = '#F6EBCB'; c.beginPath(); c.arc(MOON.x, y, MOON.r, 0, 6.283); c.fill();
++  c.fillStyle = '#E4D5AE'; for (const [dx, dy, rr] of [[-24, -14, 14], [18, 20, 20], [28, -26, 9], [-10, 30, 8]]) { c.beginPath(); c.arc(MOON.x + dx, y + dy, rr, 0, 6.283); c.fill(); }
++  c.restore();
++}
++function sunY(t) { return K(t, [[23.2, HZ + 120], [28.5, HZ - 150], [30, HZ - 168]]); }
++function drawSun(t) {
++  const d = DAWN(t); if (d <= 0.01) return; const x = 560, y = sunY(t);
++  c.save(); c.globalAlpha = d;
++  for (let i = 4; i >= 1; i--) { c.fillStyle = `rgba(255,214,150,${.07 * i})`; c.beginPath(); c.arc(x, y, 110 + i * 46, 0, 6.283); c.fill(); }
++  c.fillStyle = '#FFE7B0'; c.beginPath(); c.arc(x, y, 100, 0, 6.283); c.fill();
++  c.fillStyle = '#FFF4D2'; c.beginPath(); c.arc(x - 8, y - 6, 78, 0, 6.283); c.fill();
++  c.restore();
++}
++
++// ------------------------------------------------------------------ clouds
++function drawClouds(t, layerSet) {
++  const pal = PK(t, CLD);
++  for (const cl of CLOUDS) {
++    if (!layerSet.includes(cl.layer)) continue;
++    const e0 = A2.cloudsIn[0] + cl.enter * .6, e = outCubic((t - e0) / 2.6);
++    const x0 = A3.cloudsOut[0] + cl.layer * .35, x = inOut(clamp((t - x0) / 2.8));
++    if (e <= 0 || x >= 1) continue;
++    const X = cl.x0 + (1 - e) * 2700 - x * 3000 - (t - 10) * cl.speed, col = pal[cl.layer];
++    const lit = HERO(t) * .5;
++    const draw = (ox, oy, style) => {
++      c.fillStyle = style; c.beginPath();
++      for (const b of cl.bumps) { c.moveTo(X + ox + b.dx + b.r, cl.y + oy - b.r * .55); c.arc(X + ox + b.dx, cl.y + oy - b.r * .55, b.r, 0, 6.283); }
++      c.rect(X + ox - cl.w * .5, cl.y + oy - cl.h * .30, cl.w, cl.h * .30); c.fill();
++    };
++    if (X < -700 || X > W + 700) continue;
++    draw(0, 14, 'rgba(0,0,0,.28)');
++    draw(0, 0, rgb(mixc(col, [255, 224, 160], lit)));
++    // lower edge highlight band (paper thickness)
++    c.fillStyle = rgb(mixc(col, [0, 0, 0], .22)); c.fillRect(X - cl.w * .5, cl.y - 6, cl.w, 6);
++  }
++}
++function drawWisps(t) {
++  const a = (1 - CC(t)) * (1 - DAWN(t)) * clamp(t / 2); if (a < .02) return;
++  c.save(); c.fillStyle = `rgba(60,86,170,${.42 * a})`;
++  for (let i = 0; i < 4; i++) { const x = ((i * 640 - t * (8 + i * 3)) % 2600 + 2600) % 2600 - 300, y = 380 + i * 36; c.beginPath(); c.ellipse(x, y, 330 - i * 30, 14, 0, 0, 6.283); c.fill(); }
++  c.restore();
++}
++
++// ------------------------------------------------------------------ shore / lighthouse
++function lampState(t) { return t >= A3.hero ? 1 : 0; }
++function lampXY(t) { const s = shoreS(t); return shoreXY(LH.x, LH.base - LH.h - 20, s); }
++function drawShore(t, cliffCol, dawn) {
++  const s = shoreS(t);
++  c.save(); c.translate(SHORE_AX, HZ + 8); c.scale(s, s);
++  const poly = (off, dy, col) => { c.fillStyle = rgb(col); c.beginPath(); c.moveTo(PROF[0][0] + off, 220); for (const [x, y] of PROF) c.lineTo(x + off, y + dy); c.lineTo(PROF[PROF.length - 1][0] + off, 220); c.closePath(); c.fill(); };
++  poly(60, -16, mixc(cliffCol[0], [0, 0, 0], .15));
++  // houses
++  for (const h of HOUSES) {
++    const tone = mixc(hex('#E3D3B4'), hex('#C9B58F'), h.tone), bx = h.x - h.w / 2, by = h.by;
++    const wall = mixc(tone, cliffCol[0], .35 * (1 - dawn));
++    c.fillStyle = 'rgba(0,0,0,.30)'; c.fillRect(bx + 5, by - h.h + 5, h.w, h.h);
++    c.fillStyle = rgb(wall); c.fillRect(bx, by - h.h, h.w, h.h + 4);
++    c.fillStyle = rgb(mixc(hex('#B5483A'), hex('#6A3A55'), h.tone * .6 + (1 - dawn) * .25));
++    c.beginPath(); c.moveTo(bx - 7, by - h.h); c.lineTo(h.x + h.dir * 6, by - h.h - h.roof); c.lineTo(bx + h.w + 7, by - h.h); c.closePath(); c.fill();
++    c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(h.x + h.wx + 14, by - h.h * .66, 9, 13); // second (dark) window
++    c.fillStyle = 'rgba(14,18,40,.9)'; c.fillRect(h.x + h.wx - 7, by - h.h * .66, 14, 17);   // lit window frame (dark until lit)
++  }
++  poly(0, 0, cliffCol[1]);
++  // lighthouse tower
++  const lx = LH.x, b = LH.base, th = LH.h, wb = 46, wt = 29;
++  c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.moveTo(lx - wb + 8, b); c.lineTo(lx - wt + 8, b - th); c.lineTo(lx + wt + 8, b - th); c.lineTo(lx + wb + 8, b); c.fill();
++  const bands = 5;
++  for (let i = 0; i < bands; i++) {
++    const y0 = b - th * i / bands, y1 = b - th * (i + 1) / bands, w0 = lerp(wb, wt, i / bands), w1 = lerp(wb, wt, (i + 1) / bands);
++    c.fillStyle = i % 2 === 0 ? rgb(mixc(hex('#E9DDC3'), cliffCol[0], .25 * (1 - dawn))) : rgb(mixc(hex('#C9473A'), cliffCol[0], .2 * (1 - dawn)));
++    c.beginPath(); c.moveTo(lx - w0, y0); c.lineTo(lx - w1, y1); c.lineTo(lx + w1, y1); c.lineTo(lx + w0, y0); c.closePath(); c.fill();
++  }
++  c.fillStyle = '#1A1E3A'; c.fillRect(lx - wt - 9, b - th - 6, wt * 2 + 18, 9);                        // gallery
++  c.fillStyle = '#111530'; c.fillRect(lx - 21, b - th - 36, 42, 30);                                    // lamp room (glass drawn emissive)
++  c.fillStyle = '#8E2F2F'; c.beginPath(); c.moveTo(lx - 28, b - th - 36); c.lineTo(lx, b - th - 62); c.lineTo(lx + 28, b - th - 36); c.closePath(); c.fill();
++  c.beginPath(); c.arc(lx, b - th - 66, 4, 0, 6.283); c.fill();
++  c.restore();
++}
++function windowScreen(h, t) { const s = shoreS(t); return shoreXY(h.x + h.wx, h.by - h.h * .66 + 8, s); }
++
++// ------------------------------------------------------------------ boat drawing (pre-plate body, post-plate lantern)
++function drawBoat(t, b) {
++  const fs = flameState(t), bow = K(t, [[15.0, 0], [16.2, 1], [16.9, 1], [21.7, 1], [22.6, 0]]);
++  c.save(); c.translate(b.x, b.y); c.rotate(b.pitch);
++  // hull
++  c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.moveTo(-118, -26); c.quadraticCurveTo(-96, 24, -66, 30); c.lineTo(86, 30); c.quadraticCurveTo(122, 12, 142, -34); c.quadraticCurveTo(0, -10, -118, -26); c.fill();
++  c.fillStyle = '#E4CFA2'; c.beginPath(); c.moveTo(-125, -32); c.quadraticCurveTo(-100, 14, -70, 24); c.lineTo(80, 24); c.quadraticCurveTo(114, 8, 134, -40); c.quadraticCurveTo(0, -14, -125, -32); c.fill();
++  c.fillStyle = PAPER; c.beginPath(); c.moveTo(-125, -32); c.quadraticCurveTo(-100, 14, -70, 24); c.lineTo(80, 24); c.quadraticCurveTo(114, 8, 134, -40); c.quadraticCurveTo(0, -4, -125, -32); c.fill();
++  c.strokeStyle = '#C8553D'; c.lineWidth = 6; c.beginPath(); c.moveTo(-108, -12); c.quadraticCurveTo(0, 2, 122, -22); c.stroke();
++  // mast + sail (billows with wind)
++  const bil = 18 + 26 * ST(t) * (t < 15.5 ? 1 : .4);
++  c.fillStyle = '#2B2F55'; c.fillRect(-3, -176, 6, 150);
++  c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.moveTo(11, -162); c.quadraticCurveTo(-8 - bil, -100, -100, -38); c.lineTo(11, -38); c.fill();
++  c.fillStyle = '#F2E3C0'; c.beginPath(); c.moveTo(6, -170); c.quadraticCurveTo(-6 - bil, -104, -96, -44); c.lineTo(6, -44); c.closePath(); c.fill();
++  c.fillStyle = '#E2CFA4'; c.beginPath(); c.moveTo(6, -170); c.quadraticCurveTo(-2 - bil * .5, -108, -34, -44); c.lineTo(6, -44); c.closePath(); c.fill();
++  // bowsprit pole to lantern
++  c.strokeStyle = '#2B2F55'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(104, -38); c.lineTo(112, -150); c.quadraticCurveTo(112, -168, 130, -166); c.stroke();
++  // figure
++  c.save(); c.translate(56, -26); c.rotate(.5 * bow * .75);
++  c.fillStyle = '#C8553D'; c.beginPath(); c.moveTo(0, -78); c.quadraticCurveTo(-30, -30, -32, 0); c.lineTo(32, 0); c.quadraticCurveTo(26, -30, 6, -78); c.closePath(); c.fill();
++  c.translate(0, -84); c.rotate(.62 * bow);
++  c.fillStyle = PAPER; c.beginPath(); c.arc(0, 0, 14, 0, 6.283); c.fill();
++  c.fillStyle = '#2B2F55'; c.beginPath(); c.moveTo(-20, -4); c.lineTo(0, -34); c.lineTo(20, -4); c.closePath(); c.fill();
++  c.restore();
++  c.restore();
++}
++function drawLantern(t, b) {
++  const fs = flameState(t), [lx, ly] = [LOC.lx, LOC.ly];
++  c.save(); c.translate(b.x, b.y); c.rotate(b.pitch); c.translate(lx, ly);
++  const sway = Math.sin(t * 2.1) * .04 + (t > 12.5 && t < 22 ? Math.sin(t * 3.7) * .07 * ST(t) : 0); c.rotate(sway);
++  // frame / glass
++  const glow = clamp(fs.size) * .9 + fs.ember * .25;
++  const gl = c.createLinearGradient(0, -26, 0, 28);
++  gl.addColorStop(0, rgb(mixc([30, 36, 70], [255, 214, 120], glow))); gl.addColorStop(1, rgb(mixc([22, 28, 56], [255, 160, 70], glow)));
++  c.fillStyle = gl; c.beginPath(); c.roundRect(-17, -26, 34, 54, 7); c.fill();
++  // flame (12 fps hand-made wobble)
++  const ft = Math.floor(t * 12) / 12, wob = (vn(ft * 9, 5) - .5), wob2 = (vn(ft * 7 + 3, 6) - .5);
++  if (fs.size > .01) {
++    const sz = fs.size, lean = fs.lean + wob * .25, hgt = (30 + 5 * wob2) * sz, wd = 11 * (1 + .1 * wob2) * Math.min(sz, 1.3);
++    c.save(); c.translate(0, 18); c.rotate(lean * .5); c.scale(1, 1 - .15 * Math.max(0, sz - 1));
++    c.fillStyle = '#FF6B3D'; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-wd * 1.5, -hgt * .15, -wd * .9, -hgt * .7, lean * 14, -hgt); c.bezierCurveTo(wd * .9, -hgt * .7, wd * 1.5, -hgt * .15, 0, 0); c.fill();
++    c.fillStyle = '#FFC24A'; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-wd, -hgt * .1, -wd * .55, -hgt * .55, lean * 8, -hgt * .78); c.bezierCurveTo(wd * .55, -hgt * .55, wd, -hgt * .1, 0, 0); c.fill();
++    c.fillStyle = '#FFF6D8'; c.beginPath(); c.ellipse(0, -hgt * .18, wd * .32, hgt * .2, 0, 0, 6.283); c.fill();
++    c.restore();
++  }
++  if (fs.ember > 0.01) { c.fillStyle = `rgba(255,${90 + 60 * fs.ember | 0},40,${clamp(fs.ember)})`; c.beginPath(); c.arc(0, 19, 3.5 + 2 * fs.ember, 0, 6.283); c.fill(); }
++  // frame bars + cap + ring
++  c.strokeStyle = '#161A38'; c.lineWidth = 4; c.beginPath(); c.roundRect(-17, -26, 34, 54, 7); c.moveTo(-6, -26); c.lineTo(-6, 28); c.moveTo(6, -26); c.lineTo(6, 28); c.stroke();
++  c.fillStyle = '#161A38'; c.beginPath(); c.moveTo(-22, -26); c.lineTo(0, -44); c.lineTo(22, -26); c.closePath(); c.fill(); c.fillRect(-20, 26, 40, 7);
++  c.beginPath(); c.arc(0, -50, 7, 0, 6.283); c.lineWidth = 3; c.stroke();
++  c.restore();
++}
++
++// ------------------------------------------------------------------ rain / big wave / bolt
++function drawRain(t, alpha) {
++  const ri = RAIN(t); if (ri <= .01) return;
++  c.save(); c.lineCap = 'round'; c.globalCompositeOperation = 'lighter';
++  const slant = -.30 - .18 * ST(t);
++  for (const r of RAINS) {
++    const tt = t * r.v, y = ((r.y + tt) % 1400) - 150, x = r.x + (r.y + tt - y) * slant * -0 + y * slant * .6 - tt * slant * .0;
++    const X = ((x % 2600) + 2600) % 2600 - 300;
++    c.strokeStyle = `rgba(190,215,255,${r.a * ri * alpha})`; c.lineWidth = 1.8 + r.a * 1.2;
++    c.beginPath(); c.moveTo(X, y); c.lineTo(X + r.l * slant, y + r.l); c.stroke();
++  }
++  c.restore();
++}
++function bigWaveTop(t) { return K(t, [[14.9, 1260], [15.78, 340], [16.12, 400], [16.75, 1260]]); }
++const bigF = (t, x) => bigWaveTop(t) + 70 * Math.sin(x / 190 + t * 1.6) + 38 * Math.sin(x / 83 - t * 2.4);
++function drawBigWave(t) {
++  const top = bigWaveTop(t); if (top > 1200) return;
++  const col = '#233C86', st = 1;
++  const f = x => bigF(t, x);
++  c.save();
++  c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.moveTo(-100, H + 200); for (let x = -100; x <= W + 100; x += 14) c.lineTo(x, f(x) - 22); c.lineTo(W + 100, H + 200); c.fill();
++  c.fillStyle = col; c.beginPath(); c.moveTo(-100, H + 200); for (let x = -100; x <= W + 100; x += 14) c.lineTo(x, f(x)); c.lineTo(W + 100, H + 200); c.fill();
++  c.fillStyle = '#2C4A9E'; c.beginPath(); c.moveTo(-100, H + 200); for (let x = -100; x <= W + 100; x += 14) c.lineTo(x, f(x) + 120 + 30 * Math.sin(x / 120 + t)); c.lineTo(W + 100, H + 200); c.fill();
++  for (const [dy, cc, amp] of [[190, '#2F55B0', 40], [300, '#3B66C2', 55]]) { c.fillStyle = cc; c.beginPath(); c.moveTo(-100, H + 200); for (let x = -100; x <= W + 100; x += 14) c.lineTo(x, f(x) + dy + amp * Math.sin(x / 150 - t * 2)); c.lineTo(W + 100, H + 200); c.fill(); }
++  c.fillStyle = '#EEF3FF';                                                                      // paper foam scallops
++  for (let x = -60; x < W + 80; x += 54) { const r = 22 + 12 * hash(x * .13), y = f(x) + 4; c.beginPath(); c.arc(x, y + 6, r, Math.PI, 0); c.fill(); }
++  c.restore();
++}
++function drawBolt(t) {
++  const u = (t - 13.333) / .22; if (u < 0 || u > 1) return;
++  c.save(); c.strokeStyle = '#F4F8FF'; c.lineWidth = 9 * (1 - u * .6); c.lineJoin = 'miter'; c.shadowColor = '#BFD6FF'; c.shadowBlur = 40;
++  const n = Math.ceil(BOLT.length * clamp(u * 5)); c.beginPath(); BOLT.slice(0, n).forEach(([x, y], i) => i ? c.lineTo(x + 600, y + 40) : c.moveTo(x + 600, y + 40)); c.globalAlpha = Math.pow(1 - u, .5); c.stroke(); c.restore();
++}
++
++// ------------------------------------------------------------------ main scene
++function drawScene(t) {
++  const st = ST(t), sky = PK(t, SKY), sea = PK(t, SEA), cliff = PK(t, CLIFF), b = boatState(t), dawn = DAWN(t);
++  camBegin();
++  drawSky(t, sky); drawStars(t); drawMoon(t); drawSun(t); drawWisps(t);
++  drawClouds(t, [0, 1]);
++  drawShore(t, cliff, dawn);
++  drawClouds(t, [2]);
++  // waves 0..2
++  const waveLayer = (k) => {
++    const ys = [], xs = []; for (let x = -120; x <= W + 120; x += 12) { xs.push(x); ys.push(waveY(k, x, t, st) + (vn(x * .02 + Math.floor(t * 12) * 3.1, k + 9) - .5) * 1.6); }
++    c.fillStyle = 'rgba(0,0,0,.30)'; c.beginPath(); c.moveTo(xs[0], H + 100); xs.forEach((x, i) => c.lineTo(x, ys[i] - 11)); c.lineTo(xs[xs.length - 1], H + 100); c.fill();
++    c.fillStyle = rgb(sea[k]); c.beginPath(); c.moveTo(xs[0], H + 100); xs.forEach((x, i) => c.lineTo(x, ys[i])); c.lineTo(xs[xs.length - 1], H + 100); c.fill();
++    c.strokeStyle = rgb(mixc(sea[k], [255, 255, 255], .22), .55); c.lineWidth = 3; c.beginPath(); xs.forEach((x, i) => i ? c.lineTo(x, ys[i] + 1.5) : c.moveTo(x, ys[i] + 1.5)); c.stroke();
++    if (st > .3 && k >= 2) { c.fillStyle = `rgba(238,244,255,${.55 * st})`; for (let i = 2; i < xs.length - 2; i += 3) { const d = ys[i - 1] - ys[i], d2 = ys[i + 1] - ys[i]; if (d > 3 && d2 > 3) { c.beginPath(); c.arc(xs[i], ys[i] + 4, 6 + st * 5, Math.PI, 0); c.fill(); } } }
++  };
++  waveLayer(0); waveLayer(1); waveLayer(2);
++  drawBoat(t, b);
++  waveLayer(3); waveLayer(4); waveLayer(5);
++  drawRain(t, 1);
++  drawBigWave(t);
++  c.restore();
++  return { b, sea };
++}
++
++// ------------------------------------------------------------------ lights, plate, emissive
++function beamAngle(t, L, boatP) {
++  const tgt = Math.atan2(boatP[1] - L[1] - 30, L[0] - boatP[0]);        // below horizontal (+) pointing left
++  const up = -.24 + .05 * Math.sin(t * 1.3);
++  if (t < A3.beamDown[0]) return up;
++  if (t < A3.beamHit) return lerp(up, tgt, inOut((t - A3.beamDown[0]) / (A3.beamHit - A3.beamDown[0])));
++  return tgt + .012 * Math.sin(t * 1.7);
++}
++function drawLightsAndPlate(t, info) {
++  const b = info.b, amb = clamp(AMB(t) + .8 * FLASH(t) + .6 * HERO(t), 0, 1), dark = clamp(1 - amb, .02, .975);
++  const fs = flameState(t), lantP = boatXY(b, LOC.lx, LOC.ly - 2), lant = toScreen(lantP[0], lantP[1]);
++  const flick = 1 + .05 * (vn(Math.floor(t * 12) * 3.3, 11) - .5) * 2 * Math.min(1, fs.size);
++  let rl = K(t, [[0, 300], [2, 470], [10, 520], [14.5, 430], [15.7, 380]]) * flick;
++  if (t >= 15.7) rl = K(t, [[15.7, 380], [16.12, 0]]);
++  if (t >= A3.relight) rl = 640 * outBack((t - A3.flamePop) / .8, 1.4) * clamp((t - A3.relight) / .3) + K(t, [[24, 0], [28, 380]]);
++  if (fs.size < .02 && t < A3.relight) rl = Math.max(rl, 0) + 70 * fs.ember;          // ember glow
++  const lights = [];
++  const dz = CAM.z;
++  if (rl > 1) lights.push({ x: lant[0], y: lant[1] - 10, r: rl * dz, a: 1 });
++  const ma = moonAlpha(t); if (ma > .02) { const my = toScreen(MOON.x, MOON.y)[1]; lights.push({ x: toScreen(MOON.x, MOON.y)[0], y: my, r: 820 * dz, a: .55 * ma }); }
++  // windows
++  const wins = [];
++  for (const h of HOUSES) {
++    const u = (t - h.t) / .22; if (u < 0) continue;
++    const [wx, wy] = windowScreenCam(h, t), s = shoreS(t) * dz, pop = outBack(u, 2.2);
++    lights.push({ x: wx, y: wy, r: (70 + 60 * (t - h.t < .3 ? 1 : 0)) * s * 2.0 * Math.min(1, pop), a: .95 });
++    wins.push({ x: wx, y: wy, s, pop, h });
++  }
++  // lighthouse lamp + beam + pool
++  const Lp = lampXY(t), Ls = toScreen(Lp[0], Lp[1]);
++  const lampOn = t >= A3.hero, beams = [];
++  if (lampOn) {
++    const heroU = clamp((t - A3.hero) / .4), bAng = beamAngle(t, Lp, [b.x + 40, b.y - 60]), I = K(t, [[20, 1], [24, .9], [28.5, .6], [30, .55]]);
++    lights.push({ x: Ls[0], y: Ls[1], r: 760 * dz * outCubic(heroU) * shoreS(t) / .6, a: .9 * I });
++    const pool = K(t, [[21.0, 0], [21.8, 360], [24, 420], [28, 360]]); const bp = toScreen(b.x + 40, b.y - 70);
++    if (t > A3.beamDown[0] + .6) lights.push({ x: bp[0], y: bp[1], r: pool * dz, a: .85 * I });
++    beams.push({ a: bAng, I, from: Ls });
++  }
++  // plate
++  pc.globalCompositeOperation = 'source-over'; pc.clearRect(0, 0, W, H);
++  pc.fillStyle = `rgba(4,7,22,${dark})`; pc.fillRect(0, 0, W, H);
++  pc.globalCompositeOperation = 'destination-out';
++  for (const L of lights) {
++    const g = pc.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r);
++    g.addColorStop(0, `rgba(0,0,0,${L.a})`); g.addColorStop(.3, `rgba(0,0,0,${L.a * .72})`); g.addColorStop(.65, `rgba(0,0,0,${L.a * .28})`); g.addColorStop(1, 'rgba(0,0,0,0)');
++    pc.fillStyle = g; pc.fillRect(L.x - L.r, L.y - L.r, L.r * 2, L.r * 2);
++  }
++  for (const B of beams) {
++    const len = 2800, hw = .05 * (1 + .6 * (1 - clamp((t - A3.hero) / 1.0)) ), a0 = B.a;
++    const dx = -Math.cos(a0), dy = Math.sin(a0), nx = -dy, ny = dx;
++    const p1 = [B.from[0] + (dx * len + nx * len * hw), B.from[1] + (dy * len + ny * len * hw)], p2 = [B.from[0] + (dx * len - nx * len * hw), B.from[1] + (dy * len - ny * len * hw)];
++    B.pts = [p1, p2, dx, dy, len];
++    const g = pc.createLinearGradient(B.from[0], B.from[1], B.from[0] + dx * len, B.from[1] + dy * len);
++    g.addColorStop(0, `rgba(0,0,0,${.95 * B.I})`); g.addColorStop(.5, `rgba(0,0,0,${.6 * B.I})`); g.addColorStop(1, 'rgba(0,0,0,0)');
++    pc.fillStyle = g; pc.beginPath(); pc.moveTo(B.from[0], B.from[1]); pc.lineTo(p1[0], p1[1]); pc.lineTo(p2[0], p2[1]); pc.closePath(); pc.fill();
++  }
++  c.drawImage(plate, 0, 0);
++  // -------- emissive pass (screen space; lantern etc. re-use camera transform)
++  c.save(); c.globalCompositeOperation = 'screen';
++  for (const L of lights) { if (L.a < .3 || L.r > 900) continue; const g = c.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r * .9); g.addColorStop(0, `rgba(255,170,70,${.30 * L.a})`); g.addColorStop(1, 'rgba(255,150,60,0)'); c.fillStyle = g; c.fillRect(L.x - L.r, L.y - L.r, L.r * 2, L.r * 2); }
++  c.restore();
++  for (const B of beams) {
++    const [p1, p2, dx, dy, len] = B.pts;
++    c.save(); c.globalCompositeOperation = 'screen';
++    const g = c.createLinearGradient(B.from[0], B.from[1], B.from[0] + dx * len, B.from[1] + dy * len);
++    g.addColorStop(0, `rgba(255,240,190,${.62 * B.I})`); g.addColorStop(.25, `rgba(255,226,160,${.30 * B.I})`); g.addColorStop(.7, `rgba(255,214,140,${.12 * B.I})`); g.addColorStop(1, 'rgba(255,214,140,0)');
++    c.fillStyle = g; c.beginPath(); c.moveTo(B.from[0], B.from[1]); c.lineTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.closePath(); c.fill();
++    c.restore();
++  }
++  camBegin();
++  // windows (emissive)
++  for (const h of HOUSES) {
++    const u = (t - h.t) / .22; if (u < 0) continue;
++    const s = shoreS(t), [wx, wy] = shoreXY(h.x + h.wx, h.by - h.h * .66 + 8, s), pop = Math.max(.01, outBack(u, 2.2));
++    c.fillStyle = (t - h.t < .12) ? '#FFFFFF' : '#FFD27A'; c.fillRect(wx - 7 * s * pop, wy - 8.5 * s * pop, 14 * s * pop, 17 * s * pop);
++    c.fillStyle = '#FFAA4A'; c.fillRect(wx - 7 * s * pop, wy + 3 * s * pop, 14 * s * pop, 5.5 * s * pop);
++  }
++  // lamp glass
++  { const s = shoreS(t), lx = LH.x, b0 = LH.base - LH.h, [gx, gy2] = shoreXY(lx, b0 - 21, s); const on = lampOn ? 1 : 0;
++    const gl = (t > 7.3 && t < 7.7 && !on) ? .25 * Math.sin((t - 7.3) / .4 * Math.PI) : 0;
++    c.fillStyle = on ? (HERO(t) > .05 ? '#FFFFFF' : '#FFF1B8') : rgb(mixc([26, 32, 70], [255, 210, 130], gl * 2));
++    c.fillRect(gx - 17 * s, gy2 - 12 * s, 34 * s, 24 * s);
++    if (on) { c.save(); c.globalCompositeOperation = 'screen'; const hu = clamp((t - A3.hero) / 1.2); const rays = 12;
++      c.strokeStyle = `rgba(255,244,200,${.7 * (1 - hu * .75)})`; c.lineWidth = 3; c.translate(gx, gy2);
++      for (let i = 0; i < rays; i++) { const a = i * Math.PI * 2 / rays + t * .15, L1 = (50 + 330 * (i % 2 ? .55 : 1)) * outCubic(hu) * s * 1.2; c.beginPath(); c.moveTo(Math.cos(a) * 14 * s, Math.sin(a) * 14 * s); c.lineTo(Math.cos(a) * L1, Math.sin(a) * L1); c.stroke(); }
++      const ring = (t - A3.hero) / .9; if (ring > 0 && ring < 1) { c.strokeStyle = `rgba(255,240,200,${.8 * (1 - ring)})`; c.lineWidth = 5 * (1 - ring) + 1; c.beginPath(); c.arc(0, 0, outCubic(ring) * 900 * s, 0, 6.283); c.stroke(); }
++      c.restore(); }
++  }
++  c.save(); { const top = bigWaveTop(t); if (top < 1200) { c.beginPath(); c.moveTo(-200, -200); c.lineTo(W + 200, -200); for (let x = W + 200; x >= -200; x -= 20) c.lineTo(x, bigF(t, x) - 6); c.closePath(); c.clip(); } }
++  // smoke wisp after snuff
++  if (t > 16.1 && t < CU.act2.smokeEnd + .2) {
++    const lp = boatXY(b, LOC.lx, LOC.ly), u = (t - 16.1) / 1.6, al = clamp(1 - u) * clamp((t - 16.1) / .15) * .8;
++    c.save(); c.strokeStyle = `rgba(215,222,240,${al * .55})`; c.lineWidth = 6 - 3 * clamp(u); c.lineCap = 'round'; c.beginPath();
++    for (let i = 0; i <= 24; i++) { const f = i / 24, y = lp[1] + 6 - f * 170 * clamp(u * 1.2 + .1), x = lp[0] + Math.sin(f * 7 + t * 2) * 16 * f + f * f * 40; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.restore();
++  }
++  drawLantern(t, b);
++  // sparks: calm embers + relight burst
++  { c.save(); c.globalCompositeOperation = 'lighter';
++    const lp = boatXY(b, LOC.lx, LOC.ly - 20), size = flameState(t).size;
++    if (size > .3 && (t < 15.5 || t > A3.flamePop)) for (let i = 0; i < 7; i++) { const per = 2.4 + i * .35, u = ((t * 1 + i * .93) % per) / per, x = lp[0] + 10 + Math.sin(u * 9 + i) * 22 + u * 60 * (1 + ST(t)) * -1 - 10, y = lp[1] - u * 130 - 20; c.fillStyle = `rgba(255,${170 + 50 * u | 0},90,${(1 - u) * .8 * clamp(size)})`; c.beginPath(); c.arc(x, y, 2.4 * (1 - u) + .8, 0, 6.283); c.fill(); }
++    const bu = (t - A3.flamePop) / .9; if (bu > 0 && bu < 1) for (let i = 0; i < 26; i++) { const a = hash(i * 3.1) * 6.283 - 1.57, sp = 120 + hash(i * 7.7) * 380, x = lp[0] + Math.cos(a) * sp * outCubic(bu), y = lp[1] + 20 + Math.sin(a) * sp * outCubic(bu) + 140 * bu * bu; c.fillStyle = `rgba(255,${190 + hash(i) * 50 | 0},110,${(1 - bu) * .95})`; c.beginPath(); c.arc(x, y, 3.2 * (1 - bu) + .6, 0, 6.283); c.fill(); }
++    c.restore(); }
++  c.restore();
++  drawBolt(t);
++  c.restore();
++  // birds at dawn
++  const dw = clamp((t - 26.2) / 1.2);
++  if (dw > 0) { c.save(); c.strokeStyle = `rgba(52,40,92,${.85 * dw})`; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
++    for (const bd of BIRDS) { const x = bd.x + (t - 26) * 70 * bd.s, y = bd.y - (t - 26) * 8 + Math.sin(t * 1.5 + bd.ph) * 10, fl = Math.sin(t * 7 + bd.ph) * 12 * bd.s; c.beginPath(); c.moveTo(x - 24 * bd.s, y + fl * .5); c.quadraticCurveTo(x - 10 * bd.s, y - 10 * bd.s - fl, x, y); c.quadraticCurveTo(x + 10 * bd.s, y - 10 * bd.s - fl, x + 24 * bd.s, y + fl * .5); c.stroke(); }
++    c.restore(); }
++  // flash / hero overlays
++  const fl = FLASH(t); if (fl > .01) { c.fillStyle = `rgba(200,220,255,${.42 * fl})`; c.fillRect(0, 0, W, H); }
++  const hr = HERO(t); if (hr > .01) { c.fillStyle = `rgba(255,236,190,${.34 * hr})`; c.fillRect(0, 0, W, H); }
++}
++function windowScreenCam(h, t) { const [x, y] = windowScreen(h, t); return toScreen(x, y); }
++
++// ------------------------------------------------------------------ type
++function letters(str, x, y, size, t0, t, opts = {}) {
++  const font = opts.font || `italic ${size}px "Instrument Serif"`, track = opts.track || 0, col = opts.col || '#FBF1D8', fade = opts.fade || 1;
++  c.save(); c.font = font; c.letterSpacing = track + 'px'; c.textBaseline = 'alphabetic';
++  for (const pass of [0, 1]) for (let i = 0; i < str.length; i++) {
++    const u = (t - t0 - i * (opts.step || .045)) / .55; if (u <= 0) continue;
++    const px = x + c.measureText(str.slice(0, i)).width, oy = (1 - outCubic(u)) * (opts.rise || 46), a = clamp(u * 2.2) * fade;
++    c.globalAlpha = a;
++    if (pass === 0) { c.fillStyle = 'rgba(2,4,18,.55)'; c.fillText(str[i], px + 5, y + oy + 7); }
++    else { c.fillStyle = col; c.fillText(str[i], px, y + oy); }
++  }
++  c.restore();
++}
++function drawType(t) {
++  const out = 1 - clamp((t - 8.2) / .9);
++  if (out > 0) {
++    letters('One lantern.', 150, 250, 118, CU.act1.title1, t, { fade: out });
++    letters('One long night.', 150, 372, 118, CU.act1.title2, t, { fade: out, col: '#FFD9A0' });
++  }
++  const a3 = A3.title;
++  if (t >= a3) {
++    letters('Keep a light on.', 150, 262, 148, a3, t, { step: .05, col: '#FFF3D6' });
++    const u = clamp((t - A3.titleSub) / .6), e = outCubic(u);
++    c.save(); c.globalAlpha = u; c.font = '600 28px "DM Sans"'; c.letterSpacing = '10px';
++    const txt = 'A FILM IN PAPER & CODE', tw = c.measureText(txt).width;
++    c.translate(150 + (1 - e) * -60, 330); c.rotate(-.012);
++    c.fillStyle = 'rgba(0,0,0,.30)'; c.fillRect(6, 8, tw + 56, 62);
++    c.fillStyle = '#2B2A5E'; c.fillRect(0, 0, tw + 56, 62);
++    c.fillStyle = '#C8553D'; c.fillRect(0, 0, 10, 62);
++    c.fillStyle = '#FFF0CF'; c.fillText(txt, 34, 42); c.restore();
++  }
++}
++
++// ------------------------------------------------------------------ grain & finishing
++const gPat = c.createPattern(gImg, 'repeat');
++function finish(t) {
++  const fr = Math.floor(t * 30 + .001);
++  c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = .20; c.drawImage(paperC, 0, 0); c.restore();
++  c.drawImage(vig, 0, 0);
++  drawType(t);
++  c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = .26; c.translate(-hash(fr * 1.3) * 1900, -hash(fr * 2.9) * 1900); c.fillStyle = gPat; c.fillRect(0, 0, W + 2048, H + 2048); c.restore();
++}
++
++window.renderAt = async (t) => {
++  t = Math.max(0, Math.min(t, 29.999));
++  CAM = camAt(t);
++  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#04061a'; c.fillRect(0, 0, W, H);
++  const info = drawScene(t);
++  drawLightsAndPlate(t, info);
++  finish(t);
++};
++await window.renderAt(0);
++window.__ready = true;
+diff --git a/prompts/16-story-30s.md b/prompts/16-story-30s.md
+new file mode 100644
+index 0000000..08e4459
+--- /dev/null
++++ b/prompts/16-story-30s.md
+@@ -0,0 +1,57 @@
++# 剪纸夜航 / Paper-Cut Night Voyage — "KEEP A LIGHT ON" (30 s story film)
++
++**Source**: [demos/16-story-30s/](../demos/16-story-30s/) · 1920×1080 · 30 fps · 30 s · original story prompt written for this box
++
++## Prompt (same format as the 15 kit prompts; the common role / How to work / Rules / Craft / Deliver blocks are unchanged)
++
++```text
++You are the director, motion designer, engineer and sound designer of ONE 30-second motion-design film.
++The goal is the most classic, yet most stunning form of this style blend — award-shortlist / high-end title-sequence
++quality. A clean, template-looking result is a fail.
++
++# Style
++Primary: 拼贴 / 剪纸 Paper-Collage Cut-Paper Diorama (06-collage). Blended in, one coherent film:
++  01-flat-vector (flat shapes, bounce/overshoot on the relight pop, squash & stretch),
++  12-aurora-glass (soft additive light glows through layers),
++  09-bauhaus (strict beat grid: 72 BPM, bar = 3.333 s, 9 bars = 30.000 s, every hit on a bar/beat line),
++  05-cel-boil (hand-made 12 fps wobble on the flame and the paper edge).
++
++# Output (fixed)
++- 1920×1080, 30 fps, exactly 30.000 s (900 frames), H.264 MP4 with stereo AAC audio (48 kHz), mastered to −14 LUFS
++  integrated, true peak ≤ −1 dBTP. Final file: video.mp4.
++
++# Suggested technical route
++HTML Canvas2D, every layer a cut-paper shape with a hard offset shadow, one "darkness" plate cut away by light
++sources (destination-out), additive glows on top, seeded grain; mgaudio for a synced 30 s soundtrack.
++
++# Creative seed
++「KEEP A LIGHT ON」 — a paper boat, one lantern, one very long night.
++- Act 1 · HOOK (0–10 s). Frame 0 already holds a lit flame: a lantern on a tiny paper boat, and only the circle of
++  light it throws tells us there is a sea. Light pools out, moon + stars arrive, layered paper waves slide past in
++  parallax, a dark headland with a dead lighthouse waits on the horizon. Title cards: "ONE LANTERN." / "ONE LONG NIGHT."
++- Act 2 · TURN (10–18 s). Wind (10.0). Paper storm-clouds slide over the moon, the waves grow teeth, rain, a lightning
++  flash on the bar line (13.33). A giant wave closes over the boat (15.0–16.0) and the gust snuffs the flame (16.0).
++  Total dark. Music tape-stops. A single heartbeat, an ember, a wisp of smoke. (This is the lowest point: the figure
++  slumps.)
++- Act 3 · PAYOFF (18–30 s). One window lights on the far shore (18.0). Then another — a staircase of windows, each a
++  rising bell note, accelerating. On the bar line (20.0) the lighthouse ignites: beam through the clouds, the drop.
++  The beam dips, finds the boat (21.7) and re-lights the lantern (22.0): spark, overshoot pop of the flame (22.25).
++  Clouds part, dawn rises, the boat sails toward the village. 26.67 title "Keep a light on." + "A FILM IN PAPER & CODE",
++  held 3 s with living micro-motion (flame, bob, beam, birds).
++- Palette: night #0B1030 / #1F2F6B, storm #0A0D1A / #2A3350, lantern #FFB347 / #FF6B3D, paper cream #F6E7C8,
++  dawn #2B2A5E → #E8836B → #FFD59A.  Type: Instrument Serif italic (title) + DM Sans caps (small).
++- Sound: D major → D minor storm → D major resolution. Piano + warm pad, sea bed, wind, rain, thunder, heartbeat in the
++  silence, bell-pluck staircase on the windows, riser into the hero hit, timpani + choir pad on the drop.
++
++You are the director: you may change the concept, copy, story beats and brand names if you find a stronger idea, but the
++result must remain ONE coherent film and must hit its signature features below.
++
++# Signature features and key techniques (the result is judged against these)
++Cut-paper diorama: every shape is flat colour with a crisp offset shadow, layered parallax, paper grain.
++视觉特征 flat paper layers, hard offset shadows, warm-vs-cold light story, parallax, hand-made flame wobble
++关键技法 darkness plate + destination-out light holes (lantern, windows, beam) so light "reveals" the paper world
++  light as story: lit radius = hope (grows, collapses to 0 at 16.0, returns via windows → lighthouse → lantern)
++  beat grid: 72 BPM, cues in cues.json shared by picture and audio.py
++  weather as layers: cloud strips slide in/out, rain streaks seeded, camera shake = seeded value noise
++  relight pop uses easeOutBack overshoot + 3-frame squash (the only bouncy move — it is the payoff)
++```

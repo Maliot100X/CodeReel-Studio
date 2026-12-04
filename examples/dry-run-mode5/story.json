@@ -1,0 +1,168 @@
+{
+ "title": "Why Lighthouses Still Matter",
+ "engine": "gemini",
+ "mode": 5,
+ "seconds_target": 45.0,
+ "hook": "Most people think lighthouses are completely obsolete technology today.",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Most people think lighthouses are completely obsolete technology today."
+  },
+  {
+   "id": "l02",
+   "text": "Global satellite navigation systems now guide massive cargo ships across oceans."
+  },
+  {
+   "id": "l03",
+   "text": "Yet these historic stone beacons continue operating along dangerous coastal waters."
+  },
+  {
+   "id": "l04",
+   "text": "Heavy maritime traffic still faces sudden power grid failures and cyber attacks."
+  },
+  {
+   "id": "l05",
+   "text": "When digital infrastructure mysteriously goes down at sea, sailors face total darkness."
+  },
+  {
+   "id": "l06",
+   "text": "Backup analog systems suddenly become the only remaining lifeline for survival."
+  },
+  {
+   "id": "l07",
+   "text": "A trusty rotating Fresnel lens provides reliable visual bearings through blinding storms."
+  },
+  {
+   "id": "l08",
+   "text": "Modern mariners deeply appreciate this timeless backup against unpredictable technological vulnerability."
+  },
+  {
+   "id": "l09",
+   "text": "Follow our channel to discover more fascinating secrets about maritime history."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "line": "l01",
+   "text": "Most people think lighthouses are completely obsolete technology today.",
+   "est_dur": 3.6,
+   "on_screen": "MOST PEOPLE THINK LIGHTHOUSES",
+   "visual": "Most people think lighthouses are completely obsolete technology today.",
+   "emotion": "hopeful",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s02",
+   "line": "l02",
+   "text": "Global satellite navigation systems now guide massive cargo ships across oceans.",
+   "est_dur": 4.4,
+   "on_screen": "GLOBAL SATELLITE NAVIGATION SYSTEMS",
+   "visual": "Global satellite navigation systems now guide massive cargo ships across oceans.",
+   "emotion": "neutral",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s03",
+   "line": "l03",
+   "text": "Yet these historic stone beacons continue operating along dangerous coastal waters.",
+   "est_dur": 4.4,
+   "on_screen": "YET THESE HISTORIC STONE",
+   "visual": "Yet these historic stone beacons continue operating along dangerous coastal waters.",
+   "emotion": "scared",
+   "kit": "cab",
+   "style": "clawd",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s04",
+   "line": "l04",
+   "text": "Heavy maritime traffic still faces sudden power grid failures and cyber attacks.",
+   "est_dur": 4.8,
+   "on_screen": "HEAVY MARITIME TRAFFIC STILL",
+   "visual": "Heavy maritime traffic still faces sudden power grid failures and cyber attacks.",
+   "emotion": "sad",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s05",
+   "line": "l05",
+   "text": "When digital infrastructure mysteriously goes down at sea, sailors face total darkness.",
+   "est_dur": 4.8,
+   "on_screen": "WHEN DIGITAL INFRASTRUCTURE MYSTERIOUSLY",
+   "visual": "When digital infrastructure mysteriously goes down at sea, sailors face total darkness.",
+   "emotion": "sad",
+   "kit": "stickman",
+   "style": "B3",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s06",
+   "line": "l06",
+   "text": "Backup analog systems suddenly become the only remaining lifeline for survival.",
+   "est_dur": 4.4,
+   "on_screen": "BACKUP ANALOG SYSTEMS SUDDENLY",
+   "visual": "Backup analog systems suddenly become the only remaining lifeline for survival.",
+   "emotion": "neutral",
+   "kit": "lemo",
+   "style": "comic-history",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s07",
+   "line": "l07",
+   "text": "A trusty rotating Fresnel lens provides reliable visual bearings through blinding storms.",
+   "est_dur": 4.8,
+   "on_screen": "A TRUSTY ROTATING FRESNEL",
+   "visual": "A trusty rotating Fresnel lens provides reliable visual bearings through blinding storms.",
+   "emotion": "scared",
+   "kit": "cab",
+   "style": "clawd",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s08",
+   "line": "l08",
+   "text": "Modern mariners deeply appreciate this timeless backup against unpredictable technological vulnerability.",
+   "est_dur": 4.4,
+   "on_screen": "MODERN MARINERS DEEPLY APPRECIATE",
+   "visual": "Modern mariners deeply appreciate this timeless backup against unpredictable technological vulnerability.",
+   "emotion": "neutral",
+   "kit": "mg",
+   "style": "10-synthwave",
+   "reason": "no strong cue: Mix-all rotates kits so the film keeps changing texture"
+  },
+  {
+   "id": "s09",
+   "line": "l09",
+   "text": "Follow our channel to discover more fascinating secrets about maritime history.",
+   "est_dur": 4.4,
+   "on_screen": "FOLLOW OUR CHANNEL TO",
+   "visual": "Follow our channel to discover more fascinating secrets about maritime history.",
+   "emotion": "idea",
+   "kit": "lemo",
+   "style": "caption-news",
+   "reason": "history, news or documentary material — lemo-opuscar film styles"
+  }
+ ],
+ "style_plan": {
+  "transition": [
+   "concat.whip-pan",
+   "concat.light-leak-transition",
+   "concat.dissolve"
+  ],
+  "music": "code-made bed",
+  "caption_style": {
+   "vertical": "concat.pop",
+   "wide": "concat.karaoke"
+  }
+ },
+ "validation": "ok"
+}

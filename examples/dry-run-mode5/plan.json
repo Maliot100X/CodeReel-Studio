@@ -1,0 +1,501 @@
+{
+ "mode": 5,
+ "timing": {
+  "total": 45.2,
+  "rows": [
+   {
+    "shot": "s01",
+    "line": "l01",
+    "start": 0.4,
+    "speech": 3.6,
+    "end": 4.0,
+    "shot_start": 0.0,
+    "shot_end": 4.45,
+    "shot_dur": 4.45
+   },
+   {
+    "shot": "s02",
+    "line": "l02",
+    "start": 4.45,
+    "speech": 4.4,
+    "end": 8.85,
+    "shot_start": 4.45,
+    "shot_end": 9.3,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s03",
+    "line": "l03",
+    "start": 9.3,
+    "speech": 4.4,
+    "end": 13.7,
+    "shot_start": 9.3,
+    "shot_end": 14.15,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s04",
+    "line": "l04",
+    "start": 14.15,
+    "speech": 4.8,
+    "end": 18.95,
+    "shot_start": 14.15,
+    "shot_end": 19.4,
+    "shot_dur": 5.25
+   },
+   {
+    "shot": "s05",
+    "line": "l05",
+    "start": 19.4,
+    "speech": 4.8,
+    "end": 24.2,
+    "shot_start": 19.4,
+    "shot_end": 24.65,
+    "shot_dur": 5.25
+   },
+   {
+    "shot": "s06",
+    "line": "l06",
+    "start": 24.65,
+    "speech": 4.4,
+    "end": 29.05,
+    "shot_start": 24.65,
+    "shot_end": 29.5,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s07",
+    "line": "l07",
+    "start": 29.5,
+    "speech": 4.8,
+    "end": 34.3,
+    "shot_start": 29.5,
+    "shot_end": 34.75,
+    "shot_dur": 5.25
+   },
+   {
+    "shot": "s08",
+    "line": "l08",
+    "start": 34.75,
+    "speech": 4.4,
+    "end": 39.15,
+    "shot_start": 34.75,
+    "shot_end": 39.6,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s09",
+    "line": "l09",
+    "start": 39.6,
+    "speech": 4.4,
+    "end": 44.0,
+    "shot_start": 39.6,
+    "shot_end": 45.2,
+    "shot_dur": 5.6
+   }
+  ]
+ },
+ "shots": [
+  {
+   "kit": "stickman",
+   "shot": "s01",
+   "style": "B1",
+   "out": "./jobs/dry-mode5/scenes/s01.mp4",
+   "note": "B-style B1 project 9:16; narration + Whisper captions from the job; approve waits for the user",
+   "log": "./jobs/dry-mode5/logs/s01.stickman.log",
+   "steps": [
+    {
+     "what": "init",
+     "cwd": "./jobs/dry-mode5",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "init",
+      "./jobs/dry-mode5/work/stickman/s01",
+      "--style",
+      "B1",
+      "--ratio",
+      "9:16"
+     ]
+    },
+    {
+     "what": "captions",
+     "cwd": "./jobs/dry-mode5/work/stickman/s01",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "captions",
+      "./jobs/dry-mode5/subs/words_stickman.json",
+      "./jobs/dry-mode5/work/stickman/s01/captions.json"
+     ]
+    },
+    {
+     "what": "validate",
+     "cwd": "./jobs/dry-mode5/work/stickman/s01",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "validate",
+      "./jobs/dry-mode5/work/stickman/s01"
+     ]
+    },
+    {
+     "what": "preview",
+     "cwd": "./jobs/dry-mode5/work/stickman/s01",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "preview",
+      "./jobs/dry-mode5/work/stickman/s01",
+      "--seconds",
+      20
+     ]
+    },
+    {
+     "what": "approve",
+     "cwd": "./jobs/dry-mode5/work/stickman/s01",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "approve",
+      "./jobs/dry-mode5/work/stickman/s01",
+      "--note",
+      "<the user's own approval words>"
+     ],
+     "needs_user": "the kit requires a note recording genuine user approval of the preview"
+    },
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode5/work/stickman/s01",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "render",
+      "./jobs/dry-mode5/work/stickman/s01"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s02",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode5/scenes/s02.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode5/logs/s02.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode5/scenes/s02.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s03",
+   "style": "clawd",
+   "out": "./jobs/dry-mode5/scenes/s03.mp4",
+   "note": "Clawd acts 'scared'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode5/logs/s03.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode5/work/cab/s03",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode5/work/cab/s03",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode5/scenes/s03.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s04",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode5/scenes/s04.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode5/logs/s04.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode5/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      5.25,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode5/scenes/s04.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "stickman",
+   "shot": "s05",
+   "style": "B3",
+   "out": "./jobs/dry-mode5/scenes/s05.mp4",
+   "note": "B-style B3 project 9:16; narration + Whisper captions from the job; approve waits for the user",
+   "log": "./jobs/dry-mode5/logs/s05.stickman.log",
+   "steps": [
+    {
+     "what": "init",
+     "cwd": "./jobs/dry-mode5",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "init",
+      "./jobs/dry-mode5/work/stickman/s05",
+      "--style",
+      "B3",
+      "--ratio",
+      "9:16"
+     ]
+    },
+    {
+     "what": "captions",
+     "cwd": "./jobs/dry-mode5/work/stickman/s05",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "captions",
+      "./jobs/dry-mode5/subs/words_stickman.json",
+      "./jobs/dry-mode5/work/stickman/s05/captions.json"
+     ]
+    },
+    {
+     "what": "validate",
+     "cwd": "./jobs/dry-mode5/work/stickman/s05",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "validate",
+      "./jobs/dry-mode5/work/stickman/s05"
+     ]
+    },
+    {
+     "what": "preview",
+     "cwd": "./jobs/dry-mode5/work/stickman/s05",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "preview",
+      "./jobs/dry-mode5/work/stickman/s05",
+      "--seconds",
+      20
+     ]
+    },
+    {
+     "what": "approve",
+     "cwd": "./jobs/dry-mode5/work/stickman/s05",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "approve",
+      "./jobs/dry-mode5/work/stickman/s05",
+      "--note",
+      "<the user's own approval words>"
+     ],
+     "needs_user": "the kit requires a note recording genuine user approval of the preview"
+    },
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode5/work/stickman/s05",
+     "cmd": [
+      "node",
+      "./kits/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "render",
+      "./jobs/dry-mode5/work/stickman/s05"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s06",
+   "style": "comic-history",
+   "out": "./jobs/dry-mode5/scenes/s06.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode5/logs/s06.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/comic-history/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode5/scenes/s06.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s07",
+   "style": "clawd",
+   "out": "./jobs/dry-mode5/scenes/s07.mp4",
+   "note": "Clawd acts 'scared'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode5/logs/s07.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode5/work/cab/s07",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode5/work/cab/s07",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode5/scenes/s07.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s08",
+   "style": "10-synthwave",
+   "out": "./jobs/dry-mode5/scenes/s08.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode5/logs/s08.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode5/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/10-synthwave",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode5/scenes/s08.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s09",
+   "style": "caption-news",
+   "out": "./jobs/dry-mode5/scenes/s09.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode5/logs/s09.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/caption-news/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode5/scenes/s09.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  }
+ ],
+ "after_render": {
+  "subtitles": "faster-whisper words → subs/words.json, captions.srt",
+  "music": "codereel/music.py bed → music.wav (mode 1–5) — or the scenes' own sound",
+  "edit": [
+   "tiktok: Concat project 1080x1920 → edit/tiktok.mp4 (fallback ffmpeg)"
+  ],
+  "master": "two-pass loudnorm -14 LUFS / -1.5 dBTP → final/<platform>.mp4 + .srt",
+  "qa": "Render QA gate → qa/<platform>.json/.md"
+ }
+}

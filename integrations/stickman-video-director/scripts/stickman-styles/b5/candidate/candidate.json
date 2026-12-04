@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "style": "B5",
+  "status": "pending_visual_review",
+  "visual_acceptance": "not_reviewed",
+  "review_mode": "standard_preview",
+  "preview_eligibility": "actual_candidate_review_required",
+  "plan_checkpoint": null,
+  "png_review": null,
+  "output": "/workspace/anim-kits/stickman-styles-work/b5/candidate/video.mp4",
+  "output_sha256": "6e0465bee3487ffcc9b1d9112d144df93fa7ad5fac43276bedcff140b2f66bd8",
+  "audio_input_sha256": "f8202cfcb6047f5a8c7f1312b6cc0d9d4e6fedcfd16337d1c6fe76f0260bbc7b",
+  "project_fingerprint": "af74201a626498833fbe36dd530051f2e7d357acdb43a396fca340ba977ca957",
+  "frame_ledger_path": "/workspace/anim-kits/stickman-styles-work/b5/frames-all/frames.json",
+  "frame_ledger_sha256": "32cfe35482b2c35ab62a52bf616f5863b0f87d04d1440688ad0e83d6193afe83",
+  "approval_context": "User t25u granted static approval of the bundled B5 presenter for this new-story project",
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "90"
+      },
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "nb_frames": "72"
+      }
+    ],
+    "format": {
+      "duration": "3.000000"
+    }
+  },
+  "full_decode": "pass",
+  "creative_review": "required; encoding is not creative acceptance or preview readiness"
+}

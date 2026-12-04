@@ -1,0 +1,1319 @@
+{
+ "version": 1,
+ "style": "B1",
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0
+ },
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 0.7,
+   "text": "Got a big idea?"
+  },
+  {
+   "start": 1.2,
+   "end": 1.62,
+   "text": "Great."
+  },
+  {
+   "start": 2.05,
+   "end": 4.1,
+   "text": "Now stop waiting for the perfect moment."
+  },
+  {
+   "start": 4.65,
+   "end": 5.45,
+   "text": "Months of planning,"
+  },
+  {
+   "start": 5.72,
+   "end": 6.72,
+   "text": "zero uploads."
+  },
+  {
+   "start": 7.15,
+   "end": 8.65,
+   "text": "Perfect never ships."
+  },
+  {
+   "start": 9.15,
+   "end": 10.25,
+   "text": "A rough draft does."
+  },
+  {
+   "start": 10.78,
+   "end": 11.65,
+   "text": "So make it today,"
+  },
+  {
+   "start": 11.9,
+   "end": 12.8,
+   "text": "and fix it tomorrow."
+  },
+  {
+   "start": 13.1,
+   "end": 14.9,
+   "text": "Start before you're ready."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 1.95,
+   "layers": [
+    {
+     "type": "text",
+     "text": "GOT A",
+     "x": 70,
+     "y": 130,
+     "size": 70,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "BIG IDEA?",
+     "x": 70,
+     "y": 210,
+     "size": 70,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "idea_0",
+     "path": "art/idea_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.0,
+       "y": 20,
+       "angle": -0.006,
+       "alpha": 0,
+       "x": 440
+      },
+      {
+       "t": 0.18,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.416,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter thrusts the pointing arm up at the bulb as the idea lands"
+     },
+     "to": 0.42
+    },
+    {
+     "type": "image",
+     "id": "idea_1",
+     "path": "art/idea_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.42,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.6,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.836,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The bulb glows brighter and the free fist pumps with the cheer"
+     },
+     "from": 0.42,
+     "to": 0.84
+    },
+    {
+     "type": "image",
+     "id": "idea_2",
+     "path": "art/idea_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.84,
+       "y": 6,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.02,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.256,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The arm drops back and rises again on the next beat"
+     },
+     "from": 0.84,
+     "to": 1.26
+    },
+    {
+     "type": "image",
+     "id": "idea_3",
+     "path": "art/idea_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.26,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.44,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.596,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter thrusts the pointing arm up at the bulb as the idea lands"
+     },
+     "from": 1.26,
+     "to": 1.6
+    },
+    {
+     "type": "image",
+     "id": "idea_4",
+     "path": "art/idea_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.6,
+       "y": 6,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.78,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.946,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The bulb glows brighter and the free fist pumps with the cheer"
+     },
+     "from": 1.6
+    }
+   ]
+  },
+  {
+   "start": 1.95,
+   "end": 4.45,
+   "layers": [
+    {
+     "type": "text",
+     "text": "STOP WAITING",
+     "x": 70,
+     "y": 130,
+     "size": 58,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "FOR PERFECT.",
+     "x": 70,
+     "y": 205,
+     "size": 58,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "wait_0",
+     "path": "art/wait_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.0,
+       "y": 20,
+       "angle": -0.006,
+       "alpha": 0,
+       "x": 440
+      },
+      {
+       "t": 0.18,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.646,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter's head droops off the hand with a sigh"
+     },
+     "to": 0.65
+    },
+    {
+     "type": "image",
+     "id": "wait_1",
+     "path": "art/wait_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.65,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.8300000000000001,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.296,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The free hand taps the desk beside the empty tray while the calendar sits crossed out"
+     },
+     "from": 0.65,
+     "to": 1.3
+    },
+    {
+     "type": "image",
+     "id": "wait_2",
+     "path": "art/wait_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.3,
+       "y": 6,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.48,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.896,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter's head droops off the hand with a sigh"
+     },
+     "from": 1.3,
+     "to": 1.9
+    },
+    {
+     "type": "image",
+     "id": "wait_3",
+     "path": "art/wait_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.9,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 2.08,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 2.496,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The free hand taps the desk beside the empty tray while the calendar sits crossed out"
+     },
+     "from": 1.9
+    }
+   ]
+  },
+  {
+   "start": 4.45,
+   "end": 6.95,
+   "layers": [
+    {
+     "type": "text",
+     "text": "MONTHS OF PLANNING.",
+     "x": 70,
+     "y": 130,
+     "size": 54,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "id": "cal",
+     "path": "@b1/calendar-crayon.png",
+     "x": 120,
+     "y": 290,
+     "w": 300,
+     "keys": [
+      {
+       "t": 0.2,
+       "y": 330,
+       "alpha": 0,
+       "angle": -0.05
+      },
+      {
+       "t": 0.55,
+       "y": 290,
+       "alpha": 1,
+       "angle": 0.02
+      },
+      {
+       "t": 1.0,
+       "y": 290,
+       "alpha": 1,
+       "angle": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The calendar drops in as the months are named"
+     }
+    },
+    {
+     "type": "line",
+     "id": "cal_x",
+     "points": [
+      [
+       105,
+       320
+      ],
+      [
+       425,
+       575
+      ]
+     ],
+     "color": "#EC4338",
+     "lineWidth": 6,
+     "keys": [
+      {
+       "t": 1.0,
+       "progress": 0
+      },
+      {
+       "t": 1.4,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A red slash strikes the calendar to show the months wasted"
+     }
+    },
+    {
+     "type": "image",
+     "id": "yt",
+     "path": "@b1/youtube-crayon.png",
+     "x": 760,
+     "y": 285,
+     "w": 330,
+     "keys": [
+      {
+       "t": 1.25,
+       "x": 830,
+       "alpha": 0
+      },
+      {
+       "t": 1.65,
+       "x": 760,
+       "alpha": 1
+      },
+      {
+       "t": 2.5,
+       "x": 760,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The empty channel icon slides in with the words zero uploads"
+     }
+    },
+    {
+     "type": "text",
+     "text": "0 UPLOADS.",
+     "x": 740,
+     "y": 225,
+     "size": 60,
+     "bold": true,
+     "color": "#EC4338",
+     "from": 1.3
+    }
+   ]
+  },
+  {
+   "start": 6.95,
+   "end": 9.05,
+   "layers": [
+    {
+     "type": "text",
+     "text": "PERFECT NEVER",
+     "x": 70,
+     "y": 130,
+     "size": 54,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "SHIPS.",
+     "x": 70,
+     "y": 205,
+     "size": 54,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "perf_0",
+     "path": "art/perfect_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.0,
+       "y": 20,
+       "angle": -0.006,
+       "alpha": 0,
+       "x": 440
+      },
+      {
+       "t": 0.18,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.496,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter leans in with the magnifier and polishes the trophy"
+     },
+     "to": 0.5
+    },
+    {
+     "type": "image",
+     "id": "perf_1",
+     "path": "art/perfect_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.5,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.6799999999999999,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.996,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Closer still, the cloth rubs a new spot while sweat flies"
+     },
+     "from": 0.5,
+     "to": 1.0
+    },
+    {
+     "type": "image",
+     "id": "perf_2",
+     "path": "art/perfect_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.0,
+       "y": 6,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.18,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.496,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter leans in with the magnifier and polishes the trophy"
+     },
+     "from": 1.0,
+     "to": 1.5
+    },
+    {
+     "type": "image",
+     "id": "perf_3",
+     "path": "art/perfect_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.5,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.68,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 2.096,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Closer still, the cloth rubs a new spot while sweat flies"
+     },
+     "from": 1.5
+    },
+    {
+     "type": "line",
+     "id": "perf_x",
+     "points": [
+      [
+       690,
+       235
+      ],
+      [
+       860,
+       410
+      ]
+     ],
+     "color": "#EC4338",
+     "lineWidth": 7,
+     "keys": [
+      {
+       "t": 1.2,
+       "progress": 0
+      },
+      {
+       "t": 1.6,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A red slash crosses out the endlessly polished trophy"
+     }
+    }
+   ]
+  },
+  {
+   "start": 9.05,
+   "end": 10.65,
+   "layers": [
+    {
+     "type": "text",
+     "text": "A ROUGH DRAFT",
+     "x": 70,
+     "y": 130,
+     "size": 56,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "DOES.",
+     "x": 70,
+     "y": 205,
+     "size": 56,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "draft_0",
+     "path": "art/draft_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.0,
+       "y": 20,
+       "angle": -0.006,
+       "alpha": 0,
+       "x": 440
+      },
+      {
+       "t": 0.18,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.496,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter holds the rough page up with a thumbs-up"
+     },
+     "to": 0.5
+    },
+    {
+     "type": "image",
+     "id": "draft_1",
+     "path": "art/draft_B.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 0.5,
+       "y": 6,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.6799999999999999,
+       "y": 6,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 0.996,
+       "y": 3,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The thumb becomes a wave and the head tilts with a wink"
+     },
+     "from": 0.5,
+     "to": 1.0
+    },
+    {
+     "type": "image",
+     "id": "draft_2",
+     "path": "art/draft_A.png",
+     "x": 470,
+     "y": 6,
+     "w": 800,
+     "keys": [
+      {
+       "t": 1.0,
+       "y": 6,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.18,
+       "y": 6,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 470
+      },
+      {
+       "t": 1.596,
+       "y": 3,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 470
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter holds the rough page up with a thumbs-up"
+     },
+     "from": 1.0
+    }
+   ]
+  },
+  {
+   "start": 10.65,
+   "end": 13.0,
+   "layers": [
+    {
+     "type": "text",
+     "text": "MAKE IT TODAY.",
+     "x": 70,
+     "y": 130,
+     "size": 54,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "id": "script",
+     "path": "@b1/script-page-crayon.png",
+     "x": 110,
+     "y": 290,
+     "w": 270,
+     "keys": [
+      {
+       "t": 0.2,
+       "y": 320,
+       "alpha": 0,
+       "angle": -0.06
+      },
+      {
+       "t": 0.65,
+       "y": 290,
+       "alpha": 1,
+       "angle": 0.02
+      },
+      {
+       "t": 1.2,
+       "y": 290,
+       "alpha": 1,
+       "angle": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The draft page is placed down as the plan"
+     }
+    },
+    {
+     "type": "arrow",
+     "id": "arrow1",
+     "x": 410,
+     "y": 430,
+     "w": 240,
+     "keys": [
+      {
+       "t": 1.0,
+       "progress": 0
+      },
+      {
+       "t": 1.4,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The arrow carries the draft toward publishing"
+     }
+    },
+    {
+     "type": "image",
+     "id": "yt2",
+     "path": "@b1/youtube-crayon.png",
+     "x": 700,
+     "y": 290,
+     "w": 320,
+     "keys": [
+      {
+       "t": 1.3,
+       "x": 740,
+       "alpha": 0
+      },
+      {
+       "t": 1.75,
+       "x": 700,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The publish icon arrives at the arrow's end"
+     }
+    },
+    {
+     "type": "text",
+     "text": "FIX IT TOMORROW.",
+     "x": 660,
+     "y": 230,
+     "size": 50,
+     "bold": true,
+     "color": "#EC4338",
+     "from": 1.35
+    }
+   ]
+  },
+  {
+   "start": 13.0,
+   "end": 15.01,
+   "layers": [
+    {
+     "type": "text",
+     "text": "START BEFORE",
+     "x": 70,
+     "y": 130,
+     "size": 56,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "YOU'RE READY.",
+     "x": 70,
+     "y": 205,
+     "size": 56,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "launch_0",
+     "path": "art/launch_A.png",
+     "x": 250,
+     "y": 40,
+     "w": 960,
+     "keys": [
+      {
+       "t": 0.0,
+       "y": 54,
+       "angle": -0.006,
+       "alpha": 0,
+       "x": 220
+      },
+      {
+       "t": 0.18,
+       "y": 40,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 0.446,
+       "y": 37,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 250
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter sprints and the paper plane leaves the hand"
+     },
+     "to": 0.45
+    },
+    {
+     "type": "image",
+     "id": "launch_1",
+     "path": "art/launch_B.png",
+     "x": 250,
+     "y": 40,
+     "w": 960,
+     "keys": [
+      {
+       "t": 0.45,
+       "y": 40,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 0.63,
+       "y": 40,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 0.896,
+       "y": 37,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 250
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The stride flips, the plane flies ahead and the dust grows"
+     },
+     "from": 0.45,
+     "to": 0.9
+    },
+    {
+     "type": "image",
+     "id": "launch_2",
+     "path": "art/launch_A.png",
+     "x": 250,
+     "y": 40,
+     "w": 960,
+     "keys": [
+      {
+       "t": 0.9,
+       "y": 40,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 1.08,
+       "y": 40,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 1.346,
+       "y": 37,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 250
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter sprints and the paper plane leaves the hand"
+     },
+     "from": 0.9,
+     "to": 1.35
+    },
+    {
+     "type": "image",
+     "id": "launch_3",
+     "path": "art/launch_B.png",
+     "x": 250,
+     "y": 40,
+     "w": 960,
+     "keys": [
+      {
+       "t": 1.35,
+       "y": 40,
+       "angle": 0.006,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 1.53,
+       "y": 40,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 1.696,
+       "y": 37,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 250
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The stride flips, the plane flies ahead and the dust grows"
+     },
+     "from": 1.35,
+     "to": 1.7
+    },
+    {
+     "type": "image",
+     "id": "launch_4",
+     "path": "art/launch_A.png",
+     "x": 250,
+     "y": 40,
+     "w": 960,
+     "keys": [
+      {
+       "t": 1.7,
+       "y": 40,
+       "angle": -0.006,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 1.88,
+       "y": 40,
+       "angle": 0.004,
+       "alpha": 1,
+       "x": 250
+      },
+      {
+       "t": 2.006,
+       "y": 37,
+       "angle": -0.004,
+       "alpha": 1,
+       "x": 250
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter sprints and the paper plane leaves the hand"
+     },
+     "from": 1.7
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.12,
+   "kind": "file",
+   "path": "audio/audio/rubberduck-water-40/bubble_01.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 1.88,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-1.wav",
+   "gain": 0.28
+  },
+  {
+   "time": 2.3,
+   "kind": "file",
+   "path": "audio/audio/aeva-boing/boing.flac",
+   "gain": 0.2
+  },
+  {
+   "time": 4.38,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-10.wav",
+   "gain": 0.25
+  },
+  {
+   "time": 4.72,
+   "kind": "file",
+   "path": "audio/audio/kenney-rpg/bookFlip1.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 5.85,
+   "kind": "file",
+   "path": "audio/audio/kenney-interface/click_001.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 6.0,
+   "kind": "file",
+   "path": "audio/audio/record-scratch/160909__raccoonanimator__scratch-speed.wav",
+   "gain": 0.3
+  },
+  {
+   "time": 6.88,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-1.wav",
+   "gain": 0.25
+  },
+  {
+   "time": 8.2,
+   "kind": "file",
+   "path": "audio/audio/kenney-interface/click_001.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 8.98,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-10.wav",
+   "gain": 0.25
+  },
+  {
+   "time": 9.3,
+   "kind": "file",
+   "path": "audio/audio/rubberduck-water-40/bubble_01.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 10.82,
+   "kind": "file",
+   "path": "audio/audio/kenney-rpg/bookFlip1.ogg",
+   "gain": 0.45
+  },
+  {
+   "time": 11.95,
+   "kind": "file",
+   "path": "audio/audio/kenney-interface/click_001.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 12.93,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-10.wav",
+   "gain": 0.3
+  },
+  {
+   "time": 13.45,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-1.wav",
+   "gain": 0.35
+  }
+ ],
+ "reference_review": {
+  "author_id": "grok-bot",
+  "capability": {
+   "mode": "limited",
+   "environment": "Linux box; Chrome-free B1 runtime (@napi-rs/canvas+sharp), ffmpeg 7.1, Gemini 3.8 Flash TTS (voice Bodi) via API, built-in image generator for artwork; no audio playback device",
+   "limitations": [
+    {
+     "capability": "human-style listening",
+     "observed": "No speaker/ears: audio verified via ffmpeg loudness/volumedetect only",
+     "impact": "sound review is measurement-based, not a listening pass"
+    },
+    {
+     "capability": "Gemini image models",
+     "observed": "HTTP 429 quota exceeded on every Gemini image model",
+     "impact": "artwork came from the built-in image generator instead of the Gemini adapter"
+    }
+   ]
+  }
+ },
+ "ambience": [
+  {
+   "path": "audio/audio/the-shop/TheShopCollection_convenience_store_drinks_fridge_drone_2.wav",
+   "start": 0,
+   "end": 15.01,
+   "gain": 0.03,
+   "fadeIn": 0.4,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music-easy-lemon-trim.wav",
+  "gain": 0.2
+ }
+}

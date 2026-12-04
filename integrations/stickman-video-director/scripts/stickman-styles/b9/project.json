@@ -1,0 +1,68 @@
+{
+  "style": "B9",
+  "title": "One line becomes a whole idea",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 4.0,
+  "background": "#f7f4ee",
+  "strokes_file": "strokes.json",
+  "voice": "narration-4s.wav",
+  "operations": [
+    {
+      "kind": "drag",
+      "gids": [
+        "I",
+        "D",
+        "E_top",
+        "E_stem",
+        "E_mid",
+        "E_bot",
+        "A",
+        "A_bar"
+      ],
+      "indices": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "select": [
+        3.42,
+        3.58
+      ],
+      "motion": [
+        3.5,
+        3.82
+      ],
+      "delta": [
+        -500,
+        40
+      ],
+      "angle": 0.0,
+      "bounds": [
+        970,
+        510,
+        120,
+        56
+      ],
+      "anchor": [
+        1030,
+        538
+      ],
+      "reason": "Place the finished IDEA label under the figure so the line becomes a captioned idea"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.08,
+      "end": 3.4,
+      "text": "One line becomes a whole idea."
+    }
+  ],
+  "notes": "Local B9 renderer project. Schedule is one-pen, no overlapping growing paths, plus one editor-like drag of the finished IDEA label. Not claimed as V29/V30 sample-equivalent. Encode deferred until CAB frames finish."
+}

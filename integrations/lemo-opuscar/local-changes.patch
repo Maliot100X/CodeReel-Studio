@@ -1,0 +1,1107 @@
+diff --git a/core/image/gen_image.py b/core/image/gen_image.py
+index 4c4e6b8..7e4db61 100644
+--- a/core/image/gen_image.py
++++ b/core/image/gen_image.py
+@@ -80,7 +80,54 @@ def codex_home():
+     return os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
+ 
+ 
++
++# Free local backend (SD-Turbo on CPU). Used when Codex is unsigned/unavailable,
++# or when LEMO_IMAGE_BACKEND=local. Codex remains the default if signed in.
++LOCAL_PY = os.environ.get("LOCAL_IMAGE_PYTHON", "/workspace/anim-kits/tools-img/.venv/bin/python")
++LOCAL_GEN = os.environ.get("LOCAL_IMAGE_GEN", "/workspace/anim-kits/tools-img/local_image_gen.py")
++
++def local_ready():
++    return os.path.isfile(LOCAL_PY) and os.path.isfile(LOCAL_GEN)
++
++def prefer_local():
++    b = os.environ.get("LEMO_IMAGE_BACKEND", "auto")
++    if b == "codex":
++        return False
++    if b == "local":
++        return True
++    if not local_ready():
++        return False
++    if which("codex") is None:
++        return True
++    st = subprocess.run(["codex", "login", "status"], capture_output=True, text=True)
++    return st.returncode != 0
++
++def run_local(a):
++    os.makedirs(a.out, exist_ok=True)
++    target = os.path.abspath(os.path.join(a.out, f"{a.name}_{time.strftime('%Y%m%d-%H%M%S')}.png"))
++    cmd = [LOCAL_PY, LOCAL_GEN, a.prompt, "--out", a.out, "--name", a.name, "--output", target]
++    if a.aspect:
++        cmd += ["--aspect", a.aspect]
++    for r in a.ref:
++        cmd += ["--ref", r]
++    if a.edit:
++        cmd.append("--edit")
++    r = subprocess.run(cmd, capture_output=True, text=True)
++    if r.returncode != 0:
++        print(r.stderr or r.stdout, file=sys.stderr)
++        return r.returncode or 2
++    print(target)
++    return 0
++
+ def check():
++    if prefer_local() and local_ready():
++        r = subprocess.run([LOCAL_PY, LOCAL_GEN, "--check"], capture_output=True, text=True)
++        if r.returncode == 0:
++            print("✓ local free image backend ready (SD-Turbo, CPU, no API key). Codex CLI is not required.")
++            return 0
++        print(r.stderr or "local image backend failed --check", file=sys.stderr)
++        if os.environ.get("LEMO_IMAGE_BACKEND") == "local":
++            return 4
+     if which("codex") is None:
+         print(NO_CODEX, file=sys.stderr)
+         return 4
+@@ -233,6 +280,11 @@ def main():
+         return check()
+     if not a.prompt:
+         ap.error("a prompt is needed (or --check)")
++    if prefer_local():
++        if not local_ready():
++            print("LEMO_IMAGE_BACKEND requests the local generator, but it is not installed at tools-img.", file=sys.stderr)
++            return 4
++        return run_local(a)
+     if which("codex") is None:
+         print(NO_CODEX, file=sys.stderr)
+         return 4
+diff --git a/core/tts/asr_check.py b/core/tts/asr_check.py
+index 3f37457..f47b8d1 100644
+--- a/core/tts/asr_check.py
++++ b/core/tts/asr_check.py
+@@ -161,7 +161,7 @@ def load_model(name):
+     try: from faster_whisper import WhisperModel
+     except ImportError: sys.exit('asr_check.py: faster-whisper is missing: install the voice tier: sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice')
+     try:
+-        return WhisperModel(name, device='cpu', compute_type='int8')
++        return WhisperModel(name, device='cpu', compute_type=os.environ.get('WHISPER_COMPUTE_TYPE', 'int8'))   # int8 is nondeterministic on some multi-threaded CPUs: WHISPER_COMPUTE_TYPE=float32
+     except Exception as e:
+         msg = f'{type(e).__name__}: {e}'
+         print(f"asr_check.py: cannot load the whisper model '{name}'.\n  {msg[:300]}", file=sys.stderr)
+diff --git a/styles/briefing-board/demo/kit/fonts/chars.txt b/styles/briefing-board/demo/kit/fonts/chars.txt
+index 719d51d..fe44483 100644
+--- a/styles/briefing-board/demo/kit/fonts/chars.txt
++++ b/styles/briefing-board/demo/kit/fonts/chars.txt
+@@ -1 +1 @@
+-!%'()+,-.0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz·×÷–—“”−≈、。一上不两了以余修倍公决净出刚勉去反只可否告在墩够好定宽工差应度座强录得悬报拉拱据数料斜新是有条来板桥梁河源烦矩程空立第简算米索纪能航船规认证说资跨路车过还这远通道里题麻！（），：；？
+\ No newline at end of file
++!%'()+,-.0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz·×÷ü–—“”−≈、。一上不两了以余修倍公决净出刚勉去反只可否告在墩够好定宽工差应度座强录得悬报拉拱据数料斜新是有条来板桥梁河源烦矩程空立第简算米索纪能航船规认证说资跨路车过还这远通道里题麻！（），：；？
+\ No newline at end of file
+diff --git a/styles/caption-news/demo/SOURCES.jsonl b/styles/caption-news/demo/SOURCES.jsonl
+index 75d6af0..2402713 100644
+--- a/styles/caption-news/demo/SOURCES.jsonl
++++ b/styles/caption-news/demo/SOURCES.jsonl
+@@ -1,12 +1,12 @@
+-{"name": "v_swarm", "file": "raw/v_swarm.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/%D0%A0%D1%96%D0%B9_%D0%BD%D0%B0_%D0%B7%D0%B5%D0%BC%D0%BB%D1%96_02.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Рій на землі 02.webm", "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D0%B9_%D0%BD%D0%B0_%D0%B7%D0%B5%D0%BC%D0%BB%D1%96_02.webm", "title": "File:Рій на землі 02.webm", "date": "2024-06-09 11:40:20", "credit": "Сарапулов", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "attribution_required": "true", "w": 1080, "h": 1920, "fps": "3125/104", "dur": 57.71, "audio": true, "note": "", "used": ["source audio only: the pre-extracted audio/src/swarm.wav (2.0-7.2 s → 0.0-5.2 s; 10.0-13.0 s → 10.2-13.2 s; 20.0-29.9 s → 49.6-59.5 s)"], "fetched": "2026-10-18 19:44"}
+-{"name": "v_flight", "file": "raw/v_flight.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Slow_Motion_Bee_Flight_-_Close-up_video_of_honey_bees.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Slow Motion Bee Flight - Close-up video of honey bees.webm", "page": "https://commons.wikimedia.org/wiki/File:Slow_Motion_Bee_Flight_-_Close-up_video_of_honey_bees.webm", "title": "File:Slow Motion Bee Flight - Close-up video of honey bees.webm", "date": "2020-12-28", "credit": "Martin J. Calabrese (https://twitter.com/naturalistMarty)", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0", "attribution_required": "true", "w": 1920, "h": 1080, "fps": "30/1", "dur": 137.166, "audio": false, "note": "", "used": ["92.0-92.5 s plus a freeze on 92.5 s (1:1) → film 10.5-13.0 s; 14.0-18.1 s (1:1) → 50.0-54.5 s"], "fetched": "2026-10-18 19:44"}
+-{"name": "v_slow40", "file": "raw/v_slow40.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Apis_mellifera_flying_x40_SlowMotion01.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Apis mellifera flying x40 SlowMotion01.webm", "page": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_flying_x40_SlowMotion01.webm", "title": "File:Apis mellifera flying x40 SlowMotion01.webm", "date": "2021-01-03", "credit": "Phonon.b", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "attribution_required": "true", "w": 1440, "h": 1080, "fps": "24000/1001", "dur": 31.073, "audio": false, "note": "", "used": ["7.0-9.1 s (cropped to 1440×810, 1.33×) → film 3.0-5.0 s"], "fetched": "2026-10-18 19:45"}
+ {"name": "doc_nass", "file": "raw/doc_nass.pdf", "url": "https://release.nass.usda.gov/reports/hcny0726.pdf", "input": "https://release.nass.usda.gov/reports/hcny0726.pdf", "page": "https://esmis.nal.usda.gov/publication/honey-bee-colonies", "license": "Public domain (U.S. federal government work)", "credit": "USDA National Agricultural Statistics Service (NASS)", "date": "2026-08-03", "title": "Honey Bee Colonies (ISSN 2470-993X), released August 3, 2026", "w": null, "h": null, "fps": null, "dur": null, "audio": false, "note": "", "used": ["page 1 (220 dpi) → 13.0-16.0 s, 27.5-30.0 s; every figure comes from the tables on pages 1, 3-8 and 13 (see FACTS.md)"], "fetched": "2026-10-18 19:50"}
+-{"name": "v_apiary", "file": "raw/v_apiary.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/People%27s_Garden_Apiary_and_Pollinator_Garden_%2820130522-NRCS-LSC-0226-v6%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:People's Garden Apiary and Pollinator Garden (20130522-NRCS-LSC-0226-v6).webm", "page": "https://commons.wikimedia.org/wiki/File:People%27s_Garden_Apiary_and_Pollinator_Garden_(20130522-NRCS-LSC-0226-v6).webm", "title": "File:People's Garden Apiary and Pollinator Garden (20130522-NRCS-LSC-0226-v6).webm", "date": "Taken on 22 June 2013, 16:09:03", "credit": "USDAgov", "license": "Public domain", "license_url": "", "attribution_required": "false", "w": 1280, "h": 720, "fps": "24/1", "dur": 179.01, "audio": true, "note": "", "used": ["88.0-89.6 s (1.5×) → film 1.5-3.0 s; 156.5-161.1 s (cropped to 640×720, 1.5×) → right column of the split screen 19.0-23.5 s; 124.0-128.1 s (cropped to 432×720, 1.5×) → triptych panel 1 23.5-27.5 s; 104.0-107.6 s (1.5×) → 46.5-50.0 s"], "fetched": "2026-10-20 14:15"}
+-{"name": "v_rows", "file": "raw/v_rows.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Te_veel_bijen_in_de_Biesbosch_door_bijenkasten_in_de_Noordwaard_-_Altena_TV.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Te veel bijen in de Biesbosch door bijenkasten in de Noordwaard - Altena TV.webm", "page": "https://commons.wikimedia.org/wiki/File:Te_veel_bijen_in_de_Biesbosch_door_bijenkasten_in_de_Noordwaard_-_Altena_TV.webm", "title": "File:Te veel bijen in de Biesbosch door bijenkasten in de Noordwaard - Altena TV.webm", "date": "2019-08-07", "credit": "A-TV", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0", "attribution_required": "true", "w": 1920, "h": 1080, "fps": "25/1", "dur": 47.781, "audio": true, "note": "", "used": ["28.0-29.6 s (cropped to 1536×864 to avoid the channel logo, scaled 1.25×) → film 0.0-1.5 s; 14.6-17.7 s (same crop, delogo blurs the apiary's phone number on the hives) → 7.5-10.5 s; 14.6-19.2 s (cropped to 864×972, 1.11×, desaturated) → left column of the split screen 19.0-23.5 s"], "fetched": "2026-10-20 14:16"}
+-{"name": "p_package", "file": "raw/p_package.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Three_bee_packages_for_Park_%2816272512611%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Three bee packages for Park (16272512611).jpg", "page": "https://commons.wikimedia.org/wiki/File:Three_bee_packages_for_Park_(16272512611).jpg", "title": "File:Three bee packages for Park (16272512611).jpg", "date": "2012-03-21 23:24:05", "credit": "vastateparksstaff", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0", "attribution_required": "true", "w": 2736, "h": 3648, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["triptych panel 2 23.5-27.5 s (scaled to 0.5, then shown at 0.64)"], "fetched": "2026-10-20 14:16"}
+-{"name": "p_sem", "file": "raw/p_sem.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Varroa_destructor_on_honeybee_host.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Varroa destructor on honeybee host.jpg", "page": "https://commons.wikimedia.org/wiki/File:Varroa_destructor_on_honeybee_host.jpg", "title": "File:Varroa destructor on honeybee host.jpg", "date": "22 October 2003 (according to Exif data)", "credit": "Courtesy, Eric Erbe, Christopher Pooley: USDA, ARS, EMU.", "license": "Public domain", "license_url": "", "attribution_required": "false", "w": 2400, "h": 1710, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["film 30.0-33.0 s (shown at 0.8→1.04)"], "fetched": "2026-10-20 14:16"}
+-{"name": "p_almond", "file": "raw/p_almond.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/20140225-OC-DK-0002_%2812813166013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:20140225-OC-DK-0002 (12813166013).jpg", "page": "https://commons.wikimedia.org/wiki/File:20140225-OC-DK-0002_(12813166013).jpg", "title": "File:20140225-OC-DK-0002 (12813166013).jpg", "date": "Taken on 25 February 2014, 14:34:31", "credit": "USDAgov", "license": "Public domain", "license_url": "", "attribution_required": "false", "w": 2548, "h": 1700, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["map matte transition 44.9-45.5 s, film 45.5-46.5 s (shown at 0.76-0.8)"], "fetched": "2026-10-20 14:20"}
+-{"name": "v_entrance", "file": "raw/v_entrance.mp4", "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bees_flying_in_HD_in_slow_motion.webm", "input": "commons:File:Bees flying in HD in slow motion.webm", "page": "https://commons.wikimedia.org/wiki/File%3ABees_flying_in_HD_in_slow_motion.webm", "title": "File:Bees flying in HD in slow motion.webm", "credit": "Midsummer Bees", "license": "CC BY 3.0", "w": 1280, "h": 720, "fps": "30/1", "dur": 40.001, "audio": true, "note": "400–440 s excerpt of the original (transcoded to H.264)", "used": ["40 s excerpt starting at 400 s of the original: 1.0-3.7 s (cropped to 704×720, 1.5×) → opening package 5.0-7.5 s; 20.0-25.1 s (1.5×, blurred and darkened) → end card 54.5-59.5 s"], "fetched": "2026-10-20 14:23"}
+-{"name": "p_queen", "file": "raw/p_queen.jpg", "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Queen_Bee_%2816545241268%29.jpg/1920px-Queen_Bee_%2816545241268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "input": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Queen_Bee_%2816545241268%29.jpg/1920px-Queen_Bee_%2816545241268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "page": "https://commons.wikimedia.org/wiki/File:Queen_Bee_(16545241268).jpg", "license": "Public domain", "credit": "U.S. Geological Survey from Reston, VA, USA", "date": "2015-03-06 07:46", "title": "File:Queen Bee (16545241268).jpg", "w": 1920, "h": 1280, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["triptych panel 3 23.5-27.5 s (1920-wide thumbnail, shown at 0.9)"], "fetched": "2026-10-20 14:26"}
+ {"name": "geo_states", "file": "raw/geo/geo_states.geojson", "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_1_states_provinces.geojson", "input": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_1_states_provinces.geojson", "page": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/", "license": "Public domain (Natural Earth)", "credit": "Natural Earth", "title": "Admin 1 – States, Provinces, 1:110m", "w": null, "h": null, "fps": null, "dur": null, "audio": false, "note": "", "used": ["the 49 state boundaries of the contiguous US (Albers projection) → map 41.5-45.5 s"], "fetched": "2026-10-20 14:47"}
++{"name": "v_rows", "file": "raw/v_rows.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Te_veel_bijen_in_de_Biesbosch_door_bijenkasten_in_de_Noordwaard_-_Altena_TV.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Te veel bijen in de Biesbosch door bijenkasten in de Noordwaard - Altena TV.webm", "page": "https://commons.wikimedia.org/wiki/File:Te_veel_bijen_in_de_Biesbosch_door_bijenkasten_in_de_Noordwaard_-_Altena_TV.webm", "title": "File:Te veel bijen in de Biesbosch door bijenkasten in de Noordwaard - Altena TV.webm", "date": "2019-08-07", "credit": "A-TV", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0", "attribution_required": "true", "w": 1920, "h": 1080, "fps": "25/1", "dur": 47.781, "audio": true, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "v_apiary", "file": "raw/v_apiary.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/People%27s_Garden_Apiary_and_Pollinator_Garden_%2820130522-NRCS-LSC-0226-v6%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:People's Garden Apiary and Pollinator Garden (20130522-NRCS-LSC-0226-v6).webm", "page": "https://commons.wikimedia.org/wiki/File:People%27s_Garden_Apiary_and_Pollinator_Garden_(20130522-NRCS-LSC-0226-v6).webm", "title": "File:People's Garden Apiary and Pollinator Garden (20130522-NRCS-LSC-0226-v6).webm", "date": "Taken on 22 June 2013, 16:09:03", "credit": "USDAgov", "license": "Public domain", "license_url": "", "attribution_required": "false", "w": 1280, "h": 720, "fps": "24/1", "dur": 179.01, "audio": true, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "v_slow40", "file": "raw/v_slow40.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Apis_mellifera_flying_x40_SlowMotion01.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Apis mellifera flying x40 SlowMotion01.webm", "page": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_flying_x40_SlowMotion01.webm", "title": "File:Apis mellifera flying x40 SlowMotion01.webm", "date": "2021-01-03", "credit": "Phonon.b", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "attribution_required": "true", "w": 1440, "h": 1080, "fps": "24000/1001", "dur": 31.073, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "v_flight", "file": "raw/v_flight.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Slow_Motion_Bee_Flight_-_Close-up_video_of_honey_bees.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Slow Motion Bee Flight - Close-up video of honey bees.webm", "page": "https://commons.wikimedia.org/wiki/File:Slow_Motion_Bee_Flight_-_Close-up_video_of_honey_bees.webm", "title": "File:Slow Motion Bee Flight - Close-up video of honey bees.webm", "date": "2020-12-28", "credit": "Martin J. Calabrese (https://twitter.com/naturalistMarty)", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0", "attribution_required": "true", "w": 1920, "h": 1080, "fps": "30/1", "dur": 137.166, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "v_swarm", "file": "raw/v_swarm.webm", "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/%D0%A0%D1%96%D0%B9_%D0%BD%D0%B0_%D0%B7%D0%B5%D0%BC%D0%BB%D1%96_02.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Рій на землі 02.webm", "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D0%B9_%D0%BD%D0%B0_%D0%B7%D0%B5%D0%BC%D0%BB%D1%96_02.webm", "title": "File:Рій на землі 02.webm", "date": "2024-06-09 11:40:20", "credit": "Сарапулов", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "attribution_required": "true", "w": 1080, "h": 1920, "fps": "3125/104", "dur": 57.71, "audio": true, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "p_package", "file": "raw/p_package.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Three_bee_packages_for_Park_%2816272512611%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Three bee packages for Park (16272512611).jpg", "page": "https://commons.wikimedia.org/wiki/File:Three_bee_packages_for_Park_(16272512611).jpg", "title": "File:Three bee packages for Park (16272512611).jpg", "date": "2012-03-21 23:24:05", "credit": "vastateparksstaff", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0", "attribution_required": "true", "w": 2736, "h": 3648, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "p_sem", "file": "raw/p_sem.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Varroa_destructor_on_honeybee_host.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:Varroa destructor on honeybee host.jpg", "page": "https://commons.wikimedia.org/wiki/File:Varroa_destructor_on_honeybee_host.jpg", "title": "File:Varroa destructor on honeybee host.jpg", "date": "22 October 2003 (according to Exif data)", "credit": "Courtesy, Eric Erbe, Christopher Pooley: USDA, ARS, EMU.", "license": "Public domain", "license_url": "", "attribution_required": "false", "w": 2400, "h": 1710, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "p_almond", "file": "raw/p_almond.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/20140225-OC-DK-0002_%2812813166013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "input": "commons:File:20140225-OC-DK-0002 (12813166013).jpg", "page": "https://commons.wikimedia.org/wiki/File:20140225-OC-DK-0002_(12813166013).jpg", "title": "File:20140225-OC-DK-0002 (12813166013).jpg", "date": "Taken on 25 February 2014, 14:34:31", "credit": "USDAgov", "license": "Public domain", "license_url": "", "attribution_required": "false", "w": 2548, "h": 1700, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 16:50"}
++{"name": "v_entrance", "file": "raw/v_entrance.mp4", "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bees_flying_in_HD_in_slow_motion.webm", "input": "commons:File:Bees flying in HD in slow motion.webm", "page": "https://commons.wikimedia.org/wiki/File%3ABees_flying_in_HD_in_slow_motion.webm", "title": "File:Bees flying in HD in slow motion.webm", "credit": "Midsummer Bees", "license": "CC BY 3.0", "w": 1280, "h": 720, "fps": "30/1", "dur": 40.0, "audio": true, "note": "400–440 s excerpt of the original (transcoded to H.264)", "used": [], "fetched": "2026-12-04 16:51"}
++{"name": "p_queen", "file": "raw/p_queen.jpg", "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Queen_Bee_%2816545241268%29.jpg/1920px-Queen_Bee_%2816545241268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "input": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Queen_Bee_%2816545241268%29.jpg/1920px-Queen_Bee_%2816545241268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "page": "https://commons.wikimedia.org/wiki/File:Queen_Bee_(16545241268).jpg", "license": "Public domain", "credit": "U.S. Geological Survey from Reston, VA, USA", "date": "2015-03-06 07:46", "title": "File:Queen Bee (16545241268).jpg", "w": 1920, "h": 1280, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 16:51"}
+diff --git a/styles/comic-history/demo/index.html b/styles/comic-history/demo/index.html
+index b91c6ac..d532fa6 100644
+--- a/styles/comic-history/demo/index.html
++++ b/styles/comic-history/demo/index.html
+@@ -347,25 +347,25 @@ const RIG = {
+     s: 0.72, neck: [690, 362], sh: { L: [556, 396], R: [820, 394] }, hip: { L: [592, 600], R: [795, 600] },
+     uarm: { L: { id: 6, p: [391, 380], e: [203, 459] }, R: { id: 7, p: [975, 380], e: [1166, 459] } },
+     farm: { left: { id: 9, p: [369, 527], h: [150, 556] }, right: { id: 10, p: [1007, 527], h: [1226, 556] } },
+-    leg: { L: { id: 11, p: [462, 625], f: [330, 890] }, R: { id: 12, p: [911, 625], f: [1040, 890] } },
+-    torso: 5, heads: { n: [1, 185], angry: [3, 502], smug: [4, 820], wow: [2, 1137] }, headY: 331, headTop: 150,
++    leg: { L: { id: 13, p: [462, 625], f: [330, 890] }, R: { id: 14, p: [911, 625], f: [1040, 890] } },
++    torso: 5, heads: { n: [1, 185], angry: [2, 502], smug: [3, 820], wow: [4, 1137] }, headY: 331, headTop: 150,
+     hat: { id: 0, p: [1472, 300], k: 0.98, rot: -2 }, headOff: [2, 4],
+   },
+   fr: {
+     s: 0.72, neck: [657, 332], sh: { L: [566, 384], R: [751, 384] }, hip: { L: [612, 628], R: [700, 628] },
+     uarm: { L: { id: 6, p: [389, 355], e: [268, 475] }, R: { id: 7, p: [921, 357], e: [1053, 476] } },
+     farmLR: { L: { id: 8, p: [241, 527], h: [192, 690] }, R: { id: 9, p: [1078, 527], h: [1128, 690] } },
+-    leg: { L: { id: 10, p: [455, 553], f: [360, 860] }, R: { id: 11, p: [869, 548], f: [960, 860] } },
+-    torso: 5, heads: { n: [4, 163], angry: [2, 453], smug: [3, 739], wow: [0, 1019] }, headY: 283, headTop: 98,
+-    hat: { id: 1, p: [1405, 272], k: 0.92, rot: 4 }, headOff: [4, 6],
++    leg: { L: { id: 11, p: [455, 553], f: [360, 860] }, R: { id: 10, p: [869, 548], f: [960, 860] } },
++    torso: 5, heads: { n: [3, 163], angry: [0, 453], smug: [1, 739], wow: [2, 1019] }, headY: 283, headTop: 98,
++    hat: { id: 4, p: [1405, 272], k: 0.92, rot: 4 }, headOff: [4, 6],
+   },
+   al: {   // Alsace: the new sheet (src/sheet-al.png)
+     s: 0.6, neck: [690, 327], sh: { L: [583, 345], R: [797, 345] }, hip: { L: [560, 690], R: [820, 690] },
+-    uarm: { L: { id: 8, p: [450, 340], e: [380, 442] }, R: { id: 9, p: [925, 342], e: [995, 442] } },
++    uarm: { L: { id: 7, p: [450, 340], e: [380, 442] }, R: { id: 8, p: [925, 342], e: [995, 442] } },
+     farmLR: { L: { id: 10, p: [343, 485], h: [275, 635] }, R: { id: 11, p: [1032, 485], h: [1105, 635] } },
+-    leg: { L: { id: 12, p: [503, 715], f: [440, 875] }, R: { id: 13, p: [868, 715], f: [935, 875] } },
+-    torso: 6, heads: { n: [2, 153, 268], worried: [3, 428, 270], smile: [4, 700, 270], old: [0, 968, 276], oldwow: [1, 1245, 276], child: [5, 1518, 278] },
+-    headY: 270, headTop: -42, hat: { id: 7, p: [1370, 437], k: 0.5, rot: 0 }, headOff: [0, 2],
++    leg: { L: { id: 13, p: [503, 715], f: [440, 875] }, R: { id: 12, p: [868, 715], f: [935, 875] } },
++    torso: 6, heads: { n: [0, 153, 268], worried: [1, 428, 270], smile: [2, 700, 270], old: [3, 968, 276], oldwow: [4, 1245, 276], child: [5, 1518, 278] },
++    headY: 270, headTop: -42, hat: { id: 9, p: [1370, 437], k: 0.5, rot: 0 }, headOff: [0, 2],
+   },
+ };
+ function put(g, sheet, id, pv, at, rotRad, s, flip = false) {
+diff --git a/styles/comic-history/demo/parts/index.json b/styles/comic-history/demo/parts/index.json
+index 6a7435f..e4b3d4b 100644
+--- a/styles/comic-history/demo/parts/index.json
++++ b/styles/comic-history/demo/parts/index.json
+@@ -4,87 +4,87 @@
+   "parts": [
+    {
+     "id": 0,
+-    "x": 1732,
+-    "y": 51,
+-    "w": 595,
+-    "h": 570
++    "x": 690,
++    "y": 166,
++    "w": 431,
++    "h": 438
+    },
+    {
+     "id": 1,
+-    "x": 2267,
+-    "y": 51,
+-    "w": 1077,
+-    "h": 585
++    "x": 1264,
++    "y": 166,
++    "w": 428,
++    "h": 454
+    },
+    {
+     "id": 2,
+-    "x": 600,
+-    "y": 52,
+-    "w": 605,
+-    "h": 570
++    "x": 1818,
++    "y": 166,
++    "w": 438,
++    "h": 454
+    },
+    {
+     "id": 3,
+-    "x": 1172,
+-    "y": 52,
+-    "w": 588,
+-    "h": 570
++    "x": 146,
++    "y": 168,
++    "w": 362,
++    "h": 452
+    },
+    {
+     "id": 4,
+-    "x": 21,
+-    "y": 53,
+-    "w": 604,
+-    "h": 570
++    "x": 2603,
++    "y": 195,
++    "w": 417,
++    "h": 399
+    },
+    {
+     "id": 5,
+-    "x": 912,
+-    "y": 604,
+-    "w": 806,
+-    "h": 804
++    "x": 1042,
++    "y": 598,
++    "w": 550,
++    "h": 748
+    },
+    {
+     "id": 6,
+-    "x": 433,
+-    "y": 630,
+-    "w": 444,
+-    "h": 406
++    "x": 435,
++    "y": 618,
++    "w": 419,
++    "h": 422
+    },
+    {
+     "id": 7,
+-    "x": 1750,
+-    "y": 634,
+-    "w": 457,
+-    "h": 404
++    "x": 1767,
++    "y": 618,
++    "w": 439,
++    "h": 427
+    },
+    {
+     "id": 8,
+-    "x": 238,
+-    "y": 979,
+-    "w": 332,
+-    "h": 518
++    "x": 316,
++    "y": 1000,
++    "w": 221,
++    "h": 460
+    },
+    {
+     "id": 9,
+-    "x": 2074,
+-    "y": 982,
+-    "w": 329,
+-    "h": 516
++    "x": 2102,
++    "y": 1000,
++    "w": 223,
++    "h": 460
+    },
+    {
+     "id": 10,
+-    "x": 531,
+-    "y": 1032,
+-    "w": 517,
+-    "h": 756
++    "x": 1616,
++    "y": 1044,
++    "w": 441,
++    "h": 712
+    },
+    {
+     "id": 11,
+-    "x": 1593,
+-    "y": 1036,
+-    "w": 515,
+-    "h": 750
++    "x": 585,
++    "y": 1054,
++    "w": 447,
++    "h": 700
+    }
+   ]
+  },
+@@ -93,94 +93,108 @@
+   "parts": [
+    {
+     "id": 0,
+-    "x": 2564,
+-    "y": 17,
+-    "w": 753,
+-    "h": 811
++    "x": 2750,
++    "y": 210,
++    "w": 388,
++    "h": 439
+    },
+    {
+     "id": 1,
+-    "x": 37,
+-    "y": 23,
+-    "w": 665,
+-    "h": 710
++    "x": 158,
++    "y": 270,
++    "w": 424,
++    "h": 446
+    },
+    {
+     "id": 2,
+-    "x": 1941,
+-    "y": 23,
+-    "w": 665,
+-    "h": 710
++    "x": 778,
++    "y": 270,
++    "w": 450,
++    "h": 446
+    },
+    {
+     "id": 3,
+-    "x": 672,
+-    "y": 24,
+-    "w": 664,
+-    "h": 709
++    "x": 1410,
++    "y": 270,
++    "w": 460,
++    "h": 446
+    },
+    {
+     "id": 4,
+-    "x": 1307,
+-    "y": 25,
+-    "w": 664,
+-    "h": 707
++    "x": 2078,
++    "y": 272,
++    "w": 394,
++    "h": 444
+    },
+    {
+     "id": 5,
+-    "x": 952,
+-    "y": 674,
+-    "w": 853,
+-    "h": 727
++    "x": 1023,
++    "y": 658,
++    "w": 707,
++    "h": 632
+    },
+    {
+     "id": 6,
+-    "x": 326,
+-    "y": 676,
+-    "w": 550,
+-    "h": 353
++    "x": 350,
++    "y": 696,
++    "w": 515,
++    "h": 330
+    },
+    {
+     "id": 7,
+-    "x": 1860,
+-    "y": 676,
+-    "w": 554,
+-    "h": 352
++    "x": 1869,
++    "y": 696,
++    "w": 521,
++    "h": 332
+    },
+    {
+     "id": 8,
+-    "x": 2767,
+-    "y": 738,
+-    "w": 528,
+-    "h": 1102
++    "x": 2738,
++    "y": 772,
++    "w": 244,
++    "h": 986
+    },
+    {
+     "id": 9,
+-    "x": 135,
+-    "y": 969,
+-    "w": 678,
+-    "h": 297
++    "x": 433,
++    "y": 967,
++    "w": 365,
++    "h": 160
+    },
+    {
+     "id": 10,
+-    "x": 1941,
+-    "y": 970,
+-    "w": 675,
+-    "h": 296
++    "x": 1954,
++    "y": 967,
++    "w": 365,
++    "h": 160
+    },
+    {
+     "id": 11,
+-    "x": 482,
+-    "y": 1170,
+-    "w": 542,
+-    "h": 671
++    "x": 234,
++    "y": 1008,
++    "w": 185,
++    "h": 176
+    },
+    {
+     "id": 12,
+-    "x": 1745,
+-    "y": 1171,
+-    "w": 539,
+-    "h": 668
++    "x": 2333,
++    "y": 1008,
++    "w": 185,
++    "h": 176
++   },
++   {
++    "id": 13,
++    "x": 553,
++    "y": 1190,
++    "w": 452,
++    "h": 686
++   },
++   {
++    "id": 14,
++    "x": 1740,
++    "y": 1193,
++    "w": 446,
++    "h": 683
+    }
+   ]
+  },
+@@ -189,101 +203,101 @@
+   "parts": [
+    {
+     "id": 0,
+-    "x": 1672,
+-    "y": 25,
+-    "w": 546,
+-    "h": 585
++    "x": 73,
++    "y": 109,
++    "w": 464,
++    "h": 478
+    },
+    {
+     "id": 1,
+-    "x": 2224,
+-    "y": 25,
+-    "w": 543,
+-    "h": 584
++    "x": 617,
++    "y": 113,
++    "w": 478,
++    "h": 478
+    },
+    {
+     "id": 2,
+-    "x": 25,
+-    "y": 50,
+-    "w": 566,
+-    "h": 542
++    "x": 1161,
++    "y": 113,
++    "w": 478,
++    "h": 478
+    },
+    {
+     "id": 3,
+-    "x": 577,
+-    "y": 50,
+-    "w": 559,
+-    "h": 546
++    "x": 1722,
++    "y": 125,
++    "w": 425,
++    "h": 478
+    },
+    {
+     "id": 4,
+-    "x": 1120,
+-    "y": 50,
+-    "w": 560,
+-    "h": 546
++    "x": 2257,
++    "y": 125,
++    "w": 468,
++    "h": 478
+    },
+    {
+     "id": 5,
+-    "x": 2726,
+-    "y": 176,
+-    "w": 618,
+-    "h": 432
++    "x": 2841,
++    "y": 237,
++    "w": 392,
++    "h": 370
+    },
+    {
+     "id": 6,
+-    "x": 891,
+-    "y": 582,
+-    "w": 960,
+-    "h": 920
++    "x": 1033,
++    "y": 591,
++    "w": 693,
++    "h": 856
+    },
+    {
+     "id": 7,
+-    "x": 2180,
+-    "y": 602,
+-    "w": 1122,
+-    "h": 1048
++    "x": 680,
++    "y": 609,
++    "w": 303,
++    "h": 330
+    },
+    {
+     "id": 8,
+-    "x": 656,
+-    "y": 603,
+-    "w": 338,
+-    "h": 362
++    "x": 1767,
++    "y": 611,
++    "w": 303,
++    "h": 327
+    },
+    {
+     "id": 9,
+-    "x": 1763,
+-    "y": 603,
+-    "w": 334,
+-    "h": 362
++    "x": 2601,
++    "y": 627,
++    "w": 279,
++    "h": 294
+    },
+    {
+     "id": 10,
+-    "x": 432,
+-    "y": 895,
+-    "w": 352,
+-    "h": 503
++    "x": 474,
++    "y": 911,
++    "w": 301,
++    "h": 418
+    },
+    {
+     "id": 11,
+-    "x": 1971,
+-    "y": 895,
+-    "w": 349,
+-    "h": 503
++    "x": 1975,
++    "y": 911,
++    "w": 312,
++    "h": 418
+    },
+    {
+     "id": 12,
+-    "x": 721,
+-    "y": 1363,
+-    "w": 387,
+-    "h": 470
++    "x": 1697,
++    "y": 1351,
++    "w": 231,
++    "h": 472
+    },
+    {
+     "id": 13,
+-    "x": 1639,
+-    "y": 1363,
+-    "w": 384,
+-    "h": 471
++    "x": 820,
++    "y": 1355,
++    "w": 225,
++    "h": 468
+    }
+   ]
+  }
+diff --git a/styles/comic-history/demo/vo/dur.json b/styles/comic-history/demo/vo/dur.json
+index b58a09f..e63dcbf 100644
+--- a/styles/comic-history/demo/vo/dur.json
++++ b/styles/comic-history/demo/vo/dur.json
+@@ -1,10 +1,10 @@
+ {
+  "v1": 3.664,
+- "v2": 3.986,
++ "v2": 3.987,
+  "v3": 3.853,
+  "v4": 5.826,
+  "v5": 6.263,
+- "v6": 3.326,
++ "v6": 3.325,
+  "v7": 2.374,
+  "v8": 4.256,
+  "v9": 3.217
+diff --git a/styles/comic-history/demo/vo/words.json b/styles/comic-history/demo/vo/words.json
+index 9239f40..3ec2d72 100644
+--- a/styles/comic-history/demo/vo/words.json
++++ b/styles/comic-history/demo/vo/words.json
+@@ -33,7 +33,7 @@
+ [
+ "war.",
+ 3.06,
+-3.34
++3.36
+ ]
+ ],
+ "v2": [
+@@ -55,11 +55,11 @@
+ [
+ "belongs",
+ 1.56,
+-1.96
++1.98
+ ],
+ [
+ "to",
+-1.96,
++1.98,
+ 2.4
+ ],
+ [
+@@ -80,7 +80,7 @@
+ [
+ "Empire.",
+ 3.1,
+-3.54
++3.52
+ ]
+ ],
+ "v3": [
+@@ -184,11 +184,11 @@
+ [
+ "tore",
+ 3.96,
+-4.32
++4.34
+ ],
+ [
+ "it",
+-4.32,
++4.34,
+ 4.58
+ ],
+ [
+@@ -216,7 +216,7 @@
+ [
+ "1940,",
+ 0.08,
+-0.78
++0.8
+ ],
+ [
+ "Nazi",
+@@ -245,12 +245,12 @@
+ ],
+ [
+ "no",
+-3.82,
+-3.82
++3.78,
++3.8
+ ],
+ [
+ "treaty",
+-3.82,
++3.8,
+ 4.12
+ ],
+ [
+@@ -261,11 +261,11 @@
+ [
+ "time,",
+ 4.44,
+-4.78
++4.8
+ ],
+ [
+ "just",
+-5.28,
++5.24,
+ 5.44
+ ],
+ [
+@@ -283,7 +283,7 @@
+ [
+ "1945,",
+ 0.1,
+-1.02
++1.08
+ ],
+ [
+ "it",
+@@ -325,7 +325,7 @@
+ [
+ "lifetime.",
+ 1.34,
+-1.84
++1.82
+ ]
+ ],
+ "v8": [
+@@ -342,11 +342,11 @@
+ [
+ "moved",
+ 0.32,
+-0.76
++0.74
+ ],
+ [
+ "house.",
+-0.76,
++0.74,
+ 1.1
+ ],
+ [
+@@ -357,11 +357,11 @@
+ [
+ "home",
+ 1.86,
+-2.1
++2.12
+ ],
+ [
+ "switched",
+-2.1,
++2.12,
+ 2.46
+ ],
+ [
+@@ -394,11 +394,11 @@
+ [
+ "hosts",
+ 1.06,
+-1.48
++1.46
+ ],
+ [
+ "the",
+-1.48,
++1.46,
+ 1.88
+ ],
+ [
+diff --git a/styles/countdown/demo/SOURCES.jsonl b/styles/countdown/demo/SOURCES.jsonl
+index a95158e..f4f0d37 100644
+--- a/styles/countdown/demo/SOURCES.jsonl
++++ b/styles/countdown/demo/SOURCES.jsonl
+@@ -1,9 +1,9 @@
+-{"name": "walkout_0004", "file": "raw/walkout_0004.jpg", "url": "https://images-assets.nasa.gov/image/NHQ20260401_admin_0004/NHQ20260401_admin_0004~orig.jpg", "input": "nasa:NHQ20260401_admin_0004", "page": "https://images.nasa.gov/details/NHQ20260401_admin_0004", "title": "Artemis II Launch Crew Walkout", "date": "2026-04-01", "credit": "NASA/John Kraus", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 6930, "h": 4620, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["photo cell: film 5.26–13.1 s (crew walkout + name tags)"], "fetched": "2026-10-18 19:49"}
+-{"name": "live4k", "file": "raw/live4k.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183/KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183~orig.mp4", "input": "nasa:KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183 ~orig [20105s +75s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183", "title": "Artemis II Live Launch Coverage - 4K", "date": "2026-04-01", "credit": "NASA/Jori Kates and Ryan Darden", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 3840, "h": 2160, "fps": "60000/1001", "dur": 75.011, "audio": true, "note": "excerpt 20105s +75s of the orig file", "used": ["source audio (launch commentary + loop calls) under the whole film: source 14.3–73.8 s → film 0–59.5 s", "picture CAM 1: source 14.3–39.0 s (pad wide shot, film 0–24.7; 16.47–24.5 pushed in at 2880 wide), 38.8–49.3 s (fisheye igniter + 813 engine camera position, film 24.5–35.0), 65.6–68.3 s (tracking telescope, film 51.3–54.4)"], "fetched": "2026-10-18 19:56"}
+-{"name": "fr1", "file": "raw/fr1.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183/KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183~large.mp4", "input": "nasa:KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183 ~large [330s +45s]", "page": "https://images.nasa.gov/details/KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183", "title": "Artemis II Launch - Firing Room 1, LCC", "date": "2026-04-01", "credit": "NASA/Glenn Benson", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1080, "fps": "30/1", "dur": 45.0, "audio": true, "note": "excerpt 330s +45s of the large file", "used": ["CAM 2 (same time window, not frame-synced): source 22.4–33.1 s → film 2.5–13.2 s; source 36.0–43.6 s → film 25.2–32.8 s"], "fetched": "2026-10-18 19:57"}
+-{"name": "uas", "file": "raw/uas.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183/KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183~large.mp4", "input": "nasa:KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183 ~large [0s +41.9s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183", "title": "Artemis II Live Launch Coverage - UAS / Drone", "date": "2026-04-01", "credit": "NASA/Juan Busto", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1012, "fps": "30/1", "dur": 41.9, "audio": true, "note": "excerpt 0s +41.9s of the large file", "used": ["CAM 5: source 0.9–37.5 s → film 23–59.5 s (T0 = source 10.4 s; nine-up grid, full screen 36.36–39.5, large cell 42–51.3)"], "fetched": "2026-10-18 19:57"}
+-{"name": "osb", "file": "raw/osb.mp4", "url": "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~orig.mp4", "input": "nasa:KSC-04012026-C4829 ~orig [28s +34s]", "page": "https://images.nasa.gov/details/KSC-04012026-C4829", "title": "Artemis II Launch from OSB II Balcony - Slo Mo", "date": "2026-04-01", "credit": "NASA/Brandon Hancock", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 3840, "h": 2160, "fps": "60000/1001", "dur": 34.016633, "audio": true, "note": "excerpt 28s +34s of the orig file", "used": ["CAM 7: source 1.75–14.75 s (slowed 2.5× back to real time) → film 32–37.2 s (full-screen ignition composite)"], "fetched": "2026-10-18 19:58"}
+-{"name": "onepager", "file": "raw/onepager.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Artemis_II_One_pager_082725_508_%281974822455374%29.pdf/page1-3840px-Artemis_II_One_pager_082725_508_%281974822455374%29.pdf.jpg", "input": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Artemis_II_One_pager_082725_508_%281974822455374%29.pdf/page1-3840px-Artemis_II_One_pager_082725_508_%281974822455374%29.pdf.jpg", "page": "https://commons.wikimedia.org/wiki/File:Artemis_II_One_pager_082725_508_(1974822455374).pdf", "license": "Public domain (NASA)", "credit": "NASA", "title": "Artemis II one-pager (NASA fact sheet AIIFS-08.27.25), page 1", "w": 3840, "h": 4969, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["document cell: film 13.1–19.6 s (BY THE NUMBERS: 10 DAY TEST FLIGHT / 2 EARTH ORBITS)"], "fetched": "2026-10-18 19:58"}
+-{"name": "slscam", "file": "raw/slscam.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p~orig.mp4", "input": "nasa:KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p ~orig [0s +75s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p", "title": "Artemis II Live Launch Coverage - SLS Launch Vehicle Camera, Switched Feed", "date": "2026-04-01", "credit": "NASA", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1280, "h": 720, "fps": "60000/1001", "dur": 75.008267, "audio": true, "note": "excerpt 0s +75s of the orig file", "used": ["CAM 3: source 19.3–61.8 s → film 17–59.5 s (synced by the mission clock, T0 = source 34.8 s; the top-left clock removed with delogo)"], "fetched": "2026-10-20 14:11"}
+-{"name": "orioncam", "file": "raw/orioncam.mp4", "url": "https://images-assets.nasa.gov/video/art002m1200912222_Liftoff_1/art002m1200912222_Liftoff_1~large.mp4", "input": "nasa:art002m1200912222_Liftoff_1 ~large [0s +53.8s] (stream copy)", "page": "https://images.nasa.gov/details/art002m1200912222_Liftoff_1", "title": "Orion Camera View of Artemis II Liftoff", "date": "2026-04-01", "credit": "NASA JSC", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1080, "fps": "30/1", "dur": 53.8, "audio": true, "note": "excerpt 0s +53.8s of the large file", "used": ["CAM 4: source 15.75–26.75 s → film 22–33 s (T0 = source 26.25 s; rotated 90° clockwise)"], "fetched": "2026-10-20 14:12"}
+-{"name": "banana", "file": "raw/banana.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4/KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4~large.mp4", "input": "nasa:KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4 ~large [0s +42.7s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4", "title": "Artemis II Launch From Banana Creek", "date": "2026-03-20", "credit": "NASA/Cory S Huston", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1080, "fps": "30/1", "dur": 42.766667, "audio": true, "note": "excerpt 0s +42.7s of the large file", "used": ["CAM 6: source 12.5–29.5 s → film 26–43 s (T0 = source 19.0 s; only 39.5–42.3 used full screen)"], "fetched": "2026-10-20 14:12"}
++{"name": "walkout_0004", "file": "raw/walkout_0004.jpg", "url": "https://images-assets.nasa.gov/image/NHQ20260401_admin_0004/NHQ20260401_admin_0004~orig.jpg", "input": "nasa:NHQ20260401_admin_0004", "page": "https://images.nasa.gov/details/NHQ20260401_admin_0004", "title": "Artemis II Launch Crew Walkout", "date": "2026-04-01", "credit": "NASA KSC", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 6930, "h": 4620, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 17:58"}
++{"name": "live4k", "file": "raw/live4k.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183/KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183~orig.mp4", "input": "nasa:KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183 ~orig [20105s +75s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-VP-JCR01-0001-Artemis_II_Live_Launch_Coverage_4K-M19183", "title": "Artemis II Live Launch Coverage - 4K", "date": "2026-04-01", "credit": "NASA/Jori Kates and Ryan Darden", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 3840, "h": 2160, "fps": "60000/1001", "dur": 75.011, "audio": true, "note": "excerpt 20105s +75s of the orig file", "used": [], "fetched": "2026-12-04 18:00"}
++{"name": "fr1", "file": "raw/fr1.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183/KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183~large.mp4", "input": "nasa:KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183 ~large [330s +45s]", "page": "https://images.nasa.gov/details/KSC-20260401-MH-GEB01-0002-Artemis_II_Launch_Firing_Room_1_LCC_Rover-M19183", "title": "Artemis II Launch - Firing Room 1, LCC", "date": "2026-04-01", "credit": "NASA/Glenn Benson", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1080, "fps": "30/1", "dur": 45.0, "audio": true, "note": "excerpt 330s +45s of the large file", "used": [], "fetched": "2026-12-04 18:00"}
++{"name": "uas", "file": "raw/uas.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183/KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183~large.mp4", "input": "nasa:KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183 ~large [0s +41.9s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-MH-JMB01-0001-Artemis_II_Launch_UAS_4K-M19183", "title": "Artemis II Live Launch Coverage - UAS / Drone", "date": "2026-04-01", "credit": "NASA/Juan Busto", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1012, "fps": "30/1", "dur": 41.9, "audio": true, "note": "excerpt 0s +41.9s of the large file", "used": [], "fetched": "2026-12-04 18:00"}
++{"name": "osb", "file": "raw/osb.mp4", "url": "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~orig.mp4", "input": "nasa:KSC-04012026-C4829 ~orig [28s +34s]", "page": "https://images.nasa.gov/details/KSC-04012026-C4829", "title": "Artemis II Launch from OSB II Balcony - Slo Mo", "date": "2026-04-01", "credit": "NASA/Brandon Hancock", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 3840, "h": 2160, "fps": "60000/1001", "dur": 34.016633, "audio": true, "note": "excerpt 28s +34s of the orig file", "used": [], "fetched": "2026-12-04 18:03"}
++{"name": "slscam", "file": "raw/slscam.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p~orig.mp4", "input": "nasa:KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p ~orig [0s +75s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_SLS_Launch_Vehicle_Camera_Switched_Feed_720p", "title": "Artemis II Live Launch Coverage - SLS Launch Vehicle Camera, Switched Feed", "date": "2026-04-01", "credit": "NASA", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1280, "h": 720, "fps": "60000/1001", "dur": 75.008267, "audio": true, "note": "excerpt 0s +75s of the orig file", "used": [], "fetched": "2026-12-04 18:03"}
++{"name": "orioncam", "file": "raw/orioncam.mp4", "url": "https://images-assets.nasa.gov/video/art002m1200912222_Liftoff_1/art002m1200912222_Liftoff_1~large.mp4", "input": "nasa:art002m1200912222_Liftoff_1 ~large [0s +53.8s] (stream copy)", "page": "https://images.nasa.gov/details/art002m1200912222_Liftoff_1", "title": "Orion Camera View of Artemis II Liftoff", "date": "2026-04-01", "credit": "NASA JSC", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1080, "fps": "30/1", "dur": 53.8, "audio": true, "note": "excerpt 0s +53.8s of the large file", "used": [], "fetched": "2026-12-04 18:03"}
++{"name": "banana", "file": "raw/banana.mp4", "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4/KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4~large.mp4", "input": "nasa:KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4 ~large [0s +42.7s] (stream copy)", "page": "https://images.nasa.gov/details/KSC-20260401-MH-CSH01-0002-Artemis_II_Launch_Banana_Creek-M19183.mp4", "title": "Artemis II Launch From Banana Creek", "date": "2026-03-20", "credit": "NASA/Cory S Huston", "license": "NASA media, generally not copyrighted (images.nasa.gov guidelines)", "w": 1920, "h": 1080, "fps": "30/1", "dur": 42.766667, "audio": true, "note": "excerpt 0s +42.7s of the large file", "used": [], "fetched": "2026-12-04 18:03"}
++{"name": "onepager", "file": "raw/onepager.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Artemis_II_One_pager_082725_508_%281974822455374%29.pdf/page1-3840px-Artemis_II_One_pager_082725_508_%281974822455374%29.pdf.jpg", "input": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Artemis_II_One_pager_082725_508_%281974822455374%29.pdf/page1-3840px-Artemis_II_One_pager_082725_508_%281974822455374%29.pdf.jpg", "page": "https://commons.wikimedia.org/wiki/File:Artemis_II_One_pager_082725_508_(1974822455374).pdf", "license": "Public domain (NASA)", "credit": "NASA", "title": "Artemis II one-pager (NASA fact sheet AIIFS-08.27.25), page 1", "w": 3840, "h": 4969, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 18:03"}
+diff --git a/styles/hardcore-info/demo/voice/dur.json b/styles/hardcore-info/demo/voice/dur.json
+index 8a1f101..eeafde4 100644
+--- a/styles/hardcore-info/demo/voice/dur.json
++++ b/styles/hardcore-info/demo/voice/dur.json
+@@ -3,9 +3,9 @@
+  "v02": 3.522,
+  "v03": 3.556,
+  "v04": 4.214,
+- "v05": 4.551,
++ "v05": 4.558,
+  "v06": 2.487,
+- "v07": 7.217,
++ "v07": 7.218,
+  "v08": 5.088,
+  "v09": 4.663,
+  "v10": 3.33
+diff --git a/styles/hardcore-info/demo/voice/words.json b/styles/hardcore-info/demo/voice/words.json
+index 40966d0..43aeed5 100644
+--- a/styles/hardcore-info/demo/voice/words.json
++++ b/styles/hardcore-info/demo/voice/words.json
+@@ -1,18 +1,23 @@
+ {
+ "v01": [
+ [
+-"In",
++"Inroups",
+ -0.6,
+-0.1
++0.3
++],
++[
++"in",
++0.3,
++0.82
+ ],
+ [
+ "2010,",
+-0.1,
+-0.74
++0.82,
++0.82
+ ],
+ [
+ "a",
+-1.24,
++1.28,
+ 1.4
+ ],
+ [
+@@ -38,11 +43,11 @@
+ [
+ "strange",
+ 2.48,
+-2.78
++2.8
+ ],
+ [
+ "problem.",
+-2.78,
++2.8,
+ 3.42
+ ]
+ ],
+@@ -132,11 +137,11 @@
+ [
+ "hand",
+ 1.52,
+-1.9
++1.88
+ ],
+ [
+ "is",
+-1.9,
++1.88,
+ 2.52
+ ],
+ [
+@@ -168,7 +173,7 @@
+ ],
+ [
+ "a",
+-0.98,
++0.9,
+ 1.06
+ ],
+ [
+@@ -184,11 +189,11 @@
+ [
+ "carries",
+ 1.76,
+-2.34
++2.38
+ ],
+ [
+ "the",
+-2.34,
++2.38,
+ 2.64
+ ],
+ [
+@@ -209,7 +214,7 @@
+ [
+ "frame.",
+ 3.44,
+-3.72
++3.68
+ ]
+ ],
+ "v05": [
+@@ -241,11 +246,11 @@
+ [
+ "plastic",
+ 1.64,
+-2.02
++2.0
+ ],
+ [
+ "slit",
+-2.02,
++2.0,
+ 2.52
+ ],
+ [
+@@ -256,11 +261,11 @@
+ [
+ "off",
+ 2.82,
+-3.14
++3.12
+ ],
+ [
+ "a",
+-3.14,
++3.12,
+ 3.26
+ ],
+ [
+@@ -283,11 +288,11 @@
+ [
+ "piece",
+ 0.16,
+-0.4
++0.42
+ ],
+ [
+ "is",
+-0.4,
++0.42,
+ 0.74
+ ],
+ [
+@@ -315,11 +320,11 @@
+ [
+ "700",
+ -0.6,
+-0.54
++0.66
+ ],
+ [
+ "megahertz",
+-0.54,
++0.66,
+ 1.4
+ ],
+ [
+@@ -344,7 +349,7 @@
+ ],
+ [
+ "3",
+-4.22,
++4.24,
+ 4.46
+ ],
+ [
+@@ -449,11 +454,11 @@
+ [
+ "learned",
+ 0.58,
+-1.0
++1.02
+ ],
+ [
+ "to",
+-1.0,
++1.02,
+ 1.38
+ ],
+ [
+@@ -474,11 +479,11 @@
+ [
+ "antenna",
+ 2.0,
+-2.38
++2.36
+ ],
+ [
+ "your",
+-2.38,
++2.36,
+ 2.72
+ ],
+ [
+@@ -519,13 +524,13 @@
+ 0.96
+ ],
+ [
+-"wrong.",
++"wrong,",
+ 0.96,
+ 1.24
+ ],
+ [
+-"You",
+-1.76,
++"you",
++1.72,
+ 1.88
+ ],
+ [
+@@ -546,7 +551,7 @@
+ [
+ "antenna.",
+ 2.56,
+-2.8
++2.78
+ ]
+ ]
+ }
+\ No newline at end of file
+diff --git a/styles/text-flash-cuts/demo/assets/char.json b/styles/text-flash-cuts/demo/assets/char.json
+index 8a4982e..3fd87bb 100644
+--- a/styles/text-flash-cuts/demo/assets/char.json
++++ b/styles/text-flash-cuts/demo/assets/char.json
+@@ -1 +1 @@
+-{"w": 1254, "h": 1254, "x0": 232, "y0": 18}
+\ No newline at end of file
++{"w": 512, "h": 512, "x0": 0, "y0": 0}
+\ No newline at end of file
+diff --git a/styles/visual-investigation/demo/SOURCES.jsonl b/styles/visual-investigation/demo/SOURCES.jsonl
+index 02c0043..7ef8aa5 100644
+--- a/styles/visual-investigation/demo/SOURCES.jsonl
++++ b/styles/visual-investigation/demo/SOURCES.jsonl
+@@ -1,6 +1,6 @@
+-{"name": "univ", "file": "1937-05-10_Special_Release_Zeppelin_Explodes.mpeg", "url": "https://archive.org/download/1937-05-10_Special_Release_Zeppelin_Explodes/1937-05-10_Special_Release_Zeppelin_Explodes.mpeg", "input": "archive:1937-05-10_Special_Release_Zeppelin_Explodes/1937-05-10_Special_Release_Zeppelin_Explodes.mpeg", "page": "https://archive.org/details/1937-05-10_Special_Release_Zeppelin_Explodes", "title": "Special Release - Zeppelin Explodes Scores Dead, 1937/05/10", "date": "1937", "credit": null, "license": "http://creativecommons.org/licenses/publicdomain/", "w": 720, "h": 480, "fps": "30000/1001", "dur": 179.9798, "audio": true, "note": "", "used": ["src 38.0–41.6 s aerial over New York → opening 2.4–6.3 s; src 59.4–67.1 s approach shot → Location 14.6–18.6 s; src 78.6–104.4 s continuous fire footage → cold-open rewind 2.0–2.4 s, Thirty-two seconds 33.6–36.5 s (scrubbed at about 9×); src 80.2 freeze → 0.0–2.0 s, Ignition point 24.4–31.8 s, conclusion graphic, end card; src 103.6 freeze → 36.5–38.6 s; source audio src 78.10–81.56 → 24.4–27.9 s, src 40.38–44.72 → 46.0–50.3 s"], "fetched": "2026-10-18 19:43"}
+-{"name": "fbi01", "file": "Hindenburg 01.pdf", "url": "https://archive.org/download/HindenburgFBI/Hindenburg%2001.pdf", "input": "archive:HindenburgFBI/Hindenburg 01.pdf", "page": "https://archive.org/details/HindenburgFBI", "title": "Hindenburg", "date": null, "credit": "Federal Bureau of Investigation", "license": "http://creativecommons.org/publicdomain/mark/1.0/", "w": null, "h": null, "fps": null, "dur": null, "audio": false, "note": "", "used": ["p.39 (Lt. Tyler's statement) → cold open 0.6–2.4 s, Ignition point 24.0–31.8 s, conclusion graphic, end card; p.13 (teletype 1937-05-08) → Investigation 38.6–45.6 s"], "fetched": "2026-10-18 19:46"}
+-{"name": "nh57973", "file": "raw/nh57973.png", "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png/3840px-NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png", "input": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png/3840px-NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png", "page": "https://commons.wikimedia.org/wiki/File:NH_57973_Airship_HINDENBURG_Disaster,_6_May_1937.png", "license": "Public domain (U.S. Navy, NHHC NH 57973)", "credit": "U.S. Navy / Naval History and Heritage Command NH 57973", "w": 3840, "h": 3093, "fps": "25/1", "dur": null, "audio": false, "note": "", "used": ["Thirty-two seconds (≈T+26 s, matched against the ship's attitude in the newsreel)"], "fetched": "2026-10-18 19:49"}
+-{"name": "pasq", "file": "raw/pasq.jpg", "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hindenburg_burning%2C_1937.jpg/3840px-Hindenburg_burning%2C_1937.jpg", "input": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hindenburg_burning%2C_1937.jpg/3840px-Hindenburg_burning%2C_1937.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning,_1937.jpg", "license": "Public domain (U.S. Navy photo)", "credit": "Gus Pasquarella, U.S. Navy, NAS Lakehurst, 1937-05-06", "w": 3840, "h": 2899, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["cold open 0.9–2.4 s; Ignition point 24.8–31.8 s; Thirty-two seconds (≈T+2 s); conclusion graphic; end card"], "fetched": "2026-10-18 19:49"}
+-{"name": "nara518856", "file": "raw/nara518856.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/German_airship_%22Hindenburg%22_at_Lakehurst%2C_New_Jersey._-_NARA_-_518856.jpg", "input": "https://upload.wikimedia.org/wikipedia/commons/0/05/German_airship_%22Hindenburg%22_at_Lakehurst%2C_New_Jersey._-_NARA_-_518856.jpg", "page": "https://commons.wikimedia.org/wiki/File:German_airship_%22Hindenburg%22_at_Lakehurst,_New_Jersey._-_NARA_-_518856.jpg", "license": "Public domain (U.S. Navy / NARA 518856, U.S. federal government work)", "credit": "U.S. Navy, Naval Air Station Lakehurst; National Archives (NAID 518856)", "w": 2948, "h": 2327, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": ["Location 13.0–18.6 s (only the bow and the mooring mast)"], "fetched": "2026-10-20 14:06"}
+-{"name": "usgs1947", "file": "raw/usgs1947.pdf", "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/NJ/24000/NJ_Lakehurst_254519_1947_24000_geo.pdf", "input": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/NJ/24000/NJ_Lakehurst_254519_1947_24000_geo.pdf", "page": "https://ngmdb.usgs.gov/topoview/", "license": "Public domain (USGS, U.S. federal government work)", "credit": "U.S. Geological Survey, Lakehurst NJ 1:24,000 quadrangle, 1947", "w": null, "h": null, "fps": null, "dur": null, "audio": false, "note": "", "used": ["Location 12.3–14.8 s (map push-in), plan-view locator inset 14.8–18.6 s, end-card thumbnail"], "fetched": "2026-10-20 14:07"}
++{"name": "univ", "file": "1937-05-10_Special_Release_Zeppelin_Explodes.mpeg", "url": "https://archive.org/download/1937-05-10_Special_Release_Zeppelin_Explodes/1937-05-10_Special_Release_Zeppelin_Explodes.mpeg", "input": "archive:1937-05-10_Special_Release_Zeppelin_Explodes/1937-05-10_Special_Release_Zeppelin_Explodes.mpeg", "page": "https://archive.org/details/1937-05-10_Special_Release_Zeppelin_Explodes", "title": "Special Release - Zeppelin Explodes Scores Dead, 1937/05/10", "date": "1937", "credit": null, "license": "http://creativecommons.org/licenses/publicdomain/", "w": 720, "h": 480, "fps": "30000/1001", "dur": 179.9798, "audio": true, "note": "", "used": [], "fetched": "2026-12-04 17:59"}
++{"name": "fbi01", "file": "Hindenburg 01.pdf", "url": "https://archive.org/download/HindenburgFBI/Hindenburg%2001.pdf", "input": "archive:HindenburgFBI/Hindenburg 01.pdf", "page": "https://archive.org/details/HindenburgFBI", "title": "Hindenburg", "date": null, "credit": "Federal Bureau of Investigation", "license": "http://creativecommons.org/publicdomain/mark/1.0/", "w": null, "h": null, "fps": null, "dur": null, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 17:59"}
++{"name": "pasq", "file": "raw/pasq.jpg", "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hindenburg_burning%2C_1937.jpg/3840px-Hindenburg_burning%2C_1937.jpg", "input": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hindenburg_burning%2C_1937.jpg/3840px-Hindenburg_burning%2C_1937.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning,_1937.jpg", "license": "Public domain (U.S. Navy photo)", "credit": "Gus Pasquarella, U.S. Navy", "w": 3840, "h": 2899, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 17:59"}
++{"name": "nh57973", "file": "raw/nh57973.png", "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png/3840px-NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png", "input": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png/3840px-NH_57973_Airship_HINDENBURG_Disaster%2C_6_May_1937.png", "page": "https://commons.wikimedia.org/wiki/File:NH_57973_Airship_HINDENBURG_Disaster,_6_May_1937.png", "license": "Public domain (U.S. Navy, NHHC NH 57973)", "credit": "U.S. Navy / NHHC", "w": 3840, "h": 3093, "fps": "25/1", "dur": null, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 17:59"}
++{"name": "nara518856", "file": "raw/nara518856.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/German_airship_%22Hindenburg%22_at_Lakehurst%2C_New_Jersey._-_NARA_-_518856.jpg", "input": "https://upload.wikimedia.org/wikipedia/commons/0/05/German_airship_%22Hindenburg%22_at_Lakehurst%2C_New_Jersey._-_NARA_-_518856.jpg", "page": "https://commons.wikimedia.org/wiki/File:German_airship_%22Hindenburg%22_at_Lakehurst,_New_Jersey._-_NARA_-_518856.jpg", "license": "Public domain (U.S. Navy / NARA 518856, U.S. federal government work)", "credit": "U.S. Navy, Naval Air Station Lakehurst; National Archives (NAID 518856)", "w": 2948, "h": 2327, "fps": "25/1", "dur": 0.04, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 17:59"}
++{"name": "usgs1947", "file": "raw/usgs1947.pdf", "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/NJ/24000/NJ_Lakehurst_254519_1947_24000_geo.pdf", "input": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/NJ/24000/NJ_Lakehurst_254519_1947_24000_geo.pdf", "page": "https://ngmdb.usgs.gov/topoview/", "license": "Public domain (USGS, U.S. federal government work)", "credit": "U.S. Geological Survey, Lakehurst NJ 1:24,000 quadrangle, 1947", "w": null, "h": null, "fps": null, "dur": null, "audio": false, "note": "", "used": [], "fetched": "2026-12-04 17:59"}
+diff --git a/styles/watercolor/demo/fonts.css b/styles/watercolor/demo/fonts.css
+index 2501a1b..96e4d51 100644
+--- a/styles/watercolor/demo/fonts.css
++++ b/styles/watercolor/demo/fonts.css
+@@ -231,13 +231,22 @@
+   src: url(fonts/f16.woff2) format('woff2');
+   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+ }
+-/* vietnamese */
++/* symbols2 */
+ @font-face {
+   font-family: 'IBM Plex Mono';
+   font-style: normal;
+   font-weight: 400;
+   font-display: block;
+   src: url(fonts/f17.woff2) format('woff2');
++  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
++}
++/* vietnamese */
++@font-face {
++  font-family: 'IBM Plex Mono';
++  font-style: normal;
++  font-weight: 400;
++  font-display: block;
++  src: url(fonts/f18.woff2) format('woff2');
+   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+ }
+ /* latin-ext */
+@@ -246,7 +255,7 @@
+   font-style: normal;
+   font-weight: 400;
+   font-display: block;
+-  src: url(fonts/f18.woff2) format('woff2');
++  src: url(fonts/f19.woff2) format('woff2');
+   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+ }
+ /* latin */
+@@ -255,6 +264,6 @@
+   font-style: normal;
+   font-weight: 400;
+   font-display: block;
+-  src: url(fonts/f19.woff2) format('woff2');
++  src: url(fonts/f20.woff2) format('woff2');
+   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+ }

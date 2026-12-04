@@ -1,0 +1,12 @@
+{
+  "kind": "image",
+  "backend": "local-sd-turbo",
+  "requested_at": "2026-12-04T17:18:59.037Z",
+  "request_id": "085e2db3-2f3d-46f9-a300-33716bab4485",
+  "status": "complete",
+  "model": "stabilityai/sd-turbo",
+  "warning": "Free local CPU model; not Gemini or Codex quality",
+  "output": "/workspace/anim-kits/stickman-styles-work/b2-localimg/art/bg_local.png",
+  "sha256": "3bac0e57c920c64a7e334f3eed23931dcd11de6f5111d39dcd230b4d65da110a",
+  "generator_stdout": "{\"output\": \"/workspace/anim-kits/stickman-styles-work/b2-localimg/art/bg_local.png\", \"receipt\": \"/workspace/anim-kits/stickman-styles-work/b2-localimg/art/bg_local.png.request.json\", \"backend\": \"local-sd-turbo\", \"sha256\": \"3bac0e57c920c64a7e334f3eed23931dcd11de6f5111d39dcd230b4d65da110a\"}"
+}

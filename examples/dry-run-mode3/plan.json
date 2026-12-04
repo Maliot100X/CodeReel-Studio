@@ -1,0 +1,379 @@
+{
+ "mode": 3,
+ "timing": {
+  "total": 49.6,
+  "rows": [
+   {
+    "shot": "s01",
+    "line": "l01",
+    "start": 0.4,
+    "speech": 3.2,
+    "end": 3.6,
+    "shot_start": 0.0,
+    "shot_end": 4.05,
+    "shot_dur": 4.05
+   },
+   {
+    "shot": "s02",
+    "line": "l02",
+    "start": 4.05,
+    "speech": 5.2,
+    "end": 9.25,
+    "shot_start": 4.05,
+    "shot_end": 9.7,
+    "shot_dur": 5.65
+   },
+   {
+    "shot": "s03",
+    "line": "l03",
+    "start": 9.7,
+    "speech": 5.2,
+    "end": 14.9,
+    "shot_start": 9.7,
+    "shot_end": 15.35,
+    "shot_dur": 5.65
+   },
+   {
+    "shot": "s04",
+    "line": "l04",
+    "start": 15.35,
+    "speech": 5.2,
+    "end": 20.55,
+    "shot_start": 15.35,
+    "shot_end": 21.0,
+    "shot_dur": 5.65
+   },
+   {
+    "shot": "s05",
+    "line": "l05",
+    "start": 21.0,
+    "speech": 4.8,
+    "end": 25.8,
+    "shot_start": 21.0,
+    "shot_end": 26.25,
+    "shot_dur": 5.25
+   },
+   {
+    "shot": "s06",
+    "line": "l06",
+    "start": 26.25,
+    "speech": 5.2,
+    "end": 31.45,
+    "shot_start": 26.25,
+    "shot_end": 31.9,
+    "shot_dur": 5.65
+   },
+   {
+    "shot": "s07",
+    "line": "l07",
+    "start": 31.9,
+    "speech": 5.2,
+    "end": 37.1,
+    "shot_start": 31.9,
+    "shot_end": 37.55,
+    "shot_dur": 5.65
+   },
+   {
+    "shot": "s08",
+    "line": "l08",
+    "start": 37.55,
+    "speech": 5.6,
+    "end": 43.15,
+    "shot_start": 37.55,
+    "shot_end": 43.6,
+    "shot_dur": 6.05
+   },
+   {
+    "shot": "s09",
+    "line": "l09",
+    "start": 43.6,
+    "speech": 4.8,
+    "end": 48.4,
+    "shot_start": 43.6,
+    "shot_end": 49.6,
+    "shot_dur": 6.0
+   }
+  ]
+ },
+ "shots": [
+  {
+   "kit": "lemo",
+   "shot": "s01",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s01.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s01.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s01.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s02",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s02.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s02.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s02.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s03",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s03.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s03.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s03.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s04",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s04.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s04.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s04.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s05",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s05.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s05.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s05.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s06",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s06.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s06.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s06.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s07",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s07.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s07.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s07.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s08",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s08.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s08.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s08.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "lemo",
+   "shot": "s09",
+   "style": "halftone-dossier",
+   "out": "./jobs/dry-mode3/scenes/s09.mp4",
+   "note": "style demo at the platform size; trimmed to the shot in Concat; image-gen styles need the kit's image backend",
+   "log": "./jobs/dry-mode3/logs/s09.lemo.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./kits/lemo-opuscar",
+     "cmd": [
+      "node",
+      "core/render/video.mjs",
+      "styles/halftone-dossier/demo",
+      "--size",
+      "1080x1920",
+      "--fps",
+      30,
+      "--workers",
+      3,
+      "--out",
+      "./jobs/dry-mode3/scenes/s09.mp4"
+     ],
+     "env": {
+      "RENDER_SLOTS": "1"
+     }
+    }
+   ]
+  }
+ ],
+ "after_render": {
+  "subtitles": "faster-whisper words → subs/words.json, captions.srt",
+  "music": "codereel/music.py bed → music.wav (mode 1–5) — or the scenes' own sound",
+  "edit": [
+   "tiktok: Concat project 1080x1920 → edit/tiktok.mp4 (fallback ffmpeg)"
+  ],
+  "master": "two-pass loudnorm -14 LUFS / -1.5 dBTP → final/<platform>.mp4 + .srt",
+  "qa": "Render QA gate → qa/<platform>.json/.md"
+ }
+}

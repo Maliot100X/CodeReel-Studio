@@ -1,0 +1,109 @@
+{
+ "project.setVideo (canvas 16x9)": {
+  "status": "used-ok"
+ },
+ "media.probe": {
+  "status": "used-ok"
+ },
+ "media.import": {
+  "status": "used-ok"
+ },
+ "detachAudio (split edit)": {
+  "status": "used-ok"
+ },
+ "splitClips (cut)": {
+  "status": "used-ok"
+ },
+ "trimClip start ripple (trim)": {
+  "status": "used-ok"
+ },
+ "setClipSpeedCurve (speed ramp)": {
+  "status": "used-ok",
+  "note": "V1 length after ramp 9.500s"
+ },
+ "clips.freeze (freeze frame)": {
+  "status": "used-ok"
+ },
+ "frameClip (fill)": {
+  "status": "used-ok"
+ },
+ "updateClip videoEffects (filters: adjust, teal-orange, moody, golden-hour; effects: vignette, film-grain, curves, chromatic-aberration, halation, white-balance, glow)": {
+  "status": "used-ok"
+ },
+ "setEffectKey (vignette rides 0.15->0.5)": {
+  "status": "used-ok"
+ },
+ "setClipKey scale/offsetX (zoom keyframes)": {
+  "status": "used-ok"
+ },
+ "setClipStabilize": {
+  "status": "used-ok"
+ },
+ "addTransitionClip concat.whip-pan": {
+  "status": "used-ok"
+ },
+ "addTransitionClip concat.light-leak-transition": {
+  "status": "used-ok"
+ },
+ "addLayerClip concat.flash": {
+  "status": "used-ok"
+ },
+ "addLayerClip concat.light-leak": {
+  "status": "used-ok"
+ },
+ "updateClip blend screen + opacity (layer)": {
+  "status": "used-ok"
+ },
+ "updateClip filters audio (enhance-voice, loudness, plate reverb on last line)": {
+  "status": "used-ok"
+ },
+ "setClipKey volume (ducking)": {
+  "status": "used-ok"
+ },
+ "updateClip fadeIn/fadeOut (audio fades)": {
+  "status": "used-ok"
+ },
+ "addLayerClip sound concat.hall (sound layer)": {
+  "status": "used-ok"
+ },
+ "addTextClip (title)": {
+  "status": "used-ok"
+ },
+ "styleTextRange (one word in amber)": {
+  "status": "used-ok"
+ },
+ "updateClip motion (title entrance rise / exit fade)": {
+  "status": "used-ok"
+ },
+ "addShapeClip (line sticker)": {
+  "status": "used-ok"
+ },
+ "setClipTransform": {
+  "status": "used-ok"
+ },
+ "captions.transcribe (Concat whisper.cpp base.en)": {
+  "status": "used-ok"
+ },
+ "captions.place style concat.karaoke": {
+  "status": "used-ok"
+ },
+ "captions.list": {
+  "status": "used-ok"
+ },
+ "captions.edit (setKeyword + replace)": {
+  "status": "used-ok"
+ },
+ "project.save": {
+  "status": "used-ok"
+ },
+ "preview.frame": {
+  "status": "used-ok"
+ },
+ "project.cover": {
+  "status": "used-ok"
+ },
+ "export.run h264 16x9": {
+  "status": "used-ok",
+  "output": "/workspace/codereel-studio/renders/concat_full_flow_16x9.mp4"
+ }
+}

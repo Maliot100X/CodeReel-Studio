@@ -1,0 +1,736 @@
+{
+ "version": 1,
+ "style": "B1",
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0
+ },
+ "captions": [
+  {
+   "start": 0.25,
+   "end": 1.43,
+   "text": "Got a big idea?"
+  },
+  {
+   "start": 1.47,
+   "end": 2.181,
+   "text": "Great."
+  },
+  {
+   "start": 2.3,
+   "end": 4.572,
+   "text": "Now stop waiting for the perfect moment."
+  },
+  {
+   "start": 4.85,
+   "end": 6.037,
+   "text": "Months of planning."
+  },
+  {
+   "start": 6.08,
+   "end": 7.297,
+   "text": "Zero uploads."
+  },
+  {
+   "start": 7.55,
+   "end": 8.896,
+   "text": "Perfect never ships."
+  },
+  {
+   "start": 9.12,
+   "end": 10.42,
+   "text": "A rough draft does."
+  },
+  {
+   "start": 10.68,
+   "end": 11.918,
+   "text": "So make it today,"
+  },
+  {
+   "start": 11.95,
+   "end": 13.258,
+   "text": "and fix it tomorrow."
+  },
+  {
+   "start": 13.5,
+   "end": 15.25,
+   "text": "Start before you're ready."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 2.3,
+   "layers": [
+    {
+     "type": "text",
+     "text": "GOT A BIG IDEA?",
+     "x": 80,
+     "y": 120,
+     "size": 64,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "id": "idea_fig",
+     "path": "art/fig_idea.png",
+     "x": 700,
+     "y": 40,
+     "w": 265,
+     "keys": [
+      {
+       "t": 0.1,
+       "x": 780,
+       "y": 70,
+       "angle": -0.05,
+       "alpha": 0
+      },
+      {
+       "t": 0.55,
+       "x": 700,
+       "y": 44,
+       "angle": 0.03,
+       "alpha": 1
+      },
+      {
+       "t": 1.0,
+       "x": 700,
+       "y": 44,
+       "angle": -0.015,
+       "alpha": 1
+      },
+      {
+       "t": 2.1,
+       "x": 705,
+       "y": 38,
+       "angle": 0.01,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The excited presenter springs in and points at the idea as it is spoken"
+     }
+    }
+   ]
+  },
+  {
+   "start": 2.3,
+   "end": 4.85,
+   "layers": [
+    {
+     "type": "text",
+     "text": "STOP WAITING",
+     "x": 80,
+     "y": 120,
+     "size": 60,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "FOR PERFECT.",
+     "x": 80,
+     "y": 195,
+     "size": 60,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "wait_fig",
+     "path": "art/fig_waiting.png",
+     "x": 560,
+     "y": 40,
+     "w": 570,
+     "keys": [
+      {
+       "t": 0,
+       "x": 600,
+       "y": 50,
+       "alpha": 0,
+       "angle": -0.01
+      },
+      {
+       "t": 0.5,
+       "x": 560,
+       "y": 40,
+       "alpha": 1,
+       "angle": 0.0
+      },
+      {
+       "t": 1.5,
+       "x": 556,
+       "y": 46,
+       "alpha": 1,
+       "angle": 0.008
+      },
+      {
+       "t": 2.4,
+       "x": 560,
+       "y": 40,
+       "alpha": 1,
+       "angle": -0.006
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter slumps and drums fingers while waiting under the crossed-out calendar"
+     }
+    }
+   ]
+  },
+  {
+   "start": 4.85,
+   "end": 7.55,
+   "layers": [
+    {
+     "type": "text",
+     "text": "MONTHS OF PLANNING.",
+     "x": 80,
+     "y": 120,
+     "size": 56,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "id": "cal",
+     "path": "@b1/calendar-crayon.png",
+     "x": 120,
+     "y": 260,
+     "w": 260,
+     "keys": [
+      {
+       "t": 0.2,
+       "y": 300,
+       "alpha": 0,
+       "angle": -0.05
+      },
+      {
+       "t": 0.6,
+       "y": 260,
+       "alpha": 1,
+       "angle": 0.02
+      },
+      {
+       "t": 1.0,
+       "y": 260,
+       "alpha": 1,
+       "angle": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The calendar drops in as the months are named"
+     }
+    },
+    {
+     "type": "line",
+     "id": "cal_x",
+     "points": [
+      [
+       110,
+       290
+      ],
+      [
+       390,
+       520
+      ]
+     ],
+     "color": "#EC4338",
+     "lineWidth": 6,
+     "keys": [
+      {
+       "t": 1.0,
+       "progress": 0
+      },
+      {
+       "t": 1.4,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A red slash strikes the calendar to show the months wasted"
+     }
+    },
+    {
+     "type": "image",
+     "id": "yt",
+     "path": "@b1/youtube-crayon.png",
+     "x": 760,
+     "y": 270,
+     "w": 300,
+     "keys": [
+      {
+       "t": 1.3,
+       "x": 820,
+       "alpha": 0
+      },
+      {
+       "t": 1.7,
+       "x": 760,
+       "alpha": 1
+      },
+      {
+       "t": 2.5,
+       "x": 760,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The empty channel icon slides in with the words zero uploads"
+     }
+    },
+    {
+     "type": "text",
+     "text": "0 UPLOADS.",
+     "x": 720,
+     "y": 215,
+     "size": 58,
+     "bold": true,
+     "color": "#EC4338",
+     "from": 1.25
+    }
+   ]
+  },
+  {
+   "start": 7.55,
+   "end": 9.12,
+   "layers": [
+    {
+     "type": "text",
+     "text": "PERFECT NEVER SHIPS.",
+     "x": 80,
+     "y": 120,
+     "size": 52,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "id": "perf_fig",
+     "path": "art/fig_perfect.png",
+     "x": 520,
+     "y": 45,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0,
+       "x": 560,
+       "y": 60,
+       "alpha": 0
+      },
+      {
+       "t": 0.3,
+       "x": 520,
+       "y": 45,
+       "alpha": 1,
+       "angle": 0
+      },
+      {
+       "t": 0.9,
+       "x": 516,
+       "y": 50,
+       "angle": -0.012
+      },
+      {
+       "t": 1.5,
+       "x": 520,
+       "y": 45,
+       "angle": 0.006
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter squints and polishes the trophy that never leaves the table"
+     }
+    },
+    {
+     "type": "line",
+     "id": "perf_x",
+     "points": [
+      [
+       540,
+       205
+      ],
+      [
+       770,
+       470
+      ]
+     ],
+     "color": "#EC4338",
+     "lineWidth": 7,
+     "keys": [
+      {
+       "t": 0.8,
+       "progress": 0
+      },
+      {
+       "t": 1.2,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A red slash crosses out the endlessly polished trophy"
+     }
+    }
+   ]
+  },
+  {
+   "start": 9.12,
+   "end": 10.68,
+   "layers": [
+    {
+     "type": "text",
+     "text": "A ROUGH DRAFT",
+     "x": 80,
+     "y": 120,
+     "size": 56,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "DOES.",
+     "x": 80,
+     "y": 195,
+     "size": 56,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "draft_fig",
+     "path": "art/fig_draft.png",
+     "x": 680,
+     "y": 14,
+     "w": 415,
+     "keys": [
+      {
+       "t": 0,
+       "x": 730,
+       "y": 34,
+       "alpha": 0,
+       "angle": 0.05
+      },
+      {
+       "t": 0.35,
+       "x": 680,
+       "y": 14,
+       "alpha": 1,
+       "angle": -0.02
+      },
+      {
+       "t": 0.8,
+       "x": 680,
+       "y": 14,
+       "angle": 0.015
+      },
+      {
+       "t": 1.4,
+       "x": 682,
+       "y": 10,
+       "angle": -0.008
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter flashes the rough draft and a thumbs-up on the word does"
+     }
+    }
+   ]
+  },
+  {
+   "start": 10.68,
+   "end": 13.5,
+   "layers": [
+    {
+     "type": "text",
+     "text": "MAKE IT TODAY.",
+     "x": 80,
+     "y": 120,
+     "size": 54,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "id": "script",
+     "path": "@b1/script-page-crayon.png",
+     "x": 110,
+     "y": 270,
+     "w": 250,
+     "keys": [
+      {
+       "t": 0.2,
+       "y": 300,
+       "alpha": 0,
+       "angle": -0.06
+      },
+      {
+       "t": 0.7,
+       "y": 270,
+       "alpha": 1,
+       "angle": 0.02
+      },
+      {
+       "t": 1.2,
+       "y": 270,
+       "alpha": 1,
+       "angle": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The draft page is placed on the desk as the plan"
+     }
+    },
+    {
+     "type": "arrow",
+     "id": "arrow1",
+     "x": 400,
+     "y": 410,
+     "w": 240,
+     "keys": [
+      {
+       "t": 0.9,
+       "progress": 0
+      },
+      {
+       "t": 1.4,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The arrow carries the draft toward publishing"
+     }
+    },
+    {
+     "type": "image",
+     "id": "yt2",
+     "path": "@b1/youtube-crayon.png",
+     "x": 700,
+     "y": 270,
+     "w": 300,
+     "keys": [
+      {
+       "t": 1.3,
+       "x": 740,
+       "alpha": 0
+      },
+      {
+       "t": 1.8,
+       "x": 700,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The publish icon arrives at the arrow's end"
+     }
+    },
+    {
+     "type": "text",
+     "text": "FIX IT TOMORROW.",
+     "x": 660,
+     "y": 215,
+     "size": 50,
+     "bold": true,
+     "color": "#EC4338",
+     "from": 1.55
+    }
+   ]
+  },
+  {
+   "start": 13.5,
+   "end": 15.3,
+   "layers": [
+    {
+     "type": "text",
+     "text": "START BEFORE",
+     "x": 80,
+     "y": 120,
+     "size": 56,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "YOU'RE READY.",
+     "x": 80,
+     "y": 195,
+     "size": 56,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "id": "launch_fig",
+     "path": "art/fig_launch.png",
+     "x": 330,
+     "y": 110,
+     "w": 780,
+     "keys": [
+      {
+       "t": 0,
+       "x": 270,
+       "y": 130,
+       "alpha": 0
+      },
+      {
+       "t": 0.35,
+       "x": 330,
+       "y": 110,
+       "alpha": 1,
+       "angle": 0
+      },
+      {
+       "t": 1.0,
+       "x": 360,
+       "y": 106,
+       "angle": -0.01
+      },
+      {
+       "t": 1.7,
+       "x": 380,
+       "y": 100,
+       "angle": -0.015
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter sprints off and the paper plane launches on the closing line"
+     }
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.3,
+   "kind": "file",
+   "path": "audio/audio/rubberduck-water-40/bubble_01.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 2.22,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-1.wav",
+   "gain": 0.28
+  },
+  {
+   "time": 2.45,
+   "kind": "file",
+   "path": "audio/audio/aeva-boing/boing.flac",
+   "gain": 0.2
+  },
+  {
+   "time": 4.78,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-10.wav",
+   "gain": 0.25
+  },
+  {
+   "time": 5.1,
+   "kind": "file",
+   "path": "audio/audio/kenney-rpg/bookFlip1.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 5.9,
+   "kind": "file",
+   "path": "audio/audio/kenney-interface/click_001.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 6.2,
+   "kind": "file",
+   "path": "audio/audio/record-scratch/160909__raccoonanimator__scratch-speed.wav",
+   "gain": 0.3
+  },
+  {
+   "time": 7.48,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-1.wav",
+   "gain": 0.25
+  },
+  {
+   "time": 8.35,
+   "kind": "file",
+   "path": "audio/audio/kenney-interface/click_001.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 9.05,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-10.wav",
+   "gain": 0.25
+  },
+  {
+   "time": 9.5,
+   "kind": "file",
+   "path": "audio/audio/rubberduck-water-40/bubble_01.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 10.62,
+   "kind": "file",
+   "path": "audio/audio/kenney-rpg/bookFlip1.ogg",
+   "gain": 0.45
+  },
+  {
+   "time": 11.6,
+   "kind": "file",
+   "path": "audio/audio/kenney-interface/click_001.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 13.42,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-10.wav",
+   "gain": 0.3
+  },
+  {
+   "time": 13.95,
+   "kind": "file",
+   "path": "audio/audio/artisticdude-swishes/swish-1.wav",
+   "gain": 0.35
+  }
+ ],
+ "reference_review": {
+  "author_id": "grok-bot",
+  "capability": {
+   "mode": "limited",
+   "environment": "Linux box; Chrome-free B1 runtime (@napi-rs/canvas+sharp), ffmpeg 7.1, offline Kokoro TTS, built-in image generator for artwork; no audio playback device",
+   "limitations": [
+    {
+     "capability": "human-style listening",
+     "observed": "No speaker/ears: audio verified via ffmpeg loudness/volumedetect only",
+     "impact": "sound review is measurement-based, not a listening pass"
+    },
+    {
+     "capability": "Gemini Bodi voice",
+     "observed": "no GEMINI_API_KEY",
+     "impact": "voice is offline Kokoro am_michael, not the reference voice"
+    }
+   ]
+  }
+ },
+ "ambience": [
+  {
+   "path": "audio/audio/the-shop/TheShopCollection_convenience_store_drinks_fridge_drone_2.wav",
+   "start": 0,
+   "end": 15.3,
+   "gain": 0.03,
+   "fadeIn": 0.4,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music-easy-lemon-trim.wav",
+  "gain": 0.2
+ }
+}

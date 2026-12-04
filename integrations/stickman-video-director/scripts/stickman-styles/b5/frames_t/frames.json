@@ -1,0 +1,41 @@
+{
+  "style": "B5",
+  "status": "technical_frames",
+  "visual_acceptance": "not_reviewed",
+  "project": "/workspace/anim-kits/stickman-styles-work/b5/ref",
+  "input_sha256": "f8d6402869efdefa300c1083f10678c8cbbf5926155cc34419d2e0087f421475",
+  "production": {
+    "mode": "exact_approved_legacy",
+    "limits": "Unmodified historical sample only; not new-story acceptance"
+  },
+  "plan_checkpoint": null,
+  "frames": [
+    100,
+    101
+  ],
+  "complete": false,
+  "config": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 22.8,
+    "account": "",
+    "presenter": {
+      "x": 1615,
+      "y": 770,
+      "scale": 0.84,
+      "rig": "assets/rig/spider-approved.svg"
+    },
+    "role": "approved sample only; new stories must be reauthored"
+  },
+  "files": [
+    {
+      "name": "000100.png",
+      "sha256": "0604dfe0f40f53559c3bb8638ca11162cd2257d891993e47a069e37b0e2a4e76"
+    },
+    {
+      "name": "000101.png",
+      "sha256": "87e46b7aa64379ff219483a0b13224b6feffd13a62e8eba3e076c9d1ad3188f9"
+    }
+  ]
+}

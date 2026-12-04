@@ -1,0 +1,78 @@
+{
+  "presenter": {
+    "kind": "complex_character",
+    "path": "assets/rig/spider-approved.svg",
+    "sha256": "10c7aa42249a9a35867828027374efba8446fbb06836b43658bc4363ec5858a2",
+    "identity_anchor": "Bundled B5 presenter identity: assets/rig/spider-approved.svg (the approved code-native Character Explainer rig).",
+    "style_anchor": "B5 Character Explainer / approved V13 ink-on-paper treatment (Instrument Sans + Anton, paper ground, fine ink limbs).",
+    "static_approval": "User granted static likeness/style approval in chat message t25u on 2026-12-04 (Europe/Skopje, UTC+1) for this bundled B5 presenter on this new-story project. Recorded honestly as user-granted via chat; not invented by the agent.",
+    "source": {
+      "type": "approved_reuse",
+      "origin": "Exact existing bundled identity from the installed B5 example pack (assets/b5/example/assets/rig/spider-approved.svg), reused after the user's t25u static approval.",
+      "references": []
+    }
+  },
+  "captions": {
+    "preset": "b5-instrument-anton-v1",
+    "font": {
+      "path": "assets/fonts/Instrument-Sans-1.ttf",
+      "sha256": "d25efe5b0dcf3b36607d9a0fb046932547a5dfec407ea17162ca126d63b33d42"
+    },
+    "title_font": {
+      "path": "assets/fonts/Anton-0.ttf",
+      "sha256": "fd9301f2837c99df2be07cc7f0be66e9470f5354d8fcf1606027c67fcd637a53"
+    },
+    "semantic_review": "Two caption groups follow the two spoken sentences, aligned to the Kokoro recording. Screen spelling keeps the character name Mei (Whisper transcribed it as May). This review is by the same authoring agent, not an independent reviewer."
+  },
+  "sound": [
+    {
+      "kind": "ambience",
+      "start": 0,
+      "end": 3.0,
+      "reason": "Quiet room-tone bed under the short narration so the timeline has continuous coverage",
+      "path": "mix.wav",
+      "sha256": "f8202cfcb6047f5a8c7f1312b6cc0d9d4e6fedcfd16337d1c6fe76f0260bbc7b",
+      "rights": "Locally synthesized sine bed, original, no third-party sample"
+    },
+    {
+      "kind": "dialogue",
+      "start": 0,
+      "end": 2.296875,
+      "reason": "Kokoro af_bella narration of the line Meet Mei. She explains things clearly.",
+      "path": "mix.wav",
+      "sha256": "f8202cfcb6047f5a8c7f1312b6cc0d9d4e6fedcfd16337d1c6fe76f0260bbc7b",
+      "rights": "Kokoro ONNX local voice (af_bella); chosen free voice, not ElevenLabs"
+    }
+  ],
+  "sound_review": "No listening device on this machine. File duration, mix coverage and levels were checked by measurement only; speech intelligibility and mix quality are not certified by ear.",
+  "mix": {
+    "path": "mix.wav",
+    "sha256": "f8202cfcb6047f5a8c7f1312b6cc0d9d4e6fedcfd16337d1c6fe76f0260bbc7b"
+  },
+  "motion": [
+    {
+      "start": 0.0,
+      "end": 1.15,
+      "role": "prop",
+      "reason": "A book slides in as the lead visual while Mei is introduced",
+      "region": [
+        220,
+        220,
+        720,
+        620
+      ]
+    },
+    {
+      "start": 1.15,
+      "end": 3.0,
+      "role": "information",
+      "reason": "The book yields and a simple labelled diagram takes over as she explains",
+      "region": [
+        220,
+        220,
+        720,
+        620
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "words": [
+    {
+      "text": "Meet",
+      "screen": "Meet",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "text": "May",
+      "screen": "May",
+      "start": 0.2,
+      "end": 0.44
+    },
+    {
+      "text": "She",
+      "screen": "She",
+      "start": 0.84,
+      "end": 0.96
+    },
+    {
+      "text": "explains",
+      "screen": "explains",
+      "start": 0.96,
+      "end": 1.26
+    },
+    {
+      "text": "things",
+      "screen": "things",
+      "start": 1.26,
+      "end": 1.66
+    },
+    {
+      "text": "clearly",
+      "screen": "clearly",
+      "start": 1.66,
+      "end": 2.02
+    }
+  ],
+  "duration": null
+}

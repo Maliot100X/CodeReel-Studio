@@ -1,0 +1,168 @@
+{
+ "title": "Why Lighthouses Still Matter",
+ "engine": "gemini",
+ "mode": 1,
+ "seconds_target": 45.0,
+ "hook": "Most people think ancient lighthouses are completely obsolete today.",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Most people think ancient lighthouses are completely obsolete today."
+  },
+  {
+   "id": "l02",
+   "text": "Global satellite navigation systems now guide massive cargo ships across oceans."
+  },
+  {
+   "id": "l03",
+   "text": "Electronic positioning tools make modern maritime travel exceptionally safe and precise."
+  },
+  {
+   "id": "l04",
+   "text": "Yet coastal communities still maintain these iconic towers against all odds."
+  },
+  {
+   "id": "l05",
+   "text": "Sudden digital blackouts and severe solar storms can disrupt global networks."
+  },
+  {
+   "id": "l06",
+   "text": "When digital navigation fails completely, traditional optical beacons provide vital backup."
+  },
+  {
+   "id": "l07",
+   "text": "This low-tech redundancy prevents catastrophic marine accidents during unexpected power outages."
+  },
+  {
+   "id": "l08",
+   "text": "These historic coastal sentinels quietly protect modern sailors from unseen hazards."
+  },
+  {
+   "id": "l09",
+   "text": "Subscribe now to discover more fascinating stories about everyday technological marvels."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "line": "l01",
+   "text": "Most people think ancient lighthouses are completely obsolete today.",
+   "est_dur": 3.6,
+   "on_screen": "MOST PEOPLE THINK ANCIENT",
+   "visual": "Most people think ancient lighthouses are completely obsolete today.",
+   "emotion": "hopeful",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s02",
+   "line": "l02",
+   "text": "Global satellite navigation systems now guide massive cargo ships across oceans.",
+   "est_dur": 4.4,
+   "on_screen": "GLOBAL SATELLITE NAVIGATION SYSTEMS",
+   "visual": "Global satellite navigation systems now guide massive cargo ships across oceans.",
+   "emotion": "neutral",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s03",
+   "line": "l03",
+   "text": "Electronic positioning tools make modern maritime travel exceptionally safe and precise.",
+   "est_dur": 4.4,
+   "on_screen": "ELECTRONIC POSITIONING TOOLS MAKE",
+   "visual": "Electronic positioning tools make modern maritime travel exceptionally safe and precise.",
+   "emotion": "neutral",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s04",
+   "line": "l04",
+   "text": "Yet coastal communities still maintain these iconic towers against all odds.",
+   "est_dur": 4.4,
+   "on_screen": "YET COASTAL COMMUNITIES STILL",
+   "visual": "Yet coastal communities still maintain these iconic towers against all odds.",
+   "emotion": "neutral",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s05",
+   "line": "l05",
+   "text": "Sudden digital blackouts and severe solar storms can disrupt global networks.",
+   "est_dur": 4.4,
+   "on_screen": "SUDDEN DIGITAL BLACKOUTS AND",
+   "visual": "Sudden digital blackouts and severe solar storms can disrupt global networks.",
+   "emotion": "scared",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s06",
+   "line": "l06",
+   "text": "When digital navigation fails completely, traditional optical beacons provide vital backup.",
+   "est_dur": 4.4,
+   "on_screen": "WHEN DIGITAL NAVIGATION FAILS",
+   "visual": "When digital navigation fails completely, traditional optical beacons provide vital backup.",
+   "emotion": "sad",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s07",
+   "line": "l07",
+   "text": "This low-tech redundancy prevents catastrophic marine accidents during unexpected power outages.",
+   "est_dur": 4.4,
+   "on_screen": "THIS LOWTECH REDUNDANCY PREVENTS",
+   "visual": "This low-tech redundancy prevents catastrophic marine accidents during unexpected power outages.",
+   "emotion": "neutral",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s08",
+   "line": "l08",
+   "text": "These historic coastal sentinels quietly protect modern sailors from unseen hazards.",
+   "est_dur": 4.4,
+   "on_screen": "THESE HISTORIC COASTAL SENTINELS",
+   "visual": "These historic coastal sentinels quietly protect modern sailors from unseen hazards.",
+   "emotion": "neutral",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  },
+  {
+   "id": "s09",
+   "line": "l09",
+   "text": "Subscribe now to discover more fascinating stories about everyday technological marvels.",
+   "est_dur": 4.4,
+   "on_screen": "SUBSCRIBE NOW TO DISCOVER",
+   "visual": "Subscribe now to discover more fascinating stories about everyday technological marvels.",
+   "emotion": "idea",
+   "kit": "mg",
+   "style": "09-bauhaus",
+   "reason": "mode 1 uses one kit for every shot"
+  }
+ ],
+ "style_plan": {
+  "transition": [
+   "concat.whip-pan",
+   "concat.light-leak-transition",
+   "concat.dissolve"
+  ],
+  "music": "code-made bed",
+  "caption_style": {
+   "vertical": "concat.pop",
+   "wide": "concat.karaoke"
+  }
+ },
+ "validation": "ok"
+}

@@ -1,0 +1,168 @@
+{
+ "title": "Why Lighthouses Still Matter",
+ "engine": "gemini",
+ "mode": 3,
+ "seconds_target": 45.0,
+ "hook": "You probably think GPS made lighthouses totally obsolete.",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "You probably think GPS made lighthouses totally obsolete."
+  },
+  {
+   "id": "l02",
+   "text": "For centuries, these towering beacons safely guided countless ships away from jagged shorelines."
+  },
+  {
+   "id": "l03",
+   "text": "Even with modern satellite navigation, electronic systems can still fail during severe storms."
+  },
+  {
+   "id": "l04",
+   "text": "Cyber threats and power outages create sudden vulnerabilities for commercial cargo vessels today."
+  },
+  {
+   "id": "l05",
+   "text": "This is precisely why maritime agencies continue operating traditional light stations worldwide."
+  },
+  {
+   "id": "l06",
+   "text": "A simple, physical beam of light cannot be hacked by remote cyber criminals."
+  },
+  {
+   "id": "l07",
+   "text": "Backup generators ensure these coastal landmarks remain illuminated when digital infrastructure completely collapses."
+  },
+  {
+   "id": "l08",
+   "text": "They stand as brilliant monuments of reliability bridging ancient maritime history and modern safety."
+  },
+  {
+   "id": "l09",
+   "text": "Follow our channel now to discover more fascinating stories about modern technology."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "line": "l01",
+   "text": "You probably think GPS made lighthouses totally obsolete.",
+   "est_dur": 3.2,
+   "on_screen": "YOU PROBABLY THINK GPS",
+   "visual": "You probably think GPS made lighthouses totally obsolete.",
+   "emotion": "hopeful",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s02",
+   "line": "l02",
+   "text": "For centuries, these towering beacons safely guided countless ships away from jagged shorelines.",
+   "est_dur": 5.2,
+   "on_screen": "FOR CENTURIES THESE TOWERING",
+   "visual": "For centuries, these towering beacons safely guided countless ships away from jagged shorelines.",
+   "emotion": "neutral",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s03",
+   "line": "l03",
+   "text": "Even with modern satellite navigation, electronic systems can still fail during severe storms.",
+   "est_dur": 5.2,
+   "on_screen": "EVEN WITH MODERN SATELLITE",
+   "visual": "Even with modern satellite navigation, electronic systems can still fail during severe storms.",
+   "emotion": "sad",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s04",
+   "line": "l04",
+   "text": "Cyber threats and power outages create sudden vulnerabilities for commercial cargo vessels today.",
+   "est_dur": 5.2,
+   "on_screen": "CYBER THREATS AND POWER",
+   "visual": "Cyber threats and power outages create sudden vulnerabilities for commercial cargo vessels today.",
+   "emotion": "neutral",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s05",
+   "line": "l05",
+   "text": "This is precisely why maritime agencies continue operating traditional light stations worldwide.",
+   "est_dur": 4.8,
+   "on_screen": "THIS IS PRECISELY WHY",
+   "visual": "This is precisely why maritime agencies continue operating traditional light stations worldwide.",
+   "emotion": "hopeful",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s06",
+   "line": "l06",
+   "text": "A simple, physical beam of light cannot be hacked by remote cyber criminals.",
+   "est_dur": 5.2,
+   "on_screen": "A SIMPLE PHYSICAL BEAM",
+   "visual": "A simple, physical beam of light cannot be hacked by remote cyber criminals.",
+   "emotion": "hopeful",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s07",
+   "line": "l07",
+   "text": "Backup generators ensure these coastal landmarks remain illuminated when digital infrastructure completely collapses.",
+   "est_dur": 5.2,
+   "on_screen": "BACKUP GENERATORS ENSURE THESE",
+   "visual": "Backup generators ensure these coastal landmarks remain illuminated when digital infrastructure completely collapses.",
+   "emotion": "neutral",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s08",
+   "line": "l08",
+   "text": "They stand as brilliant monuments of reliability bridging ancient maritime history and modern safety.",
+   "est_dur": 5.6,
+   "on_screen": "THEY STAND AS BRILLIANT",
+   "visual": "They stand as brilliant monuments of reliability bridging ancient maritime history and modern safety.",
+   "emotion": "neutral",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  },
+  {
+   "id": "s09",
+   "line": "l09",
+   "text": "Follow our channel now to discover more fascinating stories about modern technology.",
+   "est_dur": 4.8,
+   "on_screen": "FOLLOW OUR CHANNEL NOW",
+   "visual": "Follow our channel now to discover more fascinating stories about modern technology.",
+   "emotion": "idea",
+   "kit": "lemo",
+   "style": "halftone-dossier",
+   "reason": "mode 3 uses one kit for every shot"
+  }
+ ],
+ "style_plan": {
+  "transition": [
+   "concat.whip-pan",
+   "concat.light-leak-transition",
+   "concat.dissolve"
+  ],
+  "music": "code-made bed",
+  "caption_style": {
+   "vertical": "concat.pop",
+   "wide": "concat.karaoke"
+  }
+ },
+ "validation": "ok"
+}

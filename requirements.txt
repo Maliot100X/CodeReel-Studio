@@ -1,0 +1,6 @@
+# CodeReel Studio's own Python env (.venv). Kokoro runs in lemo-opuscar's own venv (its official voice tier).
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+av==18.1.1          # av 19 breaks faster-whisper 1.2 (same pin as lemo-opuscar's requirements-voice.txt)
+edge-tts==7.4.2
+numpy>=2.0

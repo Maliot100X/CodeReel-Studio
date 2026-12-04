@@ -1,0 +1,406 @@
+{
+ "mode": 2,
+ "timing": {
+  "total": 44.4,
+  "rows": [
+   {
+    "shot": "s01",
+    "line": "l01",
+    "start": 0.4,
+    "speech": 3.2,
+    "end": 3.6,
+    "shot_start": 0.0,
+    "shot_end": 4.05,
+    "shot_dur": 4.05
+   },
+   {
+    "shot": "s02",
+    "line": "l02",
+    "start": 4.05,
+    "speech": 4.4,
+    "end": 8.45,
+    "shot_start": 4.05,
+    "shot_end": 8.9,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s03",
+    "line": "l03",
+    "start": 8.9,
+    "speech": 4.0,
+    "end": 12.9,
+    "shot_start": 8.9,
+    "shot_end": 13.35,
+    "shot_dur": 4.45
+   },
+   {
+    "shot": "s04",
+    "line": "l04",
+    "start": 13.35,
+    "speech": 4.4,
+    "end": 17.75,
+    "shot_start": 13.35,
+    "shot_end": 18.2,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s05",
+    "line": "l05",
+    "start": 18.2,
+    "speech": 4.8,
+    "end": 23.0,
+    "shot_start": 18.2,
+    "shot_end": 23.45,
+    "shot_dur": 5.25
+   },
+   {
+    "shot": "s06",
+    "line": "l06",
+    "start": 23.45,
+    "speech": 4.4,
+    "end": 27.85,
+    "shot_start": 23.45,
+    "shot_end": 28.3,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s07",
+    "line": "l07",
+    "start": 28.3,
+    "speech": 4.4,
+    "end": 32.7,
+    "shot_start": 28.3,
+    "shot_end": 33.15,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s08",
+    "line": "l08",
+    "start": 33.15,
+    "speech": 4.8,
+    "end": 37.95,
+    "shot_start": 33.15,
+    "shot_end": 38.4,
+    "shot_dur": 5.25
+   },
+   {
+    "shot": "s09",
+    "line": "l09",
+    "start": 38.4,
+    "speech": 4.8,
+    "end": 43.2,
+    "shot_start": 38.4,
+    "shot_end": 44.400000000000006,
+    "shot_dur": 6.0
+   }
+  ]
+ },
+ "shots": [
+  {
+   "kit": "cab",
+   "shot": "s01",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s01.mp4",
+   "note": "Clawd acts 'hopeful'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s01.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s01",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s01",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s01.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s02",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s02.mp4",
+   "note": "Clawd acts 'neutral'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s02.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s02",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s02",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s02.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s03",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s03.mp4",
+   "note": "Clawd acts 'neutral'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s03.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s03",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s03",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s03.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s04",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s04.mp4",
+   "note": "Clawd acts 'neutral'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s04.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s04",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s04",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s04.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s05",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s05.mp4",
+   "note": "Clawd acts 'scared'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s05.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s05",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s05",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s05.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s06",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s06.mp4",
+   "note": "Clawd acts 'sad'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s06.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s06",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s06",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s06.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s07",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s07.mp4",
+   "note": "Clawd acts 'idea'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s07.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s07",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s07",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s07.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s08",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s08.mp4",
+   "note": "Clawd acts 'hopeful'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s08.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s08",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s08",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s08.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "kit": "cab",
+   "shot": "s09",
+   "style": "clawd",
+   "out": "./jobs/dry-mode2/scenes/s09.mp4",
+   "note": "Clawd acts 'neutral'; 1920x1080 canvas (reframed by Concat); ~20 s/frame/worker on CPU",
+   "log": "./jobs/dry-mode2/logs/s09.cab.log",
+   "steps": [
+    {
+     "what": "frames",
+     "cwd": "./jobs/dry-mode2/work/cab/s09",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--frames",
+      "--workers=4",
+      "--soft-gl",
+      "--fps=12"
+     ]
+    },
+    {
+     "what": "encode",
+     "cwd": "./jobs/dry-mode2/work/cab/s09",
+     "cmd": [
+      "node",
+      "render.mjs",
+      "--encode",
+      "--fps=12",
+      "--out=./jobs/dry-mode2/scenes/s09.mp4"
+     ]
+    }
+   ]
+  }
+ ],
+ "after_render": {
+  "subtitles": "faster-whisper words → subs/words.json, captions.srt",
+  "music": "codereel/music.py bed → music.wav (mode 1–5) — or the scenes' own sound",
+  "edit": [
+   "tiktok: Concat project 1080x1920 → edit/tiktok.mp4 (fallback ffmpeg)"
+  ],
+  "master": "two-pass loudnorm -14 LUFS / -1.5 dBTP → final/<platform>.mp4 + .srt",
+  "qa": "Render QA gate → qa/<platform>.json/.md"
+ }
+}

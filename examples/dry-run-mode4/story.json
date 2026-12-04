@@ -1,0 +1,168 @@
+{
+ "title": "Why Lighthouses Still Matter",
+ "engine": "gemini",
+ "mode": 4,
+ "seconds_target": 45.0,
+ "hook": "You probably think GPS made lighthouses totally obsolete.",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "You probably think GPS made lighthouses totally obsolete."
+  },
+  {
+   "id": "l02",
+   "text": "For centuries, these towering coastal beacons guarded ships against jagged shorelines."
+  },
+  {
+   "id": "l03",
+   "text": "Today, advanced satellite navigation systems guide nearly all modern commercial vessels safely."
+  },
+  {
+   "id": "l04",
+   "text": "Yet governments and maritime agencies continue operating physical beacons worldwide every single night."
+  },
+  {
+   "id": "l05",
+   "text": "This redundancy proves crucial when digital networks face unexpected cyber threats or power failures."
+  },
+  {
+   "id": "l06",
+   "text": "Suddenly, a simple mechanical light bulb becomes the ultimate backup plan for stranded mariners."
+  },
+  {
+   "id": "l07",
+   "text": "Technology constantly evolves, but human reliance on tangible, fail-safe safety measures remains unchanged."
+  },
+  {
+   "id": "l08",
+   "text": "Next time you spot a coastal lighthouse, remember it still protects us today."
+  },
+  {
+   "id": "l09",
+   "text": "Subscribe for more fascinating stories about the hidden technology shaping our modern world."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "line": "l01",
+   "text": "You probably think GPS made lighthouses totally obsolete.",
+   "est_dur": 3.2,
+   "on_screen": "YOU PROBABLY THINK GPS",
+   "visual": "You probably think GPS made lighthouses totally obsolete.",
+   "emotion": "hopeful",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s02",
+   "line": "l02",
+   "text": "For centuries, these towering coastal beacons guarded ships against jagged shorelines.",
+   "est_dur": 4.4,
+   "on_screen": "FOR CENTURIES THESE TOWERING",
+   "visual": "For centuries, these towering coastal beacons guarded ships against jagged shorelines.",
+   "emotion": "neutral",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s03",
+   "line": "l03",
+   "text": "Today, advanced satellite navigation systems guide nearly all modern commercial vessels safely.",
+   "est_dur": 4.8,
+   "on_screen": "TODAY ADVANCED SATELLITE NAVIGATION",
+   "visual": "Today, advanced satellite navigation systems guide nearly all modern commercial vessels safely.",
+   "emotion": "neutral",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s04",
+   "line": "l04",
+   "text": "Yet governments and maritime agencies continue operating physical beacons worldwide every single night.",
+   "est_dur": 5.2,
+   "on_screen": "YET GOVERNMENTS AND MARITIME",
+   "visual": "Yet governments and maritime agencies continue operating physical beacons worldwide every single night.",
+   "emotion": "neutral",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s05",
+   "line": "l05",
+   "text": "This redundancy proves crucial when digital networks face unexpected cyber threats or power failures.",
+   "est_dur": 5.6,
+   "on_screen": "THIS REDUNDANCY PROVES CRUCIAL",
+   "visual": "This redundancy proves crucial when digital networks face unexpected cyber threats or power failures.",
+   "emotion": "sad",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s06",
+   "line": "l06",
+   "text": "Suddenly, a simple mechanical light bulb becomes the ultimate backup plan for stranded mariners.",
+   "est_dur": 5.6,
+   "on_screen": "SUDDENLY A SIMPLE MECHANICAL",
+   "visual": "Suddenly, a simple mechanical light bulb becomes the ultimate backup plan for stranded mariners.",
+   "emotion": "hopeful",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s07",
+   "line": "l07",
+   "text": "Technology constantly evolves, but human reliance on tangible, fail-safe safety measures remains unchanged.",
+   "est_dur": 5.2,
+   "on_screen": "TECHNOLOGY CONSTANTLY EVOLVES BUT",
+   "visual": "Technology constantly evolves, but human reliance on tangible, fail-safe safety measures remains unchanged.",
+   "emotion": "sad",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s08",
+   "line": "l08",
+   "text": "Next time you spot a coastal lighthouse, remember it still protects us today.",
+   "est_dur": 5.2,
+   "on_screen": "NEXT TIME YOU SPOT",
+   "visual": "Next time you spot a coastal lighthouse, remember it still protects us today.",
+   "emotion": "hopeful",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  },
+  {
+   "id": "s09",
+   "line": "l09",
+   "text": "Subscribe for more fascinating stories about the hidden technology shaping our modern world.",
+   "est_dur": 5.2,
+   "on_screen": "SUBSCRIBE FOR MORE FASCINATING",
+   "visual": "Subscribe for more fascinating stories about the hidden technology shaping our modern world.",
+   "emotion": "neutral",
+   "kit": "stickman",
+   "style": "B1",
+   "reason": "mode 4 uses one kit for every shot"
+  }
+ ],
+ "style_plan": {
+  "transition": [
+   "concat.whip-pan",
+   "concat.light-leak-transition",
+   "concat.dissolve"
+  ],
+  "music": "code-made bed",
+  "caption_style": {
+   "vertical": "concat.pop",
+   "wide": "concat.karaoke"
+  }
+ },
+ "validation": "ok"
+}

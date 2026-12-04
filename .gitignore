@@ -1,0 +1,22 @@
+# secrets and local state
+.env
+.venv/
+.cache/
+jobs/
+tests/out/
+logs/
+release-staging/
+renders/*.mp4
+__pycache__/
+*.pyc
+# rebuilt by setup.sh
+kits/
+vendor/Concat/
+tools/bin/
+integrations/local-image-gen/.venv/
+integrations/local-image-gen/hf-cache/
+# Concat hub mirror: page text is the Concat project's; re-create locally with docs/concat-hub/mirror.sh
+docs/concat-hub/*
+!docs/concat-hub/README.md
+!docs/concat-hub/mirror.sh
+!docs/concat-hub/pages.txt

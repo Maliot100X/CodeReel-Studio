@@ -1,0 +1,11 @@
+{
+  "b8_pipeline": {
+    "approvals": [],
+    "artifacts": [],
+    "stage": "director_proposal_required",
+    "updated_at": "2026-12-04T15:42:06.726777+00:00",
+    "next": "Author complete story/shot/cast/contact plan; generate proposal board before new accurate poses or animation.",
+    "paid_calls": 0
+  },
+  "updated_at": "2026-12-04T15:42:06.726784+00:00"
+}

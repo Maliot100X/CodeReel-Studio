@@ -1,0 +1,451 @@
+{
+ "mode": 1,
+ "timing": {
+  "total": 44.0,
+  "rows": [
+   {
+    "shot": "s01",
+    "line": "l01",
+    "start": 0.4,
+    "speech": 3.6,
+    "end": 4.0,
+    "shot_start": 0.0,
+    "shot_end": 4.45,
+    "shot_dur": 4.45
+   },
+   {
+    "shot": "s02",
+    "line": "l02",
+    "start": 4.45,
+    "speech": 4.4,
+    "end": 8.85,
+    "shot_start": 4.45,
+    "shot_end": 9.3,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s03",
+    "line": "l03",
+    "start": 9.3,
+    "speech": 4.4,
+    "end": 13.7,
+    "shot_start": 9.3,
+    "shot_end": 14.15,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s04",
+    "line": "l04",
+    "start": 14.15,
+    "speech": 4.4,
+    "end": 18.55,
+    "shot_start": 14.15,
+    "shot_end": 19.0,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s05",
+    "line": "l05",
+    "start": 19.0,
+    "speech": 4.4,
+    "end": 23.4,
+    "shot_start": 19.0,
+    "shot_end": 23.85,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s06",
+    "line": "l06",
+    "start": 23.85,
+    "speech": 4.4,
+    "end": 28.25,
+    "shot_start": 23.85,
+    "shot_end": 28.7,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s07",
+    "line": "l07",
+    "start": 28.7,
+    "speech": 4.4,
+    "end": 33.1,
+    "shot_start": 28.7,
+    "shot_end": 33.55,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s08",
+    "line": "l08",
+    "start": 33.55,
+    "speech": 4.4,
+    "end": 37.95,
+    "shot_start": 33.55,
+    "shot_end": 38.4,
+    "shot_dur": 4.85
+   },
+   {
+    "shot": "s09",
+    "line": "l09",
+    "start": 38.4,
+    "speech": 4.4,
+    "end": 42.8,
+    "shot_start": 38.4,
+    "shot_end": 44.0,
+    "shot_dur": 5.6
+   }
+  ]
+ },
+ "shots": [
+  {
+   "kit": "mg",
+   "shot": "s01",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s01.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s01.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.45,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s01.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s02",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s02.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s02.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s02.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s03",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s03.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s03.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s03.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s04",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s04.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s04.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s04.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s05",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s05.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s05.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s05.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s06",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s06.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s06.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s06.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s07",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s07.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s07.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s07.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s08",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s08.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s08.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      4.85,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s08.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  },
+  {
+   "kit": "mg",
+   "shot": "s09",
+   "style": "09-bauhaus",
+   "out": "./jobs/dry-mode1/scenes/s09.mp4",
+   "note": "slice of the style film; 1920x1080, reframed per platform by Concat; Chrome+SwiftShader on CPU",
+   "log": "./jobs/dry-mode1/logs/s09.mg.log",
+   "steps": [
+    {
+     "what": "render",
+     "cwd": "./jobs/dry-mode1/work/mg",
+     "cmd": [
+      "node",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main",
+      "harness/render.mjs",
+      "demos/09-bauhaus",
+      "--w",
+      1920,
+      "--h",
+      1080,
+      "--fps",
+      30,
+      "--from",
+      0.0,
+      "--to",
+      5.6,
+      "--noaudio",
+      "--out",
+      "./jobs/dry-mode1/scenes/s09.mp4"
+     ],
+     "env": {
+      "MG_CHROME": "/usr/bin/google-chrome",
+      "MG_GPU_ARGS": "--use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox"
+     }
+    }
+   ]
+  }
+ ],
+ "after_render": {
+  "subtitles": "faster-whisper words → subs/words.json, captions.srt",
+  "music": "codereel/music.py bed → music.wav (mode 1–5) — or the scenes' own sound",
+  "edit": [
+   "tiktok: Concat project 1080x1920 → edit/tiktok.mp4 (fallback ffmpeg)"
+  ],
+  "master": "two-pass loudnorm -14 LUFS / -1.5 dBTP → final/<platform>.mp4 + .srt",
+  "qa": "Render QA gate → qa/<platform>.json/.md"
+ }
+}

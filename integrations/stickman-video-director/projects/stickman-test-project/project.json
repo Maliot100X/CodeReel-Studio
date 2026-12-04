@@ -1,0 +1,420 @@
+{
+ "version": 1,
+ "style": "B1",
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0,
+  "contains_sfx": false
+ },
+ "captions": [
+  {
+   "start": 0.3,
+   "end": 2.538,
+   "text": "One idea. One stick figure."
+  },
+  {
+   "start": 3.0,
+   "end": 4.181,
+   "text": "No camera crew."
+  },
+  {
+   "start": 4.7,
+   "end": 6.27,
+   "text": "No weeks of animation."
+  },
+  {
+   "start": 6.8,
+   "end": 9.382,
+   "text": "Just a script, and one command to render it."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 2.9,
+   "layers": [
+    {
+     "type": "text",
+     "text": "ONE IDEA.",
+     "x": 95,
+     "y": 110,
+     "size": 58,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "ONE STICK FIGURE.",
+     "x": 95,
+     "y": 185,
+     "size": 58,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "pose",
+     "pose": 1,
+     "x": 720,
+     "y": 35,
+     "w": 445,
+     "keys": [
+      {
+       "t": 0,
+       "x": 720,
+       "y": 47,
+       "angle": -0.02
+      },
+      {
+       "t": 0.8,
+       "x": 720,
+       "y": 35,
+       "angle": 0.015
+      },
+      {
+       "t": 2.6999999999999997,
+       "x": 702,
+       "y": 39,
+       "angle": -0.01
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter settles in and leans toward the idea as it is spoken"
+     },
+     "id": "pose0_1"
+    },
+    {
+     "type": "image",
+     "path": "@b1/idea-bulb-crayon.png",
+     "x": 130,
+     "y": 330,
+     "w": 200,
+     "keys": [
+      {
+       "t": 0,
+       "y": 360,
+       "angle": -0.08
+      },
+      {
+       "t": 0.6,
+       "y": 330,
+       "angle": 0.04
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The prop arrives with the spoken idea"
+     },
+     "id": "image0_2"
+    },
+    {
+     "type": "image",
+     "path": "@b1/idea-note-crayon.png",
+     "x": 400,
+     "y": 340,
+     "w": 190
+    }
+   ]
+  },
+  {
+   "start": 2.9,
+   "end": 4.55,
+   "layers": [
+    {
+     "type": "pose",
+     "pose": 2,
+     "x": 70,
+     "y": 45,
+     "w": 435,
+     "keys": [
+      {
+       "t": 0,
+       "x": 70,
+       "y": 57,
+       "angle": -0.02
+      },
+      {
+       "t": 0.8,
+       "x": 70,
+       "y": 45,
+       "angle": 0.015
+      },
+      {
+       "t": 1.45,
+       "x": 52,
+       "y": 49,
+       "angle": -0.01
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter settles in and leans toward the idea as it is spoken"
+     },
+     "id": "pose1_3"
+    },
+    {
+     "type": "image",
+     "path": "@b1/clapper-crayon.png",
+     "x": 600,
+     "y": 260,
+     "w": 200
+    },
+    {
+     "type": "text",
+     "text": "NO CAMERA CREW.",
+     "x": 820,
+     "y": 310,
+     "w": 380,
+     "size": 43,
+     "bold": true
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       590,
+       430
+      ],
+      [
+       790,
+       250
+      ]
+     ],
+     "color": "#EC4338",
+     "lineWidth": 6,
+     "keys": [
+      {
+       "t": 0.5,
+       "progress": 0
+      },
+      {
+       "t": 0.8,
+       "progress": 1
+      }
+     ],
+     "id": "line1_4",
+     "motion": {
+      "role": "prop",
+      "reason": "The line draws on to emphasise the spoken point"
+     }
+    }
+   ]
+  },
+  {
+   "start": 4.55,
+   "end": 6.6,
+   "layers": [
+    {
+     "type": "pose",
+     "pose": 0,
+     "x": 650,
+     "y": 15,
+     "w": 465,
+     "keys": [
+      {
+       "t": 0,
+       "x": 650,
+       "y": 27,
+       "angle": -0.02
+      },
+      {
+       "t": 0.8,
+       "x": 650,
+       "y": 15,
+       "angle": 0.015
+      },
+      {
+       "t": 1.8499999999999999,
+       "x": 632,
+       "y": 19,
+       "angle": -0.01
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter settles in and leans toward the idea as it is spoken"
+     },
+     "id": "pose2_5"
+    },
+    {
+     "type": "text",
+     "text": "NO WEEKS OF ANIMATION.",
+     "x": 95,
+     "y": 115,
+     "size": 52,
+     "bold": true
+    },
+    {
+     "type": "image",
+     "path": "@b1/calendar-crayon.png",
+     "x": 130,
+     "y": 290,
+     "w": 230
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       120,
+       430
+      ],
+      [
+       370,
+       270
+      ]
+     ],
+     "color": "#EC4338",
+     "lineWidth": 6,
+     "keys": [
+      {
+       "t": 0.4,
+       "progress": 0
+      },
+      {
+       "t": 0.8,
+       "progress": 1
+      }
+     ],
+     "id": "line2_6",
+     "motion": {
+      "role": "prop",
+      "reason": "The line draws on to emphasise the spoken point"
+     }
+    }
+   ]
+  },
+  {
+   "start": 6.6,
+   "end": 11.0,
+   "layers": [
+    {
+     "type": "text",
+     "text": "A SCRIPT.",
+     "x": 95,
+     "y": 115,
+     "size": 56,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "ONE COMMAND.",
+     "x": 95,
+     "y": 190,
+     "size": 56,
+     "bold": true,
+     "color": "#EC4338"
+    },
+    {
+     "type": "image",
+     "path": "@b1/script-page-crayon.png",
+     "x": 130,
+     "y": 300,
+     "w": 230
+    },
+    {
+     "type": "arrow",
+     "x": 390,
+     "y": 410,
+     "w": 230,
+     "keys": [
+      {
+       "t": 0.3,
+       "progress": 0
+      },
+      {
+       "t": 0.9,
+       "progress": 1
+      }
+     ],
+     "id": "arrow3_7",
+     "motion": {
+      "role": "prop",
+      "reason": "The line draws on to emphasise the spoken point"
+     }
+    },
+    {
+     "type": "image",
+     "path": "@b1/youtube-crayon.png",
+     "x": 660,
+     "y": 290,
+     "w": 270
+    },
+    {
+     "type": "pose",
+     "pose": 0,
+     "x": 900,
+     "y": 120,
+     "w": 330,
+     "keys": [
+      {
+       "t": 0,
+       "x": 900,
+       "y": 132,
+       "angle": -0.02
+      },
+      {
+       "t": 0.8,
+       "x": 900,
+       "y": 120,
+       "angle": 0.015
+      },
+      {
+       "t": 4.2,
+       "x": 882,
+       "y": 124,
+       "angle": -0.01
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The presenter settles in and leans toward the idea as it is spoken"
+     },
+     "id": "pose3_8"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.5,
+   "kind": "pop",
+   "gain": 0.025
+  },
+  {
+   "time": 2.95,
+   "kind": "paper",
+   "gain": 0.025
+  },
+  {
+   "time": 4.6,
+   "kind": "tap",
+   "gain": 0.025
+  },
+  {
+   "time": 6.9,
+   "kind": "chime",
+   "gain": 0.025
+  }
+ ],
+ "reference_review": {
+  "author_id": "",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "",
+   "limitations": []
+  }
+ },
+ "ambience": [
+  {
+   "path": "room-tone.wav",
+   "start": 0,
+   "end": 11,
+   "gain": 0.05,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ]
+}

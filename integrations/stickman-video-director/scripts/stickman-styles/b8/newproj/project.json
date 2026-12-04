@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "style": "B8",
+  "title": "",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "duration": 0,
+  "checkpoint": "checkpoint.json",
+  "drawing_family": {
+    "baseline": "approved-midas-r3-v1",
+    "anchor": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.",
+    "references": [
+      "references/b8/character-style-board.jpg",
+      "references/b8/contact-sequence-board.jpg"
+    ]
+  },
+  "script": "",
+  "narration": null,
+  "audio_master": null,
+  "captions": [],
+  "caption_style": {
+    "font": "assets/fonts/NotoSans.ttf",
+    "font_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+    "size": 31,
+    "color": [
+      255,
+      255,
+      255
+    ],
+    "stroke_color": [
+      35,
+      24,
+      15
+    ],
+    "stroke_width": 1,
+    "y": 655,
+    "max_width": 1152
+  },
+  "story_rules": [],
+  "characters": [],
+  "assets": {},
+  "shots": []
+}
